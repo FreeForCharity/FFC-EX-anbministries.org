@@ -1,0 +1,35 @@
+{
+  "domain": "anbministries.org",
+  "charityName": "A New Beginning Triad Church of Faith",
+  "websiteSituation": "",
+  "currentWebsiteUrl": "https://anb.churchtrac.com/",
+  "domainRegistrar": "",
+  "requesterGitHubUsername": "anbministries",
+  "technicalPocGitHubUsername": "anbministries",
+  "cloudflareZoneControlled": false,
+  "footer": {
+    "email": "anbmins@gmail.com",
+    "phone": "(336) 402-3351",
+    "address": "9259 US-158, Stokesdale, NC 27357, Stokesdale, NC",
+    "ein": "56-1874493",
+    "irsStatus": "501(c)(3) (approved)",
+    "guideStarProfileUrl": "https://www.guidestar.org/profile/56-1874493",
+    "guideStarDirectProfileUrl": "https://www.guidestar.org/profile/56-1874493",
+    "socialLinks": [
+      "facebook: https://www.facebook.com/ANBTCF",
+      "linkedin: https://www.linkedin.com/company/a-new-beginning-triad-church-of-faith-nc",
+      "youtube: https://www.youtube.com/@anbministries"
+    ],
+    "mission": "A non-denominational church in Stokesdale, NC, pastored by James & Lorraine Frazier since 1993, living by faith (Hebrews 10:38, \"The just shall live by faith\") and serving the community through worship, prayer, and a free food pantry / community food giveaways.",
+    "donationUrl": "https://www.zeffy.com/en-US/donation-form/a3a8b1f3-e4fd-4928-9b2b-8a0b7f94ad48",
+    "volunteerUrl": "https://www.idealist.org/en/nonprofit/39c5a431c62e4878893b272e6d8f5fba-a-new-beginning-triad-church-of-faith-stokesdale"
+  },
+  "leadership": [
+    "James Frazier | Board President",
+    "Annette Scales | Board Secretary",
+    "Lorraine Frazier | Board Treasurer"
+  ],
+  "generatedUtc": "2026-12-13T20:59:03.9661644Z",
+  "pendingFields": [],
+  "pendingRendered": true
+}

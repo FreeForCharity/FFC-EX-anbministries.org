@@ -194,61 +194,53 @@ export type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'Free For Charity',
-  tagline: 'Reduce Costs, Increase Impact',
+  name: 'A New Beginning Triad Church of Faith',
+  tagline: 'Nonprofit Organization',
   mission:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
+    'A non-denominational church in Stokesdale, NC, pastored by James & Lorraine Frazier since 1993, living by faith (Hebrews 10:38, "The just shall live by faith") and serving the community through worship, prayer, and a free food pantry / community food giveaways.',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
-  donationUrl: '',
-  volunteerUrl: '',
+  donationUrl: 'https://www.zeffy.com/en-US/donation-form/a3a8b1f3-e4fd-4928-9b2b-8a0b7f94ad48',
+  volunteerUrl:
+    'https://www.idealist.org/en/nonprofit/39c5a431c62e4878893b272e6d8f5fba-a-new-beginning-triad-church-of-faith-stokesdale',
   description:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues—putting more resources back into their missions.',
+    'A non-denominational church in Stokesdale, NC, pastored by James & Lorraine Frazier since 1993, living by faith (Hebrews 10:38, "The just shall live by faith") and serving the community through worship, prayer, and a free food pantry / community food giveaways.',
   shortDescription:
-    'Connecting students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
+    'A non-denominational church in Stokesdale, NC, pastored by James & Lorraine Frazier since 1993, living by faith (Hebrews 10:38, "The just shall live by faith") and serving the community through worship, prayer, and a free food pantry / community food giveaways.',
   url: 'https://ffcworkingsite1.org',
-  twitterHandle: '@freeforcharity',
-  contactEmail: 'clarkemoyer@freeforcharity.org',
+  twitterHandle: '',
+  contactEmail: 'anbmins@gmail.com',
   keywords: [
     'nonprofit',
     'charity',
-    'volunteer',
     'donate',
-    'free hosting',
-    'domains',
-    'Microsoft 365',
+    'volunteer',
+    'A New Beginning Triad Church of Faith',
   ],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [
-    { label: 'Facebook', href: 'https://www.facebook.com/freeforcharity' },
-    { label: 'X (Twitter)', href: 'https://x.com/freeforcharity1' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/freeforcharity/' },
-    // Repo name uses underscores — the hyphenated variant 404s.
-    { label: 'GitHub', href: 'https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template' },
+    { label: 'Facebook', href: 'https://www.facebook.com/ANBTCF' },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/a-new-beginning-triad-church-of-faith-nc',
+    },
+    { label: 'YouTube', href: 'https://www.youtube.com/@anbministries' },
   ],
-  ein: '46-2471893',
-  phone: { display: '(520) 222-8104', tel: '5202228104' },
+  ein: '56-1874493',
+  phone: { display: '(336) 402-3351', tel: '3364023351' },
   addresses: [
     {
       label: 'Main Address',
-      lines: ['4030 Wake Forrest Road', 'Suite 349 Raleigh North', 'Carolina 27609'],
+      lines: ['9259 US-158, Stokesdale, NC 27357, Stokesdale, NC'],
       mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=4030+Wake+Forrest+Road+Suite+349+Raleigh+NC+27609',
-    },
-    {
-      label: 'PA Office Address',
-      lines: ['301 Science Park Road Suite', '119 State College PA 16803'],
-      mapUrl:
-        'https://www.google.com/maps/place/Free+For+Charity/@40.7768455,-77.8963305,17z/data=!3m1!4b1!4m6!3m5!1s0x89cea944b44a2e01:0x6fc2d6bf09e00a0f!8m2!3d40.7768415!4d-77.8937556!16s%2Fg%2F11vzvbl2d7?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D',
+        'https://www.google.com/maps/search/?api=1&query=9259%20US-158%2C%20Stokesdale%2C%20NC%2027357%2C%20Stokesdale%2C%20NC',
     },
   ],
   taxStatusLabel: 'a US 501c3 Non Profit',
   guidestar: {
-    sealUrl: 'https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/9326392/svg',
-    profileUrl:
-      'https://app.candid.org/profile/9326392/free-for-charity-46-2471893/?pkId=7232730a-03b5-467f-a82c-443dcd2122ed',
-    directProfileUrl:
-      'https://app.candid.org/profile/9326392/free-for-charity/?pkId=7232730a-03b5-467f-a82c-443dcd2122ed&isActive=true',
+    sealUrl: '',
+    profileUrl: 'https://www.guidestar.org/profile/56-1874493',
+    directProfileUrl: 'https://www.guidestar.org/profile/56-1874493',
   },
   supportedBy: {
     name: 'Free For Charity',
