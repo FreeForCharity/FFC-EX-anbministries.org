@@ -195,7 +195,7 @@ export type SiteConfig = {
 
 export const siteConfig: SiteConfig = {
   name: 'A New Beginning Triad Church of Faith',
-  tagline: 'Nonprofit Organization',
+  tagline: 'We Walk By Faith, Not By Sight',
   mission:
     'A non-denominational church in Stokesdale, NC, pastored by James & Lorraine Frazier since 1993, living by faith (Hebrews 10:38, "The just shall live by faith") and serving the community through worship, prayer, and a free food pantry / community food giveaways.',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
@@ -203,18 +203,21 @@ export const siteConfig: SiteConfig = {
   volunteerUrl:
     'https://www.idealist.org/en/nonprofit/39c5a431c62e4878893b272e6d8f5fba-a-new-beginning-triad-church-of-faith-stokesdale',
   description:
-    'A non-denominational church in Stokesdale, NC, pastored by James & Lorraine Frazier since 1993, living by faith (Hebrews 10:38, "The just shall live by faith") and serving the community through worship, prayer, and a free food pantry / community food giveaways.',
+    'A New Beginning Triad Church of Faith is a non-denominational church in Stokesdale, NC, pastored by James & Lorraine Frazier since 1993. We walk by faith, not by sight, with Sunday and Tuesday services, intercessory prayer, and a free food pantry for the community.',
   shortDescription:
-    'A non-denominational church in Stokesdale, NC, pastored by James & Lorraine Frazier since 1993, living by faith (Hebrews 10:38, "The just shall live by faith") and serving the community through worship, prayer, and a free food pantry / community food giveaways.',
-  url: 'https://ffcworkingsite1.org',
+    'Non-denominational church in Stokesdale, NC since 1993 — worship, prayer, and a free food pantry. We walk by faith, not by sight.',
+  url: 'https://freeforcharity.github.io',
   twitterHandle: '',
   contactEmail: 'anbmins@gmail.com',
   keywords: [
-    'nonprofit',
-    'charity',
-    'donate',
-    'volunteer',
     'A New Beginning Triad Church of Faith',
+    'church',
+    'Stokesdale NC',
+    'non-denominational church',
+    'food pantry',
+    'worship',
+    'prayer',
+    'community food giveaway',
   ],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',

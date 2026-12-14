@@ -1,6 +1,6 @@
 {
   "skip": [
-    "^https://ffcworkingsite1\\.org/.*",
+    "^https://anbministries\\.org/.*",
     "^https://github.com/(?!FreeForCharity/FFC_Single_Page_Template).*",
     "^https://([a-z0-9-]+\\.)?linkedin\\.com/.*",
     "^https://([a-z0-9-]+\\.)?twitter\\.com/.*",
