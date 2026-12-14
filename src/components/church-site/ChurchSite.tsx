@@ -16,7 +16,7 @@ export default function ChurchSite() {
     if (ran.current) return
     ran.current = true
     // Prep site is a hash-routed single-page app; run its script once mounted.
-    new Function(withBase(churchScript))()
+    const el=document.createElement('script');el.textContent=withBase(churchScript);document.body.appendChild(el)
   }, [])
 
   return (
