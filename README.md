@@ -163,7 +163,7 @@ See [TESTING.md](./TESTING.md) for the full testing guide.
 
 ## Deployment
 
-- **Live Site**: [https://freeforcharity.github.io/FFC-EX-anbministries.org/](https://freeforcharity.github.io/FFC-EX-anbministries.org/)
+- **Live Site**: [https://anbministries.org/](https://anbministries.org/)
 - **GitHub Pages**: Automated via GitHub Actions on push to `main`
 - **Static export**: `output: 'export'` in `next.config.ts`
 
