@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Image from 'next/image'; import Link from 'next/link'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata = pageMetadata({
@@ -210,8 +210,8 @@ const resources = [
   },
 ]
 
-export default function NeedHelpPage() {
-  return (
+const menuItems = [ { label: 'Need Help', href: '/need-help' }, { label: 'Home', href: '/' }, { label: 'Visit', href: '/#/visit' }, { label: 'Beliefs', href: '/#/beliefs' }, { label: 'Events', href: '/#/events' }, { label: 'Devotionals', href: '/#/devotionals' }, { label: 'Kids & Families', href: '/#/kids' }, { label: 'Transcripts', href: '/#/transcripts' }, { label: 'Our Story', href: '/#/our-story' }, ]; export default function NeedHelpPage() {
+  return ( <> <header style={{ background: '#fff', borderBottom: '3px solid #efe3af', padding: '14px 20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, justifyContent: 'space-between', fontFamily: 'Georgia, serif' }}> <Link href="/" aria-label="A New Beginning home" style={{ display: 'flex', alignItems: 'center', gap: 12, color: '#123a5f', textDecoration: 'none' }}> <Image src="/Images/logo.webp" alt="A New Beginning square logo — North Carolina outline with the Triad highlighted" width={46} height={46} style={{ borderRadius: 10 }} /> <span> <strong style={{ display: 'block', fontSize: 17 }}>A New Beginning</strong> <span style={{ display: 'block', fontSize: 11, letterSpacing: 1, textTransform: 'uppercase' }}>Triad Church of Faith • Stokesdale, NC</span> </span> </Link> <nav aria-label="Main" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 4 }}> {menuItems.map((item) => ( <a key={item.label} href={item.href} aria-current={item.label === 'Need Help' ? 'page' : undefined} style={{ color: '#123a5f', textDecoration: 'none', fontWeight: 600, padding: '10px 8px' }}> {item.label} </a> ))} <a href="/#/give" style={{ background: '#075985', color: '#fff', textDecoration: 'none', fontWeight: 700, padding: '10px 18px', borderRadius: 999 }}> Give </a> </nav> </header>
     <main
       id="main-content"
       style={{ maxWidth: 880, margin: '0 auto', padding: '48px 20px 72px', lineHeight: 1.6 }}
@@ -338,6 +338,6 @@ export default function NeedHelpPage() {
       <p style={{ marginTop: 36 }}>
         <Link href="/">Back to the home page</Link>
       </p>
-    </main>
+    </main> </>
   )
 }
