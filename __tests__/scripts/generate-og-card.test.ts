@@ -121,7 +121,7 @@ describe('social card layout', () => {
       `(() => {
         const element = m.cardElement(
           {
-            name: 'Example Church',
+            name: 'A New Beginning Triad Church of Faith',
             tagline: 'A tagline',
             url: 'https://example.org',
             themeColor: '#ffffff',
@@ -151,9 +151,10 @@ describe('social card layout', () => {
     expect(card.logoWidth).toBe(470)
     expect(card.logoObjectFit).toBe('contain')
     expect(card.nameFontSize).toBe(82)
-    expect(card.logoHeight).toBe(200)
+    expect(card.logoHeight).toBe(470)
     expect(card.rendered).toContain('#f3e5c3')
-    expect(card.rendered).toContain('Example Church')
+    expect(card.rendered).toContain('A New Beginning Triad Church of Faith')
+    expect(card.rendered).not.toContain('A description')
     expect(card.rendered).not.toContain('Parent Org')
     expect(card.rendered).not.toContain('Supported by')
   })
