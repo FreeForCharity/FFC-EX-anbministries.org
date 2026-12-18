@@ -50,7 +50,7 @@ export default function ChurchSite() {
       <style dangerouslySetInnerHTML={{ __html: churchStyle }} />
       <div dangerouslySetInnerHTML={{ __html: withBase(churchBody) }} />
       <style>{accessibilityCss}</style>
-      <footer className="anb-footer" aria-label="Church contact and service information">
+      <section className="anb-footer" aria-label="Church contact and service information">
         <div className="anb-footer-inner">
           <section>
             <h2>A New Beginning Triad Church of Faith</h2>
@@ -136,7 +136,7 @@ export default function ChurchSite() {
             </ul>
           </section>
         </div>
-      </footer>
+      </section>
       <nav className="anb-sticky" aria-label="Quick contact">
         <a href="tel:+13364023351" aria-label="Call A New Beginning at 336-402-3351">
           Call
