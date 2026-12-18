@@ -15,3 +15,4 @@ describe('HomePage (app/home-page)', () => {
     expect(screen.queryAllByTestId('team-member-card')).toHaveLength(0)
   })
 })
+
