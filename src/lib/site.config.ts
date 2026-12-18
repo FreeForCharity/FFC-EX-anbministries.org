@@ -206,7 +206,7 @@ export const siteConfig: SiteConfig = {
     'A New Beginning Triad Church of Faith is a non-denominational church in Stokesdale, NC, pastored by James & Lorraine Frazier since 1993. We walk by faith, not by sight, with Sunday and Tuesday services, intercessory prayer, and a free food pantry for the community.',
   shortDescription:
     'Non-denominational church in Stokesdale, NC since 1993 — worship, prayer, and a free food pantry. We walk by faith, not by sight.',
-  url: 'https://freeforcharity.github.io',
+  url: 'https://anbministries.org',
   twitterHandle: '',
   contactEmail: 'anbmins@gmail.com',
   keywords: [
