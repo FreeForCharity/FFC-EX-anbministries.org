@@ -292,8 +292,8 @@ export default function NeedHelpPage() {
               }}
             >
               {' '}
-              {item.label}</Link>
-          
+              {item.label}
+            </Link>
           ))}{' '}
           <Link
             href="/#/give"
@@ -307,8 +307,8 @@ export default function NeedHelpPage() {
             }}
           >
             {' '}
-            Give</Link>
-        
+            Give
+          </Link>
         </nav>{' '}
       </header>
       <main
