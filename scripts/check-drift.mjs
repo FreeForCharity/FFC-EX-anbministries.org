@@ -1003,9 +1003,9 @@ async function checkSocialCard() {
     return
   }
 
-  if (!/assetPath\(\s*'\/og-card\.png'\s*\)/.test(metadataSource)) {
+  if (!/assetPath\(\s*'\/og-card\.png\?v=\d+'\s*\)/.test(metadataSource)) {
     errors.push(
-      "src/lib/siteMetadata.ts does not reference assetPath('/og-card.png'). A social card URL " +
+      "src/lib/siteMetadata.ts does not reference assetPath('/og-card.png?v=<version>'). A social card URL " +
         'written without assetPath() loses the GitHub Pages base path and 404s.'
     )
   }
