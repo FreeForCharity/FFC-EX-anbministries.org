@@ -17,9 +17,12 @@ const defaultTitle = `${siteConfig.name} | ${siteConfig.tagline}`
  * Referenced through assetPath() rather than Next's `opengraph-image` file
  * convention, which does NOT apply `basePath` -- see the header comment in
  * scripts/generate-og-card.mjs for the measurement.
+  *
+   * The ?v= query cache-busts previews: platforms cache by image URL,
+   * and this URL once served the template card. Bump on regeneration.
  */
 const socialCard = {
-  url: assetPath('/og-card.png'),
+  url: assetPath('/og-card.png?v=20261218'),
   width: 1200,
   height: 630,
   alt: `${siteConfig.name} — ${siteConfig.tagline}`,
