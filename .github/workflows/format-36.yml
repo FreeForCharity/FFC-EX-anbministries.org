@@ -1,6 +1,7 @@
 name: Format 36
 
 on:
+  push:
   workflow_dispatch:
 
 permissions:
