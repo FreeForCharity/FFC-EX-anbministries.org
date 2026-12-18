@@ -94,7 +94,7 @@ export function cardFootnote(siteConfig) {
 }
 
 export function cardElement(siteConfig, description, logoSrc) {
-  const palette = cardPalette(siteConfig.themeColor)
+  const background = '#0a2f6e'; const palette = cardPalette(background)
 
   return el(
     'div',
@@ -107,17 +107,17 @@ export function cardElement(siteConfig, description, logoSrc) {
         width: '100%',
         height: '100%',
         padding: '72px 80px',
-        backgroundColor: siteConfig.themeColor,
+        backgroundColor: background,
         color: palette.title,
       },
     },
-    // The church logo sits at the top of the card, with no rule above it.
+    // Big church logo on the blue background, with no rule above it and no parent branding.
     logoSrc
       ? el('img', {
           src: logoSrc,
           width: 120,
           height: 120,
-          style: { display: 'flex', width: 120, height: 120, borderRadius: 20 },
+          style: { display: 'flex', width: 200, height: 200, borderRadius: 20 },
         })
       : null,
     el('div', { style: { display: 'flex', width: 1, height: 1 } }),
@@ -126,12 +126,12 @@ export function cardElement(siteConfig, description, logoSrc) {
       { style: { display: 'flex', flexDirection: 'column' } },
       el(
         'div',
-        { style: { display: 'flex', fontSize: 72, maxWidth: 800, lineHeight: 1.05 } },
+        { style: { display: 'flex', fontSize: 64, maxWidth: 800, lineHeight: 1.05 } },
         siteConfig.name
       ),
       el(
         'div',
-        { style: { display: 'flex', fontSize: 38, marginTop: 18, color: palette.accent } },
+        { style: { display: 'flex', fontSize: 34, marginTop: 18, color: palette.accent } },
         siteConfig.tagline
       ),
       el(
