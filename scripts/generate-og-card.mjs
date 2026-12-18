@@ -31,7 +31,7 @@
  * The font is ImageResponse's bundled sans face -- deliberately no font file
  * and no network fetch, so this runs in CI and offline.
  */
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import React from 'react'
@@ -176,7 +176,7 @@ if (isMainModule(import.meta.url, process.argv[1])) {
     pathToFileURL(path.join(ROOT, 'src', 'lib', 'site.config.ts')).href
   )
 
-  const response = new ImageResponse(cardElement(siteConfig, cardDescription()), {
+  const response = new ImageResponse(cardElement(siteConfig, cardDescription(), logoSrc), {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
   })
