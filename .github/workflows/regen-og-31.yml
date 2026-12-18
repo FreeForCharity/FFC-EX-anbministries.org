@@ -27,3 +27,4 @@ jobs:
           git add public/og-card.png src/app/need-help/page.tsx __tests__/app/need-help.test.tsx scripts/generate-og-card.mjs src/components/church-site/ChurchSite.tsx
           git diff --cached --quiet || git commit -m "chore(og): regenerate church social card and format"
           git push origin HEAD:feat/need-help-resources-31
+
