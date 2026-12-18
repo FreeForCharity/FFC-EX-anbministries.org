@@ -17,7 +17,7 @@ describe('Need Help page', () => {
       screen.getByRole('link', { name: /open the request help form/i })
     ).toHaveAttribute('href', expect.stringContaining('docs.google.com/forms'))
     expect(screen.getByText('NC 211')).toBeInTheDocument()
-    expect(screen.getByText('Weaver House')).toBeInTheDocument()
+    expect(screen.getByText('Weaver House')).toBeInTheDocument(); expect(screen.getByRole('link', { name: 'A New Beginning home' })).toHaveAttribute('href', '/'); expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument(); expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
   })
 
   it('lists verified phone and website resources for each help category', () => {
@@ -40,7 +40,6 @@ describe('Need Help page', () => {
     ]
     for (const category of categories) {
       expect(screen.getAllByText(category).length).toBeGreaterThan(0)
-    }
     }
     expect(screen.getByRole('link', { name: /1-866-719-0141/ })).toHaveAttribute(
       'href',
