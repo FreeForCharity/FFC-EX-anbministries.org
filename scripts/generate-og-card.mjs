@@ -96,62 +96,70 @@ export function cardFootnote(siteConfig) {
 export function cardElement(siteConfig, description, logoSrc) {
   const background = '#0a2f6e'
   const palette = cardPalette(background)
+  // The description is intentionally not rendered: at preview size the
+  // big full logo and the full church name must stay large and readable.
+  void description
 
   return el(
     'div',
     {
       style: {
         display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 52,
         position: 'relative',
         width: '100%',
         height: '100%',
-        padding: '48px 72px',
+        padding: '48px',
         backgroundColor: background,
         color: palette.title,
       },
     },
-    // Big church logo on the blue background, with no rule above it and no parent branding.
+    // Big, full church logo (NC outline symbol included, uncropped) beside
+    // the full church name, large enough to read at preview size.
     logoSrc
       ? el('img', {
           src: logoSrc,
-          width: 200,
-          height: 200,
-          style: { display: 'flex', width: 200, height: 200, borderRadius: 20 },
+          width: 470,
+          height: 470,
+          style: { display: 'flex', width: 470, height: 470, objectFit: 'contain' },
         })
       : null,
-    el('div', { style: { display: 'flex', width: 1, height: 1 } }),
     el(
       'div',
-      { style: { display: 'flex', flexDirection: 'column' } },
-      el(
-        'div',
-        { style: { display: 'flex', fontSize: 64, maxWidth: 1000, lineHeight: 1.05 } },
-        siteConfig.name
-      ),
-      el(
-        'div',
-        { style: { display: 'flex', fontSize: 34, marginTop: 18, color: palette.accent } },
-        siteConfig.tagline
-      ),
+      { style: { display: 'flex', flexDirection: 'column', width: 560 } },
       el(
         'div',
         {
           style: {
             display: 'flex',
-            fontSize: 26,
-            marginTop: 26,
-            lineHeight: 1.4,
-            color: palette.body,
+            fontSize: 82,
+            fontWeight: 700,
+            maxWidth: 560,
+            lineHeight: 1.05,
           },
         },
-        description
+        siteConfig.name
+      ),
+      el(
+        'div',
+        { style: { display: 'flex', fontSize: 34, marginTop: 26, color: palette.accent } },
+        siteConfig.tagline
       )
     ),
     el(
       'div',
-      { style: { display: 'flex', fontSize: 24, color: palette.footnote } },
+      {
+        style: {
+          display: 'flex',
+          position: 'absolute',
+          right: 48,
+          bottom: 36,
+          fontSize: 28,
+          color: palette.footnote,
+        },
+      },
       siteConfig.url.replace('https://', '')
     )
   )
