@@ -1,0 +1,46 @@
+name: Temporary regenerate OG card
+
+on:
+  push:
+    branches:
+      - 38-remove-thin-line-above-logo-in-og-preview-card
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    name: Regenerate OG card
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Regenerate OG card and format touched files
+        run: |
+          pnpm run og:card
+          pnpm exec prettier --write scripts/generate-og-card.mjs src/lib/siteMetadata.ts __tests__/scripts/generate-og-card.test.ts
+
+      - name: Commit regenerated card
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/og-card.png scripts/generate-og-card.mjs src/lib/siteMetadata.ts __tests__/scripts/generate-og-card.test.ts
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+            exit 0
+          fi
+          git commit -m 'chore(og): regenerate blue big-logo church social card'
+          git push origin HEAD:38-remove-thin-line-above-logo-in-og-preview-card
