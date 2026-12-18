@@ -28,3 +28,4 @@ jobs:
           git diff --cached --quiet || git commit -m "chore(og): regenerate church social card and format"
           git push origin HEAD:feat/need-help-resources-31
 
+
