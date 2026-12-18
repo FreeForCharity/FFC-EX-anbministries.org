@@ -111,12 +111,7 @@ export function cardElement(siteConfig, description, logoSrc) {
         color: palette.title,
       },
     },
-    // A rule rather than a logo: the template ships no wordmark, and blowing
-    // the 512px app icon up to card size is the artefact this card replaces.
-    // A fork with a wordmark can swap this one element for an <img>.
-    el('div', {
-      style: { display: 'flex', width: 120, height: 10, backgroundColor: palette.accent },
-    }),
+    // The church logo sits at the top of the card, with no rule above it.
     logoSrc
       ? el('img', {
           src: logoSrc,
