@@ -10,7 +10,8 @@ export const dynamic = 'force-static'
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.name,
-    short_name: siteConfig.name,
+    short_name: 'ANB Ministries',
+    id: assetPath('/'),
     description: siteConfig.shortDescription || siteConfig.description,
     start_url: assetPath('/'),
     scope: assetPath('/'),
@@ -22,11 +23,19 @@ export default function manifest(): MetadataRoute.Manifest {
         src: assetPath('/android-chrome-192x192.png'),
         sizes: '192x192',
         type: 'image/png',
+        purpose: 'any',
       },
       {
         src: assetPath('/android-chrome-512x512.png'),
         sizes: '512x512',
         type: 'image/png',
+        purpose: 'any',
+      },
+      {
+        src: assetPath('/web-app-manifest-512x512.png'),
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'maskable',
       },
     ],
   }
