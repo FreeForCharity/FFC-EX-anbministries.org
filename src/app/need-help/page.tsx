@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { assetPath } from '@/lib/assetPath'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata = pageMetadata({
@@ -252,7 +253,7 @@ export default function NeedHelpPage() {
         >
           {' '}
           <Image
-            src="/Images/logo.webp"
+            src={assetPath('/Images/logo.webp')}
             alt="A New Beginning square logo — North Carolina outline with the Triad highlighted"
             width={46}
             height={46}
