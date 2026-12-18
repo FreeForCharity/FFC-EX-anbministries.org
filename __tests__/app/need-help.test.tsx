@@ -41,6 +41,7 @@ describe('Need Help page', () => {
     for (const category of categories) {
       expect(screen.getAllByText(category).length).toBeGreaterThan(0)
     }
+    }
     expect(screen.getByRole('link', { name: /1-866-719-0141/ })).toHaveAttribute(
       'href',
       'tel:+18667190141'
