@@ -4,7 +4,6 @@ import GivePage, { metadata as giveMeta } from '../../src/app/give/page'
 import GivingPage, { metadata as givingMeta } from '../../src/app/giving/page'
 
 jest.mock('../../src/lib/replaceLocation', () => ({ replaceLocation: jest.fn() }))
-// eslint-disable-next-line import/first
 import { replaceLocation } from '../../src/lib/replaceLocation'
 
 describe('short Give addresses', () => {
