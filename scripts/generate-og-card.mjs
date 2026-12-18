@@ -115,7 +115,7 @@ export function cardElement(siteConfig, description, logoSrc) {
     // the 512px app icon up to card size is the artefact this card replaces.
     // A fork with a wordmark can swap this one element for an <img>.
     el('div', {
-      style: { display: 'flex', width: 120, height: 10, backgroundColor: palette.accent }, }), logoSrc ? el('img', { src: logoSrc, width: 120, height: 120, style: { display: 'flex', width: 120, height: 120, borderRadius: 20 } }) : null, el('div', { style: { display: 'flex', width: 1, height: 1 } },
+      style: { display: 'flex', width: 120, height: 10, backgroundColor: palette.accent }, }), logoSrc ? el('img', { src: logoSrc, width: 120, height: 120, style: { display: 'flex', width: 120, height: 120, borderRadius: 20 } }) : null, el('div', { style: { display: 'flex', width: 1, height: 1 } }
     }),
     el(
       'div',
