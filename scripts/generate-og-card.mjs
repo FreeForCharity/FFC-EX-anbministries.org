@@ -88,7 +88,7 @@ const el = React.createElement
  * is awaiting the charity, see siteConfig.pending), rather than baking a
  * dangling "EIN " into the committed PNG.
  */
-export function siteConfig.url.replace('https://', '') {
+export function cardFootnote(siteConfig) {
   const ein = String(siteConfig.ein ?? '').trim()
   return `Supported by ${siteConfig.supportedBy.name}${ein ? ` · EIN ${ein}` : ''}`
 }
