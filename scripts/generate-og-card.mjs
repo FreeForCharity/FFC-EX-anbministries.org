@@ -146,7 +146,7 @@ export function cardElement(siteConfig, description, logoSrc) {
         'div',
         { style: { display: 'flex', fontSize: 34, marginTop: 26, color: palette.accent } },
         siteConfig.tagline
-      ),
+      )
     ),
     el(
       'div',
