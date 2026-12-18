@@ -31,7 +31,7 @@
  * The font is ImageResponse's bundled sans face -- deliberately no font file
  * and no network fetch, so this runs in CI and offline.
  */
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import React from 'react'
@@ -93,7 +93,7 @@ export function cardFootnote(siteConfig) {
   return `Supported by ${siteConfig.supportedBy.name}${ein ? ` · EIN ${ein}` : ''}`
 }
 
-export function cardElement(siteConfig, description) {
+export function cardElement(siteConfig, description, logoSrc) {
   const palette = cardPalette(siteConfig.themeColor)
 
   return el(
@@ -103,6 +103,7 @@ export function cardElement(siteConfig, description) {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
+        position: 'relative',
         width: '100%',
         height: '100%',
         padding: '72px 80px',
@@ -116,10 +117,23 @@ export function cardElement(siteConfig, description) {
     el('div', {
       style: { display: 'flex', width: 120, height: 10, backgroundColor: palette.accent },
     }),
+    logoSrc
+      ? el('img', {
+          src: logoSrc,
+          width: 120,
+          height: 120,
+          style: { display: 'flex', width: 120, height: 120, borderRadius: 20 },
+        })
+      : null,
+    el('div', { style: { display: 'flex', width: 1, height: 1 } }),
     el(
       'div',
       { style: { display: 'flex', flexDirection: 'column' } },
-      el('div', { style: { display: 'flex', fontSize: 84, lineHeight: 1.05 } }, siteConfig.name),
+      el(
+        'div',
+        { style: { display: 'flex', fontSize: 72, maxWidth: 800, lineHeight: 1.05 } },
+        siteConfig.name
+      ),
       el(
         'div',
         { style: { display: 'flex', fontSize: 38, marginTop: 18, color: palette.accent } },
@@ -142,7 +156,7 @@ export function cardElement(siteConfig, description) {
     el(
       'div',
       { style: { display: 'flex', fontSize: 24, color: palette.footnote } },
-      cardFootnote(siteConfig)
+      siteConfig.url.replace('https://', '')
     )
   )
 }
@@ -176,7 +190,9 @@ if (isMainModule(import.meta.url, process.argv[1])) {
     pathToFileURL(path.join(ROOT, 'src', 'lib', 'site.config.ts')).href
   )
 
-  const response = new ImageResponse(cardElement(siteConfig, cardDescription()), {
+  const logo = await readFile(path.join(ROOT, 'public', 'Images', 'logo.png'))
+  const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
+  const response = new ImageResponse(cardElement(siteConfig, cardDescription(), logoSrc), {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
   })
