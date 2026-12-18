@@ -15,6 +15,24 @@ function withBase(text: string) {
     .join(`href='${basePath}/church-assets/`)
 }
 
+const directionsUrl =
+  'https://www.google.com/maps/search/?api=1&query=9259+US-158,+Stokesdale,+NC+27357'
+const accessibilityCss = `
+.anb-footer{background:#111827;color:#fff;padding:2rem 1rem 7rem;font-family:inherit}
+.anb-footer a{color:#fde68a;text-decoration:underline;text-underline-offset:3px}
+.anb-footer-inner{max-width:72rem;margin:0 auto;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.anb-footer h2,.anb-footer h3{color:#fff;margin:0 0 .75rem}
+.anb-footer p,.anb-footer li{line-height:1.6}
+.anb-links{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.anb-links a,.anb-sticky a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1rem;border-radius:.5rem;font-weight:700}
+input,select,textarea{font-size:16px}body{padding-bottom:84px}.nav-links a,.mobile-links a{min-height:44px;display:inline-flex;align-items:center}.anb-sticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111827;padding:.5rem max(.5rem,env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;box-shadow:0 -4px 20px rgba(0,0,0,.35)}
+.anb-sticky a{background:#fff;color:#111827;text-decoration:none;text-align:center}
+.anb-sticky a:first-child{background:#f7c948;color:#111827}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f7c948!important;outline-offset:3px}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+img{max-width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+`
 export default function ChurchSite() {
   const ran = useRef(false)
 
@@ -31,6 +49,111 @@ export default function ChurchSite() {
     <>
       <style dangerouslySetInnerHTML={{ __html: churchStyle }} />
       <div dangerouslySetInnerHTML={{ __html: withBase(churchBody) }} />
+      <style>{accessibilityCss}</style>
+      <footer className="anb-footer" aria-label="Church contact and service information">
+        <div className="anb-footer-inner">
+          <section>
+            <h2>A New Beginning Triad Church of Faith</h2>
+            <p>
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get directions to 9259 US-158, Stokesdale, NC 27357 on Google Maps"
+              >
+                9259 US-158, Stokesdale, NC 27357
+              </a>
+            </p>
+            <p>
+              <a href="tel:+13364023351">Call 336-402-3351</a> |{' '}
+              <a href="sms:+13364023351">Text 336-402-3351</a>
+            </p>
+            <p>
+              <a href="mailto:anbmins@gmail.com">anbmins@gmail.com</a>
+            </p>
+          </section>
+          <section>
+            <h3>Service Times</h3>
+            <ul className="anb-links">
+              <li>Sunday Worship: 10:45-11:30 AM</li>
+              <li>Tuesday Bible Study: 11:00 AM-12:00 PM</li>
+              <li>Prayer, Monday-Saturday: 8:30-9:00 AM</li>
+              <li>YouTube: Sundays at 1:00 PM</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Quick Links</h3>
+            <ul className="anb-links">
+              <li>
+                <a href="#/plan-your-visit">Plan Your Visit</a>
+              </li>
+              <li>
+                <a href="https://youtu.be/fyFJYJsS2Ms" target="_blank" rel="noopener noreferrer">
+                  Watch Latest Teaching
+                </a>
+              </li>
+              <li>
+                <a href="#prayer">Prayer</a>
+              </li>
+              <li>
+                <a href="mailto:anbmins@gmail.com?subject=Prayer%20Request">
+                  Email a Prayer Request
+                </a>
+              </li>
+              <li>
+                <a href={`${basePath}/need-help/`}>Need Help</a>
+              </li>
+              <li>
+                <a href={directionsUrl} target="_blank" rel="noopener noreferrer">
+                  Directions on Google Maps
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3>Follow Us</h3>
+            <ul className="anb-links">
+              <li>
+                <a
+                  href="https://www.facebook.com/ANBTCF"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="A New Beginning on Facebook"
+                >
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/@anbministries"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="A New Beginning on YouTube"
+                >
+                  YouTube
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </footer>
+      <nav className="anb-sticky" aria-label="Quick contact">
+        <a href="tel:+13364023351" aria-label="Call A New Beginning at 336-402-3351">
+          Call
+        </a>
+        <a href="sms:+13364023351" aria-label="Text A New Beginning at 336-402-3351">
+          Text
+        </a>
+        <a
+          href={directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Directions to 9259 US-158 on Google Maps"
+        >
+          Directions
+        </a>
+        <a href={`${basePath}/need-help/`}>Need Help</a>
+      </nav>
     </>
   )
 }

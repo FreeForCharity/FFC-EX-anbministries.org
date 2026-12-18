@@ -23,7 +23,8 @@ describe('manifest and Lighthouse parity', () => {
     expect(manifest()).toEqual(
       expect.objectContaining({
         name: siteConfig.name,
-        short_name: siteConfig.name,
+        short_name: 'ANB Ministries',
+        id: '/',
         description: siteConfig.shortDescription,
         start_url: '/',
         scope: '/',
@@ -35,11 +36,19 @@ describe('manifest and Lighthouse parity', () => {
             src: '/android-chrome-192x192.png',
             sizes: '192x192',
             type: 'image/png',
+            purpose: 'any',
           },
           {
             src: '/android-chrome-512x512.png',
             sizes: '512x512',
             type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/web-app-manifest-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
           },
         ],
       })
@@ -60,6 +69,7 @@ describe('manifest and Lighthouse parity', () => {
     expect(generated.icons?.map((icon) => icon.src)).toEqual([
       '/FFC-IN-Footer_Only_Template/android-chrome-192x192.png',
       '/FFC-IN-Footer_Only_Template/android-chrome-512x512.png',
+      '/FFC-IN-Footer_Only_Template/web-app-manifest-512x512.png',
     ])
 
     jest.resetModules()
