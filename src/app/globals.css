@@ -2,8 +2,10 @@
 @import 'tailwindcss';
 
 :root {
-  /* Brand tokens */
-  --ffc-primary: #2a6682;
+  /* Brand tokens — primary is the deepened logo blue #0077B6 so white text on it
+     passes contrast (4.87:1); exact logo blue #00A3E8 and cream #EFE3AF are the
+     church-site accent tokens in src/components/church-site/content.ts. */
+  --ffc-primary: #0077b6;
   --ffc-accent: #f58629;
   --ffc-yellow: #f5c045;
   --ffc-black: #000000;
@@ -188,7 +190,7 @@ body {
   color: #000000;
   border-radius: 0.375rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  outline: 2px solid #2a6682;
+  outline: 2px solid #0077b6;
   outline-offset: 2px;
   text-decoration: underline;
 }
