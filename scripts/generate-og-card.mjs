@@ -88,12 +88,12 @@ const el = React.createElement
  * is awaiting the charity, see siteConfig.pending), rather than baking a
  * dangling "EIN " into the committed PNG.
  */
-export function cardFootnote(siteConfig) {
+export function siteConfig.url.replace('https://', '') {
   const ein = String(siteConfig.ein ?? '').trim()
   return `Supported by ${siteConfig.supportedBy.name}${ein ? ` · EIN ${ein}` : ''}`
 }
 
-export function cardElement(siteConfig, description) {
+export function cardElement(siteConfig, description, logoSrc) {
   const palette = cardPalette(siteConfig.themeColor)
 
   return el(
@@ -102,7 +102,7 @@ export function cardElement(siteConfig, description) {
       style: {
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
+        justifyContent: 'space-between', position: 'relative',
         width: '100%',
         height: '100%',
         padding: '72px 80px',
@@ -119,7 +119,7 @@ export function cardElement(siteConfig, description) {
     el(
       'div',
       { style: { display: 'flex', flexDirection: 'column' } },
-      el('div', { style: { display: 'flex', fontSize: 84, lineHeight: 1.05 } }, siteConfig.name),
+      el('div', { style: { display: 'flex', fontSize: 72, maxWidth: 800, lineHeight: 1.05 } }, siteConfig.name),
       el(
         'div',
         { style: { display: 'flex', fontSize: 38, marginTop: 18, color: palette.accent } },
@@ -142,7 +142,7 @@ export function cardElement(siteConfig, description) {
     el(
       'div',
       { style: { display: 'flex', fontSize: 24, color: palette.footnote } },
-      cardFootnote(siteConfig)
+      siteConfig.url.replace('https://', '')
     )
   )
 }
@@ -176,7 +176,7 @@ if (isMainModule(import.meta.url, process.argv[1])) {
     pathToFileURL(path.join(ROOT, 'src', 'lib', 'site.config.ts')).href
   )
 
-  const response = new ImageResponse(cardElement(siteConfig, cardDescription(), logoSrc), {
+  const logo = await readFile(path.join(ROOT, 'public', 'Images', 'logo.webp')); const logoSrc = `data:image/webp;base64,${logo.toString('base64')}`; const response = new ImageResponse(cardElement(siteConfig, cardDescription(), logoSrc), {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
   })
