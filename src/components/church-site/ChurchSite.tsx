@@ -133,6 +133,26 @@ export default function ChurchSite() {
                   YouTube
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://www.tiktok.com/@anbministries"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="A New Beginning on TikTok"
+                >
+                  TikTok
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://x.com/anbministries"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="A New Beginning on X"
+                >
+                  X
+                </a>
+              </li>
             </ul>
           </section>
         </div>
