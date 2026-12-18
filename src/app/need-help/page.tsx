@@ -273,14 +273,14 @@ export default function NeedHelpPage() {
               Triad Church of Faith • Stokesdale, NC
             </span>{' '}
           </span>{' '}
-        </Link>{' '}
+        </Link>
         <nav
           aria-label="Main"
           style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 4 }}
         >
           {' '}
           {menuItems.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               aria-current={item.label === 'Need Help' ? 'page' : undefined}
@@ -292,10 +292,10 @@ export default function NeedHelpPage() {
               }}
             >
               {' '}
-              {item.label}{' '}
-            </a>
+              {item.label}</Link>
+          
           ))}{' '}
-          <a
+          <Link
             href="/#/give"
             style={{
               background: '#075985',
@@ -307,8 +307,8 @@ export default function NeedHelpPage() {
             }}
           >
             {' '}
-            Give{' '}
-          </a>{' '}
+            Give</Link>
+        
         </nav>{' '}
       </header>
       <main
