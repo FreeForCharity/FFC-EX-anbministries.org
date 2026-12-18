@@ -1,4 +1,5 @@
-import Image from 'next/image'; import Link from 'next/link'
+import Image from 'next/image'
+import Link from 'next/link'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata = pageMetadata({
@@ -201,8 +202,7 @@ const resources = [
   {
     category: 'Shelter',
     name: 'Pathways',
-    detail:
-      'Temporary housing and support for families experiencing homelessness in Greensboro.',
+    detail: 'Temporary housing and support for families experiencing homelessness in Greensboro.',
     phoneLabel: '336-271-5959',
     phoneHref: 'tel:+13362715959',
     websiteLabel: 'greensborourbanministry.org',
@@ -210,134 +210,233 @@ const resources = [
   },
 ]
 
-const menuItems = [ { label: 'Need Help', href: '/need-help' }, { label: 'Home', href: '/' }, { label: 'Visit', href: '/#/visit' }, { label: 'Beliefs', href: '/#/beliefs' }, { label: 'Events', href: '/#/events' }, { label: 'Devotionals', href: '/#/devotionals' }, { label: 'Kids & Families', href: '/#/kids' }, { label: 'Transcripts', href: '/#/transcripts' }, { label: 'Our Story', href: '/#/our-story' }, ]; export default function NeedHelpPage() {
-  return ( <> <header style={{ background: '#fff', borderBottom: '3px solid #efe3af', padding: '14px 20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, justifyContent: 'space-between', fontFamily: 'Georgia, serif' }}> <Link href="/" aria-label="A New Beginning home" style={{ display: 'flex', alignItems: 'center', gap: 12, color: '#123a5f', textDecoration: 'none' }}> <Image src="/Images/logo.webp" alt="A New Beginning square logo — North Carolina outline with the Triad highlighted" width={46} height={46} style={{ borderRadius: 10 }} /> <span> <strong style={{ display: 'block', fontSize: 17 }}>A New Beginning</strong> <span style={{ display: 'block', fontSize: 11, letterSpacing: 1, textTransform: 'uppercase' }}>Triad Church of Faith • Stokesdale, NC</span> </span> </Link> <nav aria-label="Main" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 4 }}> {menuItems.map((item) => ( <a key={item.label} href={item.href} aria-current={item.label === 'Need Help' ? 'page' : undefined} style={{ color: '#123a5f', textDecoration: 'none', fontWeight: 600, padding: '10px 8px' }}> {item.label} </a> ))} <a href="/#/give" style={{ background: '#075985', color: '#fff', textDecoration: 'none', fontWeight: 700, padding: '10px 18px', borderRadius: 999 }}> Give </a> </nav> </header>
-    <main
-      id="main-content"
-      style={{ maxWidth: 880, margin: '0 auto', padding: '48px 20px 72px', lineHeight: 1.6 }}
-    >
-      <p style={{ letterSpacing: 2, textTransform: 'uppercase', fontSize: 13, fontWeight: 700 }}>
-        A New Beginning Triad Church of Faith
-      </p>
-      <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px' }}>Need Help</h1>
-      <p style={{ fontSize: 19 }}>
-        You are not alone. Reach out to the church, or contact a trusted local resource below.
-      </p>
-      <section
-        aria-label="Emergency help"
+const menuItems = [
+  { label: 'Need Help', href: '/need-help' },
+  { label: 'Home', href: '/' },
+  { label: 'Visit', href: '/#/visit' },
+  { label: 'Beliefs', href: '/#/beliefs' },
+  { label: 'Events', href: '/#/events' },
+  { label: 'Devotionals', href: '/#/devotionals' },
+  { label: 'Kids & Families', href: '/#/kids' },
+  { label: 'Transcripts', href: '/#/transcripts' },
+  { label: 'Our Story', href: '/#/our-story' },
+]
+export default function NeedHelpPage() {
+  return (
+    <>
+      {' '}
+      <header
         style={{
-          border: '2px solid #b91c1c',
-          borderRadius: 16,
-          padding: 20,
-          margin: '28px 0',
-          background: '#fef2f2',
+          background: '#fff',
+          borderBottom: '3px solid #efe3af',
+          padding: '14px 20px',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: 16,
+          justifyContent: 'space-between',
+          fontFamily: 'Georgia, serif',
         }}
       >
-        <h2 style={{ marginTop: 0 }}>Emergency help</h2>
-        <p>
-          If you or someone else is in immediate danger, call <a href="tel:911">911</a>. If you
-          are in emotional crisis, call or text <a href="tel:988">988</a> for the Suicide and
-          Crisis Lifeline, available 24 hours a day.
-        </p>
-      </section>
-      <section aria-label="Request help from the church" style={{ margin: '36px 0' }}>
-        <h2 style={{ marginTop: 0 }}>Request help from the church</h2>
-        <p>
-          Tell us what you need using our request form, or contact the church directly at{' '}
-          <a href="tel:+13364023351">336-402-3351</a> or{' '}
-          <a href="mailto:anbmins@gmail.com">anbmins@gmail.com</a>.
-        </p>
-        <p>
+        {' '}
+        <Link
+          href="/"
+          aria-label="A New Beginning home"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            color: '#123a5f',
+            textDecoration: 'none',
+          }}
+        >
+          {' '}
+          <Image
+            src="/Images/logo.webp"
+            alt="A New Beginning square logo — North Carolina outline with the Triad highlighted"
+            width={46}
+            height={46}
+            style={{ borderRadius: 10 }}
+          />{' '}
+          <span>
+            {' '}
+            <strong style={{ display: 'block', fontSize: 17 }}>A New Beginning</strong>{' '}
+            <span
+              style={{
+                display: 'block',
+                fontSize: 11,
+                letterSpacing: 1,
+                textTransform: 'uppercase',
+              }}
+            >
+              Triad Church of Faith • Stokesdale, NC
+            </span>{' '}
+          </span>{' '}
+        </Link>{' '}
+        <nav
+          aria-label="Main"
+          style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 4 }}
+        >
+          {' '}
+          {menuItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              aria-current={item.label === 'Need Help' ? 'page' : undefined}
+              style={{
+                color: '#123a5f',
+                textDecoration: 'none',
+                fontWeight: 600,
+                padding: '10px 8px',
+              }}
+            >
+              {' '}
+              {item.label}{' '}
+            </a>
+          ))}{' '}
           <a
-            href={FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/#/give"
             style={{
-              display: 'inline-block',
-              background: '#7c2d12',
+              background: '#075985',
               color: '#fff',
-              padding: '12px 22px',
-              borderRadius: 999,
-              fontWeight: 700,
               textDecoration: 'none',
+              fontWeight: 700,
+              padding: '10px 18px',
+              borderRadius: 999,
             }}
           >
-            Open the Request Help form
-          </a>
+            {' '}
+            Give{' '}
+          </a>{' '}
+        </nav>{' '}
+      </header>
+      <main
+        id="main-content"
+        style={{ maxWidth: 880, margin: '0 auto', padding: '48px 20px 72px', lineHeight: 1.6 }}
+      >
+        <p style={{ letterSpacing: 2, textTransform: 'uppercase', fontSize: 13, fontWeight: 700 }}>
+          A New Beginning Triad Church of Faith
         </p>
-        <p>
-          Canned food may be available at any time, but please contact us first so we can arrange a
-          pickup time. Other help depends on availability and donations, and we cannot promise to
-          pay bills. If we cannot meet a need directly, we will try to connect you with a local
-          resource that can.
+        <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px' }}>Need Help</h1>
+        <p style={{ fontSize: 19 }}>
+          You are not alone. Reach out to the church, or contact a trusted local resource below.
         </p>
-      </section>
-      <section aria-label="Community resources">
-        <h2>Community resources</h2>
-        <p>
-          Phone numbers and websites were checked against official sources on December 18, 2026.
-          Programs, eligibility, and funding change, so please call to confirm before you travel.
-        </p>
-        <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 16 }}>
-          {resources.map((resource) => (
-            <li
-              key={resource.name}
-              style={{ border: '1px solid #d6d3d1', borderRadius: 16, padding: 20 }}
+        <section
+          aria-label="Emergency help"
+          style={{
+            border: '2px solid #b91c1c',
+            borderRadius: 16,
+            padding: 20,
+            margin: '28px 0',
+            background: '#fef2f2',
+          }}
+        >
+          <h2 style={{ marginTop: 0 }}>Emergency help</h2>
+          <p>
+            If you or someone else is in immediate danger, call <a href="tel:911">911</a>. If you
+            are in emotional crisis, call or text <a href="tel:988">988</a> for the Suicide and
+            Crisis Lifeline, available 24 hours a day.
+          </p>
+        </section>
+        <section aria-label="Request help from the church" style={{ margin: '36px 0' }}>
+          <h2 style={{ marginTop: 0 }}>Request help from the church</h2>
+          <p>
+            Tell us what you need using our request form, or contact the church directly at{' '}
+            <a href="tel:+13364023351">336-402-3351</a> or{' '}
+            <a href="mailto:anbmins@gmail.com">anbmins@gmail.com</a>.
+          </p>
+          <p>
+            <a
+              href={FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-block',
+                background: '#7c2d12',
+                color: '#fff',
+                padding: '12px 22px',
+                borderRadius: 999,
+                fontWeight: 700,
+                textDecoration: 'none',
+              }}
             >
-              <p
-                style={{
-                  margin: '0 0 4px',
-                  color: '#7c2d12',
-                  fontSize: 13,
-                  fontWeight: 700,
-                  letterSpacing: 1,
-                  textTransform: 'uppercase',
-                }}
+              Open the Request Help form
+            </a>
+          </p>
+          <p>
+            Canned food may be available at any time, but please contact us first so we can arrange
+            a pickup time. Other help depends on availability and donations, and we cannot promise
+            to pay bills. If we cannot meet a need directly, we will try to connect you with a local
+            resource that can.
+          </p>
+        </section>
+        <section aria-label="Community resources">
+          <h2>Community resources</h2>
+          <p>
+            Phone numbers and websites were checked against official sources on December 18, 2026.
+            Programs, eligibility, and funding change, so please call to confirm before you travel.
+          </p>
+          <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 16 }}>
+            {resources.map((resource) => (
+              <li
+                key={resource.name}
+                style={{ border: '1px solid #d6d3d1', borderRadius: 16, padding: 20 }}
               >
-                {resource.category}
-              </p>
-              <h3 style={{ margin: '0 0 6px' }}>{resource.name}</h3>
-              <p style={{ margin: '0 0 8px' }}>{resource.detail}</p>
-              <p
-                style={{
-                  margin: 0,
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '4px 20px',
-                }}
-              >
-                <a
-                  href={resource.phoneHref}
+                <p
                   style={{
+                    margin: '0 0 4px',
+                    color: '#7c2d12',
+                    fontSize: 13,
                     fontWeight: 700,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    minHeight: 44,
+                    letterSpacing: 1,
+                    textTransform: 'uppercase',
                   }}
                 >
-                  {resource.phoneLabel}
-                </a>
-                <a
-                  href={resource.websiteHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {resource.category}
+                </p>
+                <h3 style={{ margin: '0 0 6px' }}>{resource.name}</h3>
+                <p style={{ margin: '0 0 8px' }}>{resource.detail}</p>
+                <p
                   style={{
-                    fontWeight: 700,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    minHeight: 44,
+                    margin: 0,
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '4px 20px',
                   }}
                 >
-                  {resource.websiteLabel}
-                </a>
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <p style={{ marginTop: 36 }}>
-        <Link href="/">Back to the home page</Link>
-      </p>
-    </main> </>
+                  <a
+                    href={resource.phoneHref}
+                    style={{
+                      fontWeight: 700,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      minHeight: 44,
+                    }}
+                  >
+                    {resource.phoneLabel}
+                  </a>
+                  <a
+                    href={resource.websiteHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      fontWeight: 700,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      minHeight: 44,
+                    }}
+                  >
+                    {resource.websiteLabel}
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <p style={{ marginTop: 36 }}>
+          <Link href="/">Back to the home page</Link>
+        </p>
+      </main>{' '}
+    </>
   )
 }

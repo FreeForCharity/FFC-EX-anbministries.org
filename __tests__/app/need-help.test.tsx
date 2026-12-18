@@ -13,11 +13,15 @@ describe('Need Help page', () => {
     expect(screen.getByRole('heading', { name: /need help/i })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: '911' })).toHaveAttribute('href', 'tel:911')
     expect(screen.getByRole('link', { name: '988' })).toHaveAttribute('href', 'tel:988')
-    expect(
-      screen.getByRole('link', { name: /open the request help form/i })
-    ).toHaveAttribute('href', expect.stringContaining('docs.google.com/forms'))
+    expect(screen.getByRole('link', { name: /open the request help form/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('docs.google.com/forms')
+    )
     expect(screen.getByText('NC 211')).toBeInTheDocument()
-    expect(screen.getByText('Weaver House')).toBeInTheDocument(); expect(screen.getByRole('link', { name: 'A New Beginning home' })).toHaveAttribute('href', '/'); expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument(); expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
+    expect(screen.getByText('Weaver House')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'A New Beginning home' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
   })
 
   it('lists verified phone and website resources for each help category', () => {

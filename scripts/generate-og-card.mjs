@@ -102,7 +102,8 @@ export function cardElement(siteConfig, description, logoSrc) {
       style: {
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between', position: 'relative',
+        justifyContent: 'space-between',
+        position: 'relative',
         width: '100%',
         height: '100%',
         padding: '72px 80px',
@@ -119,7 +120,11 @@ export function cardElement(siteConfig, description, logoSrc) {
     el(
       'div',
       { style: { display: 'flex', flexDirection: 'column' } },
-      el('div', { style: { display: 'flex', fontSize: 72, maxWidth: 800, lineHeight: 1.05 } }, siteConfig.name),
+      el(
+        'div',
+        { style: { display: 'flex', fontSize: 72, maxWidth: 800, lineHeight: 1.05 } },
+        siteConfig.name
+      ),
       el(
         'div',
         { style: { display: 'flex', fontSize: 38, marginTop: 18, color: palette.accent } },
@@ -176,7 +181,9 @@ if (isMainModule(import.meta.url, process.argv[1])) {
     pathToFileURL(path.join(ROOT, 'src', 'lib', 'site.config.ts')).href
   )
 
-  const logo = await readFile(path.join(ROOT, 'public', 'Images', 'logo.webp')); const logoSrc = `data:image/webp;base64,${logo.toString('base64')}`; const response = new ImageResponse(cardElement(siteConfig, cardDescription(), logoSrc), {
+  const logo = await readFile(path.join(ROOT, 'public', 'Images', 'logo.webp'))
+  const logoSrc = `data:image/webp;base64,${logo.toString('base64')}`
+  const response = new ImageResponse(cardElement(siteConfig, cardDescription(), logoSrc), {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
   })
