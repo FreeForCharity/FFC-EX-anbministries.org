@@ -94,7 +94,8 @@ export function cardFootnote(siteConfig) {
 }
 
 export function cardElement(siteConfig, description, logoSrc) {
-  const background = '#0a2f6e'; const palette = cardPalette(background)
+  const background = '#0a2f6e'
+  const palette = cardPalette(background)
 
   return el(
     'div',
