@@ -18,13 +18,14 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run og:card
+      - run: pnpm dlx sharp-cli -i public/Images/logo.webp -o public/Images/logo.png
+      -           run: pnpm run og:card
       - run: pnpm exec prettier --write src/app/need-help/page.tsx __tests__/app/need-help.test.tsx scripts/generate-og-card.mjs src/components/church-site/ChurchSite.tsx
       - name: Commit regenerated card and formatting
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/og-card.png src/app/need-help/page.tsx __tests__/app/need-help.test.tsx scripts/generate-og-card.mjs src/components/church-site/ChurchSite.tsx
+          git add public/og-card.png public/Images/logo.png src/app/need-help/page.tsx __tests__/app/need-help.test.tsx scripts/generate-og-card.mjs src/components/church-site/ChurchSite.tsx
           git diff --cached --quiet || git commit -m "chore(og): regenerate church social card and format"
           git push origin HEAD:feat/need-help-resources-31
 
