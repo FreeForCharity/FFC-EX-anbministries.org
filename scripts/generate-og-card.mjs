@@ -181,8 +181,8 @@ if (isMainModule(import.meta.url, process.argv[1])) {
     pathToFileURL(path.join(ROOT, 'src', 'lib', 'site.config.ts')).href
   )
 
-  const logo = await readFile(path.join(ROOT, 'public', 'Images', 'logo.webp'))
-  const logoSrc = `data:image/webp;base64,${logo.toString('base64')}`
+  const logo = await readFile(path.join(ROOT, 'public', 'Images', 'logo.png'))
+  const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
   const response = new ImageResponse(cardElement(siteConfig, cardDescription(), logoSrc), {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
