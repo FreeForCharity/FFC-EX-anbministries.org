@@ -247,7 +247,7 @@ export default function NeedHelpPage() {
             display: 'flex',
             alignItems: 'center',
             gap: 12,
-            color: '#123a5f',
+            color: '#002f52',
             textDecoration: 'none',
           }}
         >
@@ -285,7 +285,7 @@ export default function NeedHelpPage() {
               href={item.href}
               aria-current={item.label === 'Need Help' ? 'page' : undefined}
               style={{
-                color: '#123a5f',
+                color: '#002f52',
                 textDecoration: 'none',
                 fontWeight: 600,
                 padding: '10px 8px',
@@ -298,7 +298,7 @@ export default function NeedHelpPage() {
           <Link
             href="/#/give"
             style={{
-              background: '#075985',
+              background: '#004a82',
               color: '#fff',
               textDecoration: 'none',
               fontWeight: 700,
@@ -313,12 +313,28 @@ export default function NeedHelpPage() {
       </header>
       <main
         id="main-content"
-        style={{ maxWidth: 880, margin: '0 auto', padding: '48px 20px 72px', lineHeight: 1.6 }}
+        style={{
+          maxWidth: 880,
+          margin: '0 auto',
+          padding: '48px 20px 72px',
+          lineHeight: 1.6,
+          color: '#334155',
+        }}
       >
-        <p style={{ letterSpacing: 2, textTransform: 'uppercase', fontSize: 13, fontWeight: 700 }}>
+        <p
+          style={{
+            letterSpacing: 2,
+            textTransform: 'uppercase',
+            fontSize: 13,
+            fontWeight: 700,
+            color: '#0077b6',
+          }}
+        >
           A New Beginning Triad Church of Faith
         </p>
-        <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px' }}>Need Help</h1>
+        <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px', color: '#002f52' }}>
+          Need Help
+        </h1>
         <p style={{ fontSize: 19 }}>
           You are not alone. Reach out to the church, or contact a trusted local resource below.
         </p>
@@ -332,7 +348,7 @@ export default function NeedHelpPage() {
             background: '#fef2f2',
           }}
         >
-          <h2 style={{ marginTop: 0 }}>Emergency help</h2>
+          <h2 style={{ marginTop: 0, color: '#002f52' }}>Emergency help</h2>
           <p>
             If you or someone else is in immediate danger, call <a href="tel:911">911</a>. If you
             are in emotional crisis, call or text <a href="tel:988">988</a> for the Suicide and
@@ -340,7 +356,7 @@ export default function NeedHelpPage() {
           </p>
         </section>
         <section aria-label="Request help from the church" style={{ margin: '36px 0' }}>
-          <h2 style={{ marginTop: 0 }}>Request help from the church</h2>
+          <h2 style={{ marginTop: 0, color: '#002f52' }}>Request help from the church</h2>
           <p>
             Tell us what you need using our request form, or contact the church directly at{' '}
             <a href="tel:+13364023351">336-402-3351</a> or{' '}
@@ -353,7 +369,7 @@ export default function NeedHelpPage() {
               rel="noopener noreferrer"
               style={{
                 display: 'inline-block',
-                background: '#7c2d12',
+                background: '#004a82',
                 color: '#fff',
                 padding: '12px 22px',
                 borderRadius: 999,
@@ -372,7 +388,7 @@ export default function NeedHelpPage() {
           </p>
         </section>
         <section aria-label="Community resources">
-          <h2>Community resources</h2>
+          <h2 style={{ color: '#002f52' }}>Community resources</h2>
           <p>
             Phone numbers and websites were checked against official sources on December 18, 2026.
             Programs, eligibility, and funding change, so please call to confirm before you travel.
@@ -381,12 +397,12 @@ export default function NeedHelpPage() {
             {resources.map((resource) => (
               <li
                 key={resource.name}
-                style={{ border: '1px solid #d6d3d1', borderRadius: 16, padding: 20 }}
+                style={{ border: '1px solid #dbe7f3', borderRadius: 16, padding: 20 }}
               >
                 <p
                   style={{
                     margin: '0 0 4px',
-                    color: '#7c2d12',
+                    color: '#004a82',
                     fontSize: 13,
                     fontWeight: 700,
                     letterSpacing: 1,
@@ -395,7 +411,7 @@ export default function NeedHelpPage() {
                 >
                   {resource.category}
                 </p>
-                <h3 style={{ margin: '0 0 6px' }}>{resource.name}</h3>
+                <h3 style={{ margin: '0 0 6px', color: '#002f52' }}>{resource.name}</h3>
                 <p style={{ margin: '0 0 8px' }}>{resource.detail}</p>
                 <p
                   style={{
