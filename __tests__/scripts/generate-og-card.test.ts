@@ -137,8 +137,8 @@ describe('social card layout', () => {
           color: element.props.style.color,
           firstType: first.type,
           logoWidth: first.props.width,
-        logoObjectFit: first.props.style.objectFit,
-        nameFontSize: element.props.children[1].props.children[0].props.style.fontSize,
+          logoObjectFit: first.props.style.objectFit,
+          nameFontSize: element.props.children[1].props.children[0].props.style.fontSize,
           logoHeight: first.props.height,
           rendered: JSON.stringify(element),
         }
