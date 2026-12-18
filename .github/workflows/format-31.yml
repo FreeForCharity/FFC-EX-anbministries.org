@@ -13,8 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: npm
-      - run: npm ci
+      - run: corepack enable && pnpm install --frozen-lockfile
       - run: npx prettier --write src/app/need-help/page.tsx __tests__/app/need-help.test.tsx src/components/church-site/ChurchSite.tsx scripts/generate-og-card.mjs
       - run: |
           git config user.name "github-actions[bot]"
