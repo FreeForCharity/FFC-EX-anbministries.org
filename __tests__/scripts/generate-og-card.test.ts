@@ -111,3 +111,46 @@ describe('run-as-script guard', () => {
     expect(source).not.toMatch(/`file:\/\/\$\{/)
   })
 })
+
+describe('social card layout', () => {
+  // The card is the church's own: logo-blue background, a big logo first
+  // (no thin rule above it), the name in white, a cream accent, and no
+  // parent-organization branding.
+  it('renders a big logo on blue with white name, cream accent, and no parents', () => {
+    const card = evaluate(
+      `(() => {
+        const element = m.cardElement(
+          {
+            name: 'Example Church',
+            tagline: 'A tagline',
+            url: 'https://example.org',
+            themeColor: '#ffffff',
+            supportedBy: { name: 'Parent Org' },
+            ein: '',
+          },
+          'A description',
+          'data:image/png;base64,x'
+        )
+        const first = element.props.children[0]
+        return {
+          background: element.props.style.backgroundColor,
+          color: element.props.style.color,
+          firstType: first.type,
+          logoWidth: first.props.width,
+          logoHeight: first.props.height,
+          rendered: JSON.stringify(element),
+        }
+      })()`
+    ) as Record<string, string | number>
+
+    expect(card.background).toBe('#0a2f6e')
+    expect(card.color).toBe('#ffffff')
+    expect(card.firstType).toBe('img')
+    expect(card.logoWidth).toBe(200)
+    expect(card.logoHeight).toBe(200)
+    expect(card.rendered).toContain('#f3e5c3')
+    expect(card.rendered).toContain('Example Church')
+    expect(card.rendered).not.toContain('Parent Org')
+    expect(card.rendered).not.toContain('Supported by')
+  })
+})

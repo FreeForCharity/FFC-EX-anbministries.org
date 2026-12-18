@@ -78,7 +78,7 @@ export function cardPalette(backgroundHex) {
 
   return isLight
     ? { title: '#0b1020', accent: '#0f766e', body: '#374151', footnote: '#4b5563' }
-    : { title: '#ffffff', accent: '#5eead4', body: '#c7cbe0', footnote: '#9aa1c0' }
+    : { title: '#ffffff', accent: '#f3e5c3', body: '#e6edfb', footnote: '#f3e5c3' }
 }
 
 const el = React.createElement
@@ -94,7 +94,8 @@ export function cardFootnote(siteConfig) {
 }
 
 export function cardElement(siteConfig, description, logoSrc) {
-  const palette = cardPalette(siteConfig.themeColor)
+  const background = '#0a2f6e'
+  const palette = cardPalette(background)
 
   return el(
     'div',
@@ -106,23 +107,18 @@ export function cardElement(siteConfig, description, logoSrc) {
         position: 'relative',
         width: '100%',
         height: '100%',
-        padding: '72px 80px',
-        backgroundColor: siteConfig.themeColor,
+        padding: '48px 72px',
+        backgroundColor: background,
         color: palette.title,
       },
     },
-    // A rule rather than a logo: the template ships no wordmark, and blowing
-    // the 512px app icon up to card size is the artefact this card replaces.
-    // A fork with a wordmark can swap this one element for an <img>.
-    el('div', {
-      style: { display: 'flex', width: 120, height: 10, backgroundColor: palette.accent },
-    }),
+    // Big church logo on the blue background, with no rule above it and no parent branding.
     logoSrc
       ? el('img', {
           src: logoSrc,
-          width: 120,
-          height: 120,
-          style: { display: 'flex', width: 120, height: 120, borderRadius: 20 },
+          width: 200,
+          height: 200,
+          style: { display: 'flex', width: 200, height: 200, borderRadius: 20 },
         })
       : null,
     el('div', { style: { display: 'flex', width: 1, height: 1 } }),
@@ -131,12 +127,12 @@ export function cardElement(siteConfig, description, logoSrc) {
       { style: { display: 'flex', flexDirection: 'column' } },
       el(
         'div',
-        { style: { display: 'flex', fontSize: 72, maxWidth: 800, lineHeight: 1.05 } },
+        { style: { display: 'flex', fontSize: 64, maxWidth: 1000, lineHeight: 1.05 } },
         siteConfig.name
       ),
       el(
         'div',
-        { style: { display: 'flex', fontSize: 38, marginTop: 18, color: palette.accent } },
+        { style: { display: 'flex', fontSize: 34, marginTop: 18, color: palette.accent } },
         siteConfig.tagline
       ),
       el(
@@ -144,7 +140,7 @@ export function cardElement(siteConfig, description, logoSrc) {
         {
           style: {
             display: 'flex',
-            fontSize: 28,
+            fontSize: 26,
             marginTop: 26,
             lineHeight: 1.4,
             color: palette.body,
