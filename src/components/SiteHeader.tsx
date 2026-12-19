@@ -1,9 +1,9 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { assetPath } from '@/lib/assetPath';
+import { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { assetPath } from '@/lib/assetPath'
 
 const NAV_ITEMS = [
   { label: 'Need Help', href: '/need-help' },
@@ -16,14 +16,14 @@ const NAV_ITEMS = [
   { label: 'Transcripts', href: '/transcripts' },
   { label: 'Our Story', href: '/our-story' },
   { label: 'Give', href: '/giving' },
-];
+]
 
 /**
  * Shared site header matching the standard header used on the other
  * pages (logo, primary navigation, mobile menu button, and Give).
  */
 export default function SiteHeader({ currentPath }: { currentPath?: string }) {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#DCE8F2] bg-white/95 backdrop-blur">
@@ -41,8 +41,12 @@ export default function SiteHeader({ currentPath }: { currentPath?: string }) {
             className="h-[46px] w-[46px] rounded-[10px] object-cover shadow-[0_6px_16px_rgba(0,163,232,0.35)]"
           />
           <span>
-            <span className="block font-serif text-[15px] leading-[1.1] font-bold">A New Beginning</span>
-            <span className="block font-serif text-[11px] font-bold tracking-[0.08em] text-[#526A82] uppercase">
+            <span className="block font-serif text-[15px] leading-[1.1] font-bold">
+              A New Beginning
+            </span>
+            <span
+              className="block font-serif text-[11px] font-bold tracking-[0.08em] text-[#526A82] uppercase"
+            >
               Triad Church of Faith
             </span>
           </span>
@@ -52,7 +56,7 @@ export default function SiteHeader({ currentPath }: { currentPath?: string }) {
           className="ml-auto hidden flex-wrap items-center justify-end gap-1 lg:flex"
         >
           {NAV_ITEMS.map((item) => {
-            const isCurrent = item.href === currentPath;
+            const isCurrent = item.href === currentPath
             return (
               <Link
                 key={item.href}
@@ -64,7 +68,7 @@ export default function SiteHeader({ currentPath }: { currentPath?: string }) {
               >
                 {item.label}
               </Link>
-            );
+            )
           })}
         </nav>
         <button
@@ -91,7 +95,7 @@ export default function SiteHeader({ currentPath }: { currentPath?: string }) {
         >
           <ul className="mx-auto w-full max-w-6xl space-y-1">
             {NAV_ITEMS.map((item) => {
-              const isCurrent = item.href === currentPath;
+              const isCurrent = item.href === currentPath
               return (
                 <li key={item.href}>
                   <Link
@@ -105,11 +109,11 @@ export default function SiteHeader({ currentPath }: { currentPath?: string }) {
                     {item.label}
                   </Link>
                 </li>
-              );
+              )
             })}
           </ul>
         </nav>
       )}
     </header>
-  );
+  )
 }
