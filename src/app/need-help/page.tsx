@@ -210,11 +210,10 @@ const resources = [
   },
 ]
 
-
 export default function NeedHelpPage() {
   return (
     <>
-            <SiteHeader currentPath="/need-help" />
+      <SiteHeader currentPath="/need-help" />
       <main
         id="main-content"
         style={{
