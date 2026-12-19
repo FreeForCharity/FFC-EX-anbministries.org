@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import SiteHeader from '@/components/SiteHeader'
+import SiteHeader from '@/components/church-site/SiteHeader'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata = pageMetadata({
