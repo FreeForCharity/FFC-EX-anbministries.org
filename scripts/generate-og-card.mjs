@@ -185,9 +185,7 @@ if (isMainModule(import.meta.url, process.argv[1])) {
     pathToFileURL(path.join(ROOT, 'src', 'lib', 'site.config.ts')).href
   )
 
-  const banner = await readFile(
-    path.join(ROOT, 'public', 'church-assets', 'anb-logo-large.jpg')
-  )
+  const banner = await readFile(path.join(ROOT, 'public', 'church-assets', 'anb-logo-large.jpg'))
   const bannerSrc = `data:image/jpeg;base64,${banner.toString('base64')}`
   const response = new ImageResponse(cardElement(siteConfig, cardDescription(), bannerSrc), {
     width: CARD_WIDTH,
