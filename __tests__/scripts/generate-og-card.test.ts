@@ -115,7 +115,7 @@ describe('run-as-script guard', () => {
 describe('social card layout', () => {
   // The card is the exact website banner logo (the wide blue banner from the
   // homepage, which already carries the full church name), uncropped and
-  // undistorted on the exact logo blue, with the tagline and domain below
+  // undistorted on the exact logo blue, with a cream middle rule and cream tagline and domain below
   // it and no duplicated name text or parent-organization branding.
   it('renders the exact website banner logo, tagline, and domain, with no parents', () => {
     const card = evaluate(
@@ -140,20 +140,20 @@ describe('social card layout', () => {
           bannerWidth: first.props.width,
           bannerHeight: first.props.height,
           bannerObjectFit: first.props.style.objectFit,
-          taglineFontSize: element.props.children[1].props.children[0].props.style.fontSize,
+          taglineFontSize: element.props.children[1].props.children[1].props.style.fontSize, ruleWidth: element.props.children[1].props.children[0].props.style.width, ruleColor: element.props.children[1].props.children[0].props.style.backgroundColor, taglineColor: element.props.children[1].props.children[1].props.style.color, urlColor: element.props.children[1].props.children[2].props.style.color,
           rendered: JSON.stringify(element),
         }
       })()`
     ) as Record<string, string | number>
 
     expect(card.background).toBe('#00a2eb')
-    expect(card.color).toBe('#0b1020')
+    expect(card.color).toBe('#f3e5c3')
     expect(card.firstType).toBe('img')
     expect(card.bannerWidth).toBe(1104)
     expect(card.bannerHeight).toBe(240)
     expect(card.bannerObjectFit).toBe('contain')
     expect(card.taglineFontSize).toBe(40)
-    expect(card.rendered).toContain('#0a2f6e')
+    expect(card.rendered).toContain('#f3e5c3'); expect(card.ruleWidth).toBe(240); expect(card.ruleColor).toBe('#f3e5c3'); expect(card.taglineColor).toBe('#f3e5c3'); expect(card.urlColor).toBe('#f3e5c3')
     expect(card.rendered).toContain('A tagline')
     expect(card.rendered).toContain('example.org')
     expect(card.rendered).not.toContain('A New Beginning Triad Church of Faith')
