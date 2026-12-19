@@ -47,6 +47,8 @@ const OUTPUT = path.join(ROOT, 'public', 'og-card.png')
 
 export const CARD_WIDTH = 1200
 export const CARD_HEIGHT = 630
+export const LOGO_BLUE = '#00a2eb'
+export const CREAM = '#f3e5c3'
 
 /**
  * Relative luminance per WCAG 2.1, for a `#rrggbb` string.
@@ -74,9 +76,11 @@ export function relativeLuminance(hex) {
  * light-on-dark: themeColor is the browser-UI colour, and this template ships
  * `#ffffff`. White text on a white card is not a subtle degradation -- it is
  * an empty image, and nothing downstream would report it, because a 1200x630
- * PNG of the right size is exactly what every other check looks for.
+ * PNG of the right size is exactly what every other check looks for. The one exception is the approved preview (#46): cream text and middle rule on the exact logo blue.
  */
 export function cardPalette(backgroundHex) {
+  if (String(backgroundHex).trim().toLowerCase() === LOGO_BLUE)
+    return { title: CREAM, accent: CREAM, body: CREAM, footnote: CREAM }
   const luminance = relativeLuminance(backgroundHex)
   const isLight = luminance !== null && luminance > 0.19 // dark text wins above this
 
@@ -98,7 +102,7 @@ export function cardFootnote(siteConfig) {
 }
 
 export function cardElement(siteConfig, description, bannerSrc) {
-  const background = '#00a2eb' // exact logo blue (the banner's dominant blue), not darker
+  const background = LOGO_BLUE // exact logo blue (the banner's dominant blue), not darker
   const palette = cardPalette(background)
   // The description is intentionally not rendered: the exact website banner
   // already carries the full church name, large and readable at preview size.
@@ -133,6 +137,15 @@ export function cardElement(siteConfig, description, bannerSrc) {
     el(
       'div',
       { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 } },
+      el('div', {
+        style: {
+          display: 'flex',
+          width: 240,
+          height: 4,
+          borderRadius: 2,
+          backgroundColor: palette.accent,
+        },
+      }),
       el(
         'div',
         {
