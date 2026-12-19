@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import NeedHelpPage, { metadata } from '@/app/need-help/page'
 
 describe('Need Help page', () => {
@@ -61,5 +61,31 @@ describe('Need Help page', () => {
       'href',
       'https://legalaidnc.org/apply/'
     )
+  })
+})
+
+
+describe('Need Help site header', () => {
+  it('renders the standard menu with 10 links and opens it from the Menu button', () => {
+    render(<NeedHelpPage />)
+    const menuButton = screen.getByRole('button', { name: /menu/i })
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false')
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const links = Array.from(nav.querySelectorAll('a'))
+    expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['Need Help', '/need-help/'],
+      ['Home', '/'],
+      ['Visit', '/#/plan-your-visit'],
+      ['Beliefs', '/#/what-we-believe'],
+      ['Events', '/#/whats-coming-up'],
+      ['Devotionals', '/#/devotionals'],
+      ['Kids & Families', '/#/kids'],
+      ['Transcripts', '/#/transcripts'],
+      ['Our Story', '/#/our-story'],
+      ['Give', '/#/give'],
+    ])
+    fireEvent.click(menuButton)
+    expect(menuButton).toHaveAttribute('aria-expanded', 'true')
+    expect(nav).toHaveClass('anb-site-nav-links-open')
   })
 })
