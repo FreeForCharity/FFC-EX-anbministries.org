@@ -107,7 +107,7 @@ export default function SiteHeader() {
       <style>{headerCss}</style>
       <header className="anb-site-nav">
         <div className="anb-site-wrap anb-site-nav-in">
-          <a className="anb-site-logo" href="/" aria-label="A New Beginning home">
+          <a className="anb-site-logo" href={assetPath('/')} aria-label="A New Beginning home">
             <Image
               className="anb-site-logo-mark"
               src={assetPath('/church-assets/anb-icon-square.jpg')}
@@ -139,15 +139,19 @@ export default function SiteHeader() {
             className={`anb-site-nav-links${open ? ' anb-site-nav-links-open' : ''}`}
           >
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} onClick={closeMenu}>
+              <a key={link.href} href={assetPath(link.href)} onClick={closeMenu}>
                 {link.label}
               </a>
             ))}
-            <a className="anb-site-mobile-give-link" href="/#/give" onClick={closeMenu}>
+            <a
+              className="anb-site-mobile-give-link" 
+              href={assetPath('/#/give')} 
+              onClick={closeMenu}
+              >
               Give
             </a>
           </nav>
-          <a className="anb-site-btn-give" href="/#/give">
+          <a className="anb-site-btn-give" href={assetPath('/#/give')}>
             Give
           </a>
         </div>
@@ -167,7 +171,7 @@ export default function SiteHeader() {
         >
           Directions
         </a>
-        <a href="/need-help/">Need Help</a>
+        <a href={assetPath('/need-help/')}>Need Help</a>
       </nav>
     </>
   )
