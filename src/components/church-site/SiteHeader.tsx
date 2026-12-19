@@ -127,6 +127,7 @@ export default function SiteHeader() {
           <button
             type="button"
             className="anb-site-menu-btn"
+            aria-label="Menu"
             aria-expanded={open}
             aria-controls="anb-site-nav-links"
             onClick={() => setOpen((value) => !value)}
@@ -144,10 +145,10 @@ export default function SiteHeader() {
               </a>
             ))}
             <a
-              className="anb-site-mobile-give-link" 
-              href={assetPath('/#/give')} 
+              className="anb-site-mobile-give-link"
+              href={assetPath('/#/give')}
               onClick={closeMenu}
-              >
+            >
               Give
             </a>
           </nav>
