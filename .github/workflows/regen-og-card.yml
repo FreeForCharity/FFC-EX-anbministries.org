@@ -1,0 +1,38 @@
+name: Regenerate OG card (temporary, issue 42)
+
+on:
+  push:
+    branches:
+      - anbministries/issue-42-og-exact-website-banner
+    paths:
+      - '.github/workflows/regen-og-card.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regen-og-card-42
+  cancel-in-progress: false
+
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: anbministries/issue-42-og-exact-website-banner
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prettier --write scripts/generate-og-card.mjs __tests__/scripts/generate-og-card.test.ts src/lib/siteMetadata.ts
+      - run: node scripts/generate-og-card.mjs
+      - run: pnpm exec jest __tests__/scripts/generate-og-card.test.ts --runInBand
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/og-card.png scripts/generate-og-card.mjs __tests__/scripts/generate-og-card.test.ts src/lib/siteMetadata.ts
+          git commit -m "chore(og): regenerate exact website banner card (#42)" || echo "No OG card changes to commit"
+          git push origin HEAD:anbministries/issue-42-og-exact-website-banner
