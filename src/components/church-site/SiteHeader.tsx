@@ -24,7 +24,6 @@ const directionsUrl =
   'https://www.google.com/maps/dir/?api=1&destination=9259+US-158%2C+Stokesdale%2C+NC+27357'
 
 const headerCss = `
-@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap');
 .anb-site-nav,.anb-site-quick-bar{font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-sizing:border-box}
 .anb-site-nav *,.anb-site-quick-bar *{box-sizing:border-box}
 .anb-site-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #DCE8F2;color:#102A43}
