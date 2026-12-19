@@ -6,7 +6,7 @@ const defaultTitle = `${siteConfig.name} | ${siteConfig.tagline}`
 
 /**
  * The social card. Regenerate with `pnpm run og:card` after any change to
- * name, tagline, shortDescription or themeColor.
+ * the website banner logo, tagline or url.
  *
  * This used to be `/web-app-manifest-512x512.png` -- a 512x512 square
  * advertised under `twitter:card: summary_large_image`, which no platform
@@ -22,7 +22,7 @@ const defaultTitle = `${siteConfig.name} | ${siteConfig.tagline}`
  * and this URL once served the template card. Bump on regeneration.
  */
 const socialCard = {
-  url: assetPath('/og-card.png?v=202612181835'),
+  url: assetPath('/og-card.png?v=202612190256'),
   width: 1200,
   height: 630,
   alt: `${siteConfig.name} — ${siteConfig.tagline}`,

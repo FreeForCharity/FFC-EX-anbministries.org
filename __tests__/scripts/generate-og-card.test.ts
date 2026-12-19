@@ -113,10 +113,11 @@ describe('run-as-script guard', () => {
 })
 
 describe('social card layout', () => {
-  // The card is the church's own: logo-blue background, a big logo first
-  // (no thin rule above it), the name in white, a cream accent, and no
-  // parent-organization branding.
-  it('renders a big logo on blue with white name, cream accent, and no parents', () => {
+  // The card is the exact website banner logo (the wide blue banner from the
+  // homepage, which already carries the full church name), uncropped and
+  // undistorted on the church's dark blue, with the tagline and domain below
+  // it and no duplicated name text or parent-organization branding.
+  it('renders the exact website banner logo, tagline, and domain, with no parents', () => {
     const card = evaluate(
       `(() => {
         const element = m.cardElement(
@@ -129,17 +130,17 @@ describe('social card layout', () => {
             ein: '',
           },
           'A description',
-          'data:image/png;base64,x'
+          'data:image/jpeg;base64,x'
         )
         const first = element.props.children[0]
         return {
           background: element.props.style.backgroundColor,
           color: element.props.style.color,
           firstType: first.type,
-          logoWidth: first.props.width,
-          logoObjectFit: first.props.style.objectFit,
-          nameFontSize: element.props.children[1].props.children[0].props.style.fontSize,
-          logoHeight: first.props.height,
+          bannerWidth: first.props.width,
+          bannerHeight: first.props.height,
+          bannerObjectFit: first.props.style.objectFit,
+          taglineFontSize: element.props.children[1].props.children[0].props.style.fontSize,
           rendered: JSON.stringify(element),
         }
       })()`
@@ -148,14 +149,22 @@ describe('social card layout', () => {
     expect(card.background).toBe('#0a2f6e')
     expect(card.color).toBe('#ffffff')
     expect(card.firstType).toBe('img')
-    expect(card.logoWidth).toBe(470)
-    expect(card.logoObjectFit).toBe('contain')
-    expect(card.nameFontSize).toBe(82)
-    expect(card.logoHeight).toBe(470)
+    expect(card.bannerWidth).toBe(1104)
+    expect(card.bannerHeight).toBe(240)
+    expect(card.bannerObjectFit).toBe('contain')
+    expect(card.taglineFontSize).toBe(40)
     expect(card.rendered).toContain('#f3e5c3')
-    expect(card.rendered).toContain('A New Beginning Triad Church of Faith')
+    expect(card.rendered).toContain('A tagline')
+    expect(card.rendered).toContain('example.org')
+    expect(card.rendered).not.toContain('A New Beginning Triad Church of Faith')
     expect(card.rendered).not.toContain('A description')
     expect(card.rendered).not.toContain('Parent Org')
     expect(card.rendered).not.toContain('Supported by')
+  })
+
+  it('reads the exact website banner file when run as a script', () => {
+    const source = readFileSync(script, 'utf8')
+    expect(source).toContain("'church-assets', 'anb-logo-large.jpg'")
+    expect(source).toContain('data:image/jpeg;base64,')
   })
 })
