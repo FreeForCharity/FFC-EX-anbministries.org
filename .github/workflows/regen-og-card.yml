@@ -1,0 +1,28 @@
+name: Regen OG card
+on:
+  push:
+    branches: [anbministries/issue-44-og-logo-blue-background]
+    paths: ['.github/workflows/regen-og-card.yml']
+permissions:
+  contents: write
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: anbministries/issue-44-og-logo-blue-background
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm exec prettier --write scripts/generate-og-card.mjs __tests__/scripts/generate-og-card.test.ts src/lib/siteMetadata.ts
+      - run: node scripts/generate-og-card.mjs
+      - run: pnpm exec jest __tests__/scripts/generate-og-card.test.ts --runInBand
+      - name: Commit regenerated card
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/og-card.png scripts/generate-og-card.mjs __tests__/scripts/generate-og-card.test.ts src/lib/siteMetadata.ts
+          git diff --cached --quiet || git commit -m 'chore(og): regenerate logo-blue card (#44)'
+          git push
