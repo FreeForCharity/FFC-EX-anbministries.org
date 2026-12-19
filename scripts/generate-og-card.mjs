@@ -74,10 +74,10 @@ export function relativeLuminance(hex) {
  * light-on-dark: themeColor is the browser-UI colour, and this template ships
  * `#ffffff`. White text on a white card is not a subtle degradation -- it is
  * an empty image, and nothing downstream would report it, because a 1200x630
- * PNG of the right size is exactly what every other check looks for.
+ * PNG of the right size is exactly what every other check looks for. The one exception is the approved preview (#46): cream text and middle rule on the exact logo blue.
  */
 export function cardPalette(backgroundHex) {
-  const luminance = relativeLuminance(backgroundHex)
+  if (String(backgroundHex).trim().toLowerCase() === LOGO_BLUE) return { title: CREAM, accent: CREAM, body: CREAM, footnote: CREAM }; const luminance = relativeLuminance(backgroundHex)
   const isLight = luminance !== null && luminance > 0.19 // dark text wins above this
 
   return isLight
