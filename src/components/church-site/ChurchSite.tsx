@@ -18,20 +18,25 @@ function withBase(text: string) {
 const directionsUrl =
   'https://www.google.com/maps/search/?api=1&query=9259+US-158,+Stokesdale,+NC+27357'
 const accessibilityCss = `
-.anb-footer{background:#111827;color:#fff;padding:2rem 1rem 7rem;font-family:inherit}
+.anb-footer{background:#111827;color:#fff;padding:2rem 1rem;font-family:inherit}
+.anb-footer .anb-links a{justify-content:flex-start;padding:.5rem 0}
 .anb-footer a{color:#fde68a;text-decoration:underline;text-underline-offset:3px}
 .anb-footer-inner{max-width:72rem;margin:0 auto;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .anb-footer h2,.anb-footer h3{color:#fff;margin:0 0 .75rem}
 .anb-footer p,.anb-footer li{line-height:1.6}
 .anb-links{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
 .anb-links a,.anb-sticky a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1rem;border-radius:.5rem;font-weight:700}
-input,select,textarea{font-size:16px}body{padding-bottom:84px}.nav-links a,.mobile-links a{min-height:44px;display:inline-flex;align-items:center}.anb-sticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111827;padding:.5rem max(.5rem,env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;box-shadow:0 -4px 20px rgba(0,0,0,.35)}
+input,select,textarea{font-size:16px}body{padding-bottom:84px}.nav-links a,.mobile-links a{min-height:44px;display:inline-flex;align-items:center}.anb-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#111827;padding:.5rem max(.5rem,env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;box-shadow:0 -4px 20px rgba(0,0,0,.35)}
 .anb-sticky a{background:#fff;color:#111827;text-decoration:none;text-align:center}
 .anb-sticky a:first-child{background:#efe3af;color:#111827}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f7c948!important;outline-offset:3px}
 .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
 img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Mobile layout tidy-ups. */
+@media(max-width:600px){.logo .loc{display:none}}
+@media(max-width:759px){.quick-grid a:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:560px){.day-tabs:not(.archive-day-tabs){display:grid;grid-template-columns:repeat(3,1fr)}.day-tabs:not(.archive-day-tabs) button{justify-content:center;padding:10px 8px}}
 `
 export default function ChurchSite() {
   const ran = useRef(false)
