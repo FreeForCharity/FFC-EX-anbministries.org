@@ -15,11 +15,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: npm
-      - run: npm ci
-      - run: npx prettier --write scripts/generate-og-card.mjs __tests__/scripts/generate-og-card.test.ts src/lib/siteMetadata.ts
+          # pnpm via corepack below
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm exec prettier --write scripts/generate-og-card.mjs __tests__/scripts/generate-og-card.test.ts src/lib/siteMetadata.ts
       - run: node scripts/generate-og-card.mjs
-      - run: npm test -- __tests__/scripts/generate-og-card.test.ts
+      - run: pnpm exec jest __tests__/scripts/generate-og-card.test.ts --runInBand
       - name: Commit regenerated card
         run: |
           git config user.name 'github-actions[bot]'
