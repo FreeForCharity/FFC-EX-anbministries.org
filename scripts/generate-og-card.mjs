@@ -2,8 +2,12 @@
 /**
  * Renders public/og-card.png -- the 1200x630 social card.
  *
- * Run after changing name, tagline, shortDescription or themeColor in
- * site.config.ts:
+ * The card shows the exact website banner logo
+ * (public/church-assets/anb-logo-large.jpg, the wide blue banner on the
+ * homepage) uncropped and undistorted, rather than a recreated
+ * logo-and-text layout.
+ *
+ * Run after changing the banner, tagline or url:
  *
  *   pnpm run og:card
  *
@@ -70,7 +74,7 @@ export function relativeLuminance(hex) {
  * light-on-dark: themeColor is the browser-UI colour, and this template ships
  * `#ffffff`. White text on a white card is not a subtle degradation -- it is
  * an empty image, and nothing downstream would report it, because a 1200x630
- * PNG of the right size is exactly what every check looks for.
+ * PNG of the right size is exactly what every other check looks for.
  */
 export function cardPalette(backgroundHex) {
   const luminance = relativeLuminance(backgroundHex)
@@ -93,11 +97,11 @@ export function cardFootnote(siteConfig) {
   return `Supported by ${siteConfig.supportedBy.name}${ein ? ` · EIN ${ein}` : ''}`
 }
 
-export function cardElement(siteConfig, description, logoSrc) {
+export function cardElement(siteConfig, description, bannerSrc) {
   const background = '#0a2f6e'
   const palette = cardPalette(background)
-  // The description is intentionally not rendered: at preview size the
-  // big full logo and the full church name must stay large and readable.
+  // The description is intentionally not rendered: the exact website banner
+  // already carries the full church name, large and readable at preview size.
   void description
 
   return el(
@@ -105,10 +109,10 @@ export function cardElement(siteConfig, description, logoSrc) {
     {
       style: {
         display: 'flex',
-        flexDirection: 'row',
+        flexDirection: 'column',
         alignItems: 'center',
-        gap: 52,
-        position: 'relative',
+        justifyContent: 'center',
+        gap: 40,
         width: '100%',
         height: '100%',
         padding: '48px',
@@ -116,51 +120,38 @@ export function cardElement(siteConfig, description, logoSrc) {
         color: palette.title,
       },
     },
-    // Big, full church logo (NC outline symbol included, uncropped) beside
-    // the full church name, large enough to read at preview size.
-    logoSrc
+    // The exact website banner logo (2048x446), scaled to the card width
+    // with its aspect ratio preserved: uncropped and undistorted.
+    bannerSrc
       ? el('img', {
-          src: logoSrc,
-          width: 470,
-          height: 470,
-          style: { display: 'flex', width: 470, height: 470, objectFit: 'contain' },
+          src: bannerSrc,
+          width: 1104,
+          height: 240,
+          style: { display: 'flex', width: 1104, height: 240, objectFit: 'contain' },
         })
       : null,
     el(
       'div',
-      { style: { display: 'flex', flexDirection: 'column', width: 560 } },
+      { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 } },
       el(
         'div',
         {
           style: {
             display: 'flex',
-            fontSize: 82,
-            fontWeight: 700,
-            maxWidth: 560,
-            lineHeight: 1.05,
+            fontSize: 40,
+            fontWeight: 600,
+            lineHeight: 1.1,
+            textAlign: 'center',
+            color: palette.accent,
           },
         },
-        siteConfig.name
+        siteConfig.tagline
       ),
       el(
         'div',
-        { style: { display: 'flex', fontSize: 34, marginTop: 26, color: palette.accent } },
-        siteConfig.tagline
+        { style: { display: 'flex', fontSize: 28, color: palette.footnote } },
+        siteConfig.url.replace('https://', '')
       )
-    ),
-    el(
-      'div',
-      {
-        style: {
-          display: 'flex',
-          position: 'absolute',
-          right: 48,
-          bottom: 36,
-          fontSize: 28,
-          color: palette.footnote,
-        },
-      },
-      siteConfig.url.replace('https://', '')
     )
   )
 }
@@ -194,9 +185,11 @@ if (isMainModule(import.meta.url, process.argv[1])) {
     pathToFileURL(path.join(ROOT, 'src', 'lib', 'site.config.ts')).href
   )
 
-  const logo = await readFile(path.join(ROOT, 'public', 'Images', 'logo.png'))
-  const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
-  const response = new ImageResponse(cardElement(siteConfig, cardDescription(), logoSrc), {
+  const banner = await readFile(
+    path.join(ROOT, 'public', 'church-assets', 'anb-logo-large.jpg')
+  )
+  const bannerSrc = `data:image/jpeg;base64,${banner.toString('base64')}`
+  const response = new ImageResponse(cardElement(siteConfig, cardDescription(), bannerSrc), {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
   })
