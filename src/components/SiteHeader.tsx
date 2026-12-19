@@ -34,15 +34,15 @@ export default function SiteHeader({ currentPath }: { currentPath?: string }) {
           className="flex shrink-0 items-center gap-[11px] text-[#102A43] no-underline"
         >
           <Image
-            src={assetPath('/images/church-logo.png')}
-            alt=""
+            src={assetPath('/Images/logo.webp')}
+            alt="A New Beginning square logo — North Carolina outline with the Triad highlighted"
             width={46}
             height={46}
             className="h-[46px] w-[46px] rounded-[10px] object-cover shadow-[0_6px_16px_rgba(0,163,232,0.35)]"
           />
           <span>
-            <span className="block text-[15px] leading-[1.1] font-bold">A New Beginning</span>
-            <span className="block text-[11px] font-bold tracking-[0.08em] text-[#526A82] uppercase">
+            <span className="block font-serif text-[15px] leading-[1.1] font-bold">A New Beginning</span>
+            <span className="block font-serif text-[11px] font-bold tracking-[0.08em] text-[#526A82] uppercase">
               Triad Church of Faith
             </span>
           </span>
@@ -72,13 +72,13 @@ export default function SiteHeader({ currentPath }: { currentPath?: string }) {
           aria-expanded={menuOpen}
           aria-controls="site-mobile-menu"
           onClick={() => setMenuOpen((open) => !open)}
-          className="ml-auto inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-[#DCE8F2] bg-white px-4 text-sm font-bold text-[#102A43] lg:hidden"
+          className="ml-auto inline-flex min-h-[50px] shrink-0 items-center rounded-full border border-[#DCE8F2] bg-white px-4 font-serif text-[15px] font-bold text-[#102A43] lg:hidden"
         >
           {'\u2630 Menu'}
         </button>
         <Link
           href="/giving"
-          className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-teal-700 px-4 text-sm font-extrabold text-white no-underline shadow-sm hover:bg-teal-800 lg:hidden"
+          className="inline-flex min-h-[50px] shrink-0 items-center rounded-full bg-gradient-to-br from-[#0077B6] to-[#002F52] px-5 font-serif text-[15px] font-extrabold text-white no-underline shadow-[0_8px_20px_rgba(0,119,182,0.28)] lg:hidden"
         >
           Give
         </Link>
