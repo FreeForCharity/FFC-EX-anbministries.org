@@ -46,7 +46,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUTPUT = path.join(ROOT, 'public', 'og-card.png')
 
 export const CARD_WIDTH = 1200
-export const CARD_HEIGHT = 630; export const LOGO_BLUE = '#00a2eb'; export const CREAM = '#f3e5c3'
+export const CARD_HEIGHT = 630
+export const LOGO_BLUE = '#00a2eb'
+export const CREAM = '#f3e5c3'
 
 /**
  * Relative luminance per WCAG 2.1, for a `#rrggbb` string.
@@ -77,7 +79,9 @@ export function relativeLuminance(hex) {
  * PNG of the right size is exactly what every other check looks for. The one exception is the approved preview (#46): cream text and middle rule on the exact logo blue.
  */
 export function cardPalette(backgroundHex) {
-  if (String(backgroundHex).trim().toLowerCase() === LOGO_BLUE) return { title: CREAM, accent: CREAM, body: CREAM, footnote: CREAM }; const luminance = relativeLuminance(backgroundHex)
+  if (String(backgroundHex).trim().toLowerCase() === LOGO_BLUE)
+    return { title: CREAM, accent: CREAM, body: CREAM, footnote: CREAM }
+  const luminance = relativeLuminance(backgroundHex)
   const isLight = luminance !== null && luminance > 0.19 // dark text wins above this
 
   return isLight
@@ -132,7 +136,16 @@ export function cardElement(siteConfig, description, bannerSrc) {
       : null,
     el(
       'div',
-      { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 } }, el('div', { style: { display: 'flex', width: 240, height: 4, borderRadius: 2, backgroundColor: palette.accent } }),
+      { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 } },
+      el('div', {
+        style: {
+          display: 'flex',
+          width: 240,
+          height: 4,
+          borderRadius: 2,
+          backgroundColor: palette.accent,
+        },
+      }),
       el(
         'div',
         {
