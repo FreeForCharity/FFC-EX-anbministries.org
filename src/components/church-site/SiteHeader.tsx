@@ -41,17 +41,14 @@ const headerCss = `
 .anb-site-mobile-give-link{display:none}
 .anb-site-btn-give{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 20px;min-height:50px;border:1px solid transparent;cursor:pointer;font-size:15px;text-align:center;background:linear-gradient(135deg,#0077B6,#004A82);color:#FFFFFF;box-shadow:0 8px 20px rgba(0,119,182,.28);flex:0 0 auto}
 .anb-site-nav a:focus-visible,.anb-site-nav button:focus-visible,.anb-site-quick-bar a:focus-visible{outline:3px solid #00A3E8;outline-offset:2px}
-.anb-site-quick-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:grid;grid-template-columns:repeat(4,1fr);background:#102A43;color:#FFFFFF;border-top:1px solid #DCE8F2;box-shadow:0 -8px 24px rgba(16,42,67,.18)}
-.anb-site-quick-bar a{color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 6px;font-weight:800;font-size:14px;min-height:52px;text-align:center}
-.anb-site-quick-bar a + a{border-left:1px solid rgba(255,255,255,.18)}
-.anb-site-quick-bar a.anb-site-quick-call{background:#EFE3AF;color:#102A43}
+.anb-site-quick-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;padding:.5rem;background:#111827}
+.anb-site-quick-bar a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1rem;border-radius:.5rem;font-weight:700;text-decoration:none;background:#FFFFFF;color:#111827;text-align:center}
+.anb-site-quick-bar a:first-child{background:#EFE3AF}
 :root[data-theme='dark'] .anb-site-nav{background:rgba(11,30,51,.96);border-bottom-color:#1E3D5A;color:#EFF6FD}
 :root[data-theme='dark'] .anb-site-logo small{color:#A8BED3}
 :root[data-theme='dark'] .anb-site-logo-mark{border-color:#1E3D5A}
 :root[data-theme='dark'] .anb-site-nav-links a:hover{background:#14365E;color:#FFFFFF}
 :root[data-theme='dark'] .anb-site-menu-btn{background:#0F2A47;border-color:#1E3D5A}
-:root[data-theme='dark'] .anb-site-quick-bar{background:#EFF6FD;color:#0B1E33;border-top-color:#1E3D5A}
-:root[data-theme='dark'] .anb-site-quick-bar a + a{border-left-color:rgba(11,30,51,.18)}
 @media (max-width:860px){
 .anb-site-menu-btn{display:inline-flex;margin-left:auto}
 .anb-site-nav-links{display:none;position:absolute;top:66px;left:12px;right:12px;flex-direction:column;align-items:stretch;background:#FFFFFF;border:1px solid #DCE8F2;border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(16,42,67,.18);z-index:60}
@@ -70,6 +67,7 @@ const headerCss = `
 .anb-site-logo b{font-size:13px}
 .anb-site-menu-btn{padding:8px 10px}
 .anb-site-btn-give{padding:8px 12px;font-size:14px}
+.anb-site-quick-bar a{padding:.75rem .25rem;font-size:.9rem}
 }
 `
 
@@ -145,27 +143,21 @@ export default function SiteHeader() {
         </div>
       </header>
       <nav className="anb-site-quick-bar" aria-label="Quick contact">
-        <a
-          className="anb-site-quick-call"
-          href="tel:+13364023351"
-          aria-label="Call the church at (336) 402-3351"
-        >
-          {'\uD83D\uDCDE'} Call
+        <a href="tel:+13364023351" aria-label="Call A New Beginning at 336-402-3351">
+          Call
         </a>
-        <a href="sms:+13364023351" aria-label="Text the church at (336) 402-3351">
-          {'\uD83D\uDCAC'} Text
+        <a href="sms:+13364023351" aria-label="Text A New Beginning at 336-402-3351">
+          Text
         </a>
         <a
           href={directionsUrl}
           target="_blank"
-          rel="noreferrer"
-          aria-label="Directions to 9259 US-158, Stokesdale, NC 27357"
+          rel="noopener noreferrer"
+          aria-label="Directions to 9259 US-158 on Google Maps"
         >
-          {'\uD83D\uDCCD'} Directions
+          Directions
         </a>
-        <a href="/need-help/" aria-label="Need help? Get assistance">
-          {'\u2764\uFE0F'} Need Help
-        </a>
+        <a href="/need-help/">Need Help</a>
       </nav>
     </>
   )
