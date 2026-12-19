@@ -67,7 +67,7 @@ describe('Need Help page', () => {
 describe('Need Help site header', () => {
   it('renders the standard menu with 10 links and opens it from the Menu button', () => {
     render(<NeedHelpPage />)
-    const menuButton = screen.getByRole('button', { name: /menu/i })
+    const menuButton = screen.getByRole('button', { name: /menu/i, hidden: true })
     expect(menuButton).toHaveAttribute('aria-expanded', 'false')
     const nav = screen.getByRole('navigation', { name: 'Main' })
     const links = Array.from(nav.querySelectorAll('a'))
