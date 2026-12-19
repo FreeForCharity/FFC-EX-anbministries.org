@@ -98,7 +98,7 @@ export function cardFootnote(siteConfig) {
 }
 
 export function cardElement(siteConfig, description, bannerSrc) {
-  const background = '#00a2eb'; // exact logo blue (the banner's dominant blue), not darker
+  const background = '#00a2eb' // exact logo blue (the banner's dominant blue), not darker
   const palette = cardPalette(background)
   // The description is intentionally not rendered: the exact website banner
   // already carries the full church name, large and readable at preview size.
