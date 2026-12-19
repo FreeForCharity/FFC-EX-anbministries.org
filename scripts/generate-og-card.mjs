@@ -46,7 +46,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUTPUT = path.join(ROOT, 'public', 'og-card.png')
 
 export const CARD_WIDTH = 1200
-export const CARD_HEIGHT = 630
+export const CARD_HEIGHT = 630; export const LOGO_BLUE = '#00a2eb'; export const CREAM = '#f3e5c3'
 
 /**
  * Relative luminance per WCAG 2.1, for a `#rrggbb` string.
@@ -98,7 +98,7 @@ export function cardFootnote(siteConfig) {
 }
 
 export function cardElement(siteConfig, description, bannerSrc) {
-  const background = '#00a2eb' // exact logo blue (the banner's dominant blue), not darker
+  const background = LOGO_BLUE // exact logo blue (the banner's dominant blue), not darker
   const palette = cardPalette(background)
   // The description is intentionally not rendered: the exact website banner
   // already carries the full church name, large and readable at preview size.
@@ -132,7 +132,7 @@ export function cardElement(siteConfig, description, bannerSrc) {
       : null,
     el(
       'div',
-      { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 } },
+      { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 } }, el('div', { style: { display: 'flex', width: 240, height: 4, borderRadius: 2, backgroundColor: palette.accent } }),
       el(
         'div',
         {
