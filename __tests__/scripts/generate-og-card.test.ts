@@ -108,7 +108,7 @@ describe('run-as-script guard', () => {
 
   it('never builds the file URL by gluing file:// onto the path', () => {
     const source = readFileSync(script, 'utf8')
-    expect(source).not.toMatch(/`file:\/\/${/)
+    expect(source).not.toMatch(/`file:\/\/\$\{/)
   })
 })
 
