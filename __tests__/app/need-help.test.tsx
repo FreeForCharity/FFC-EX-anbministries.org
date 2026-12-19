@@ -64,7 +64,6 @@ describe('Need Help page', () => {
   })
 })
 
-
 describe('Need Help site header', () => {
   it('renders the standard menu with 10 links and opens it from the Menu button', () => {
     render(<NeedHelpPage />)
@@ -88,4 +87,4 @@ describe('Need Help site header', () => {
     expect(menuButton).toHaveAttribute('aria-expanded', 'true')
     expect(nav).toHaveClass('anb-site-nav-links-open')
   })
-})
+  })
