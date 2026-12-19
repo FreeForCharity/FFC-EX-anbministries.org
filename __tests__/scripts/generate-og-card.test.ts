@@ -140,7 +140,11 @@ describe('social card layout', () => {
           bannerWidth: first.props.width,
           bannerHeight: first.props.height,
           bannerObjectFit: first.props.style.objectFit,
-          taglineFontSize: element.props.children[1].props.children[1].props.style.fontSize, ruleWidth: element.props.children[1].props.children[0].props.style.width, ruleColor: element.props.children[1].props.children[0].props.style.backgroundColor, taglineColor: element.props.children[1].props.children[1].props.style.color, urlColor: element.props.children[1].props.children[2].props.style.color,
+          taglineFontSize: element.props.children[1].props.children[1].props.style.fontSize,
+          ruleWidth: element.props.children[1].props.children[0].props.style.width,
+          ruleColor: element.props.children[1].props.children[0].props.style.backgroundColor,
+          taglineColor: element.props.children[1].props.children[1].props.style.color,
+          urlColor: element.props.children[1].props.children[2].props.style.color,
           rendered: JSON.stringify(element),
         }
       })()`
