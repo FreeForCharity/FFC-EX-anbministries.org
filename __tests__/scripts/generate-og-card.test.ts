@@ -146,7 +146,7 @@ describe('social card layout', () => {
       })()`
     ) as Record<string, string | number>
 
-    expect(card.background).toBe('#0a2f6e')
+    expect(card.background).toBe('#00a2eb')
     expect(card.color).toBe('#ffffff')
     expect(card.firstType).toBe('img')
     expect(card.bannerWidth).toBe(1104)
