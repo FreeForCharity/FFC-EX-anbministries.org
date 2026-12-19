@@ -22,7 +22,7 @@ const defaultTitle = `${siteConfig.name} | ${siteConfig.tagline}`
  * and this URL once served the template card. Bump on regeneration.
  */
 const socialCard = {
-  url: assetPath('/og-card.png?v=202612190256'),
+  url: assetPath('/og-card.png?v=202612190424'),
   width: 1200,
   height: 630,
   alt: `${siteConfig.name} — ${siteConfig.tagline}`,
