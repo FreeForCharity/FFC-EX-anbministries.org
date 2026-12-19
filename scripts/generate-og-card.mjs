@@ -78,10 +78,10 @@ export function relativeLuminance(hex) {
  */
 export function cardPalette(backgroundHex) {
   const luminance = relativeLuminance(backgroundHex)
-  const isLight = luminance !== null && luminance > 0.4
+  const isLight = luminance !== null && luminance > 0.19 // dark text wins above this
 
   return isLight
-    ? { title: '#0b1020', accent: '#0f766e', body: '#374151', footnote: '#4b5563' }
+    ? { title: '#0b1020', accent: '#0a2f6e', body: '#1f2937', footnote: '#0b1020' }
     : { title: '#ffffff', accent: '#f3e5c3', body: '#e6edfb', footnote: '#f3e5c3' }
 }
 
@@ -98,7 +98,7 @@ export function cardFootnote(siteConfig) {
 }
 
 export function cardElement(siteConfig, description, bannerSrc) {
-  const background = '#0a2f6e'
+  const background = '#00a2eb' // exact logo blue (the banner's dominant blue), not darker
   const palette = cardPalette(background)
   // The description is intentionally not rendered: the exact website banner
   // already carries the full church name, large and readable at preview size.
