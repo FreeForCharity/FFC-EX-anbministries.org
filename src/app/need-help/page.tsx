@@ -214,14 +214,16 @@ export default function NeedHelpPage() {
   return (
     <>
       <SiteHeader />
-      <main
+      {/* Navy background: exact dark --bg value from church-site content.ts. */}
+      <div style={{ background: '#071625' }}>
+        <main
         id="main-content"
         style={{
           maxWidth: 880,
           margin: '0 auto',
           padding: '48px 20px 72px',
           lineHeight: 1.6,
-          color: '#334155',
+          color: '#EFF6FD',
         }}
       >
         <p
@@ -230,12 +232,12 @@ export default function NeedHelpPage() {
             textTransform: 'uppercase',
             fontSize: 13,
             fontWeight: 700,
-            color: '#0077b6',
+            color: '#EFE3AF',
           }}
         >
           A New Beginning Triad Church of Faith
         </p>
-        <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px', color: '#002f52' }}>
+        <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px', color: '#FFFFFF' }}>
           Need Help
         </h1>
         <p style={{ fontSize: 19 }}>
@@ -249,6 +251,7 @@ export default function NeedHelpPage() {
             padding: 20,
             margin: '28px 0',
             background: '#fef2f2',
+          color: '#334155',
           }}
         >
           <h2 style={{ marginTop: 0, color: '#002f52' }}>Emergency help</h2>
@@ -258,7 +261,14 @@ export default function NeedHelpPage() {
             Crisis Lifeline, available 24 hours a day.
           </p>
         </section>
-        <section aria-label="Request help from the church" style={{ margin: '36px 0' }}>
+        <section aria-label="Request help from the church" style={{
+          margin: '36px 0',
+          background: '#FFFFFF',
+          color: '#334155',
+          border: '1px solid #DCE8F2',
+          borderRadius: 16,
+          padding: 20,
+        }}>
           <h2 style={{ marginTop: 0, color: '#002f52' }}>Request help from the church</h2>
           <p>
             Tell us what you need using our request form, or contact the church directly at{' '}
@@ -291,8 +301,8 @@ export default function NeedHelpPage() {
           </p>
         </section>
         <section aria-label="Community resources">
-          <h2 style={{ color: '#002f52' }}>Community resources</h2>
-          <p>
+          <h2 style={{ color: '#FFFFFF' }}>Community resources</h2>
+          <p style={{ color: '#DCE8F2' }}>
             Phone numbers and websites were checked against official sources on December 18, 2026.
             Programs, eligibility, and funding change, so please call to confirm before you travel.
           </p>
@@ -300,7 +310,13 @@ export default function NeedHelpPage() {
             {resources.map((resource) => (
               <li
                 key={resource.name}
-                style={{ border: '1px solid #dbe7f3', borderRadius: 16, padding: 20 }}
+                style={{
+              background: '#FFFFFF',
+              color: '#334155',
+              border: '1px solid #dbe7f3',
+              borderRadius: 16,
+              padding: 20,
+            }}
               >
                 <p
                   style={{
@@ -354,9 +370,12 @@ export default function NeedHelpPage() {
           </ul>
         </section>
         <p style={{ marginTop: 36 }}>
-          <Link href="/">Back to the home page</Link>
+          <Link href="/" style={{ color: '#EFE3AF', fontWeight: 700 }}>
+            Back to the home page
+          </Link>
         </p>
-      </main>{' '}
+      </main>
+      </div>
     </>
   )
 }
