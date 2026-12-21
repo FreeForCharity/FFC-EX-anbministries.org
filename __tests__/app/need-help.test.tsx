@@ -62,6 +62,17 @@ describe('Need Help page', () => {
       'https://legalaidnc.org/apply/'
     )
   })
+
+  it('matches the Plan Your Visit header height and navy background', () => {
+    const { container } = render(<NeedHelpPage />)
+    const styleText = Array.from(container.querySelectorAll('style'))
+      .map((style) => style.textContent ?? '')
+      .join(' ')
+    expect(styleText).toContain('.anb-site-menu-btn')
+    expect(styleText).toContain('min-height:48px')
+    const main = container.querySelector('main#main-content')
+    expect(main?.parentElement?.style.backgroundColor).toBe('rgb(7, 22, 37)')
+  })
 })
 
 describe('Need Help site header', () => {
