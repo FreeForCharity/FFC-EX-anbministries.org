@@ -36,7 +36,7 @@ const headerCss = `
 .anb-site-logo b{font-size:15px;line-height:1.1;display:block}
 .anb-site-logo small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#526A82;font-weight:700}
 .anb-site-nav-links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.anb-site-nav-links a{text-decoration:none;color:inherit;font-weight:700;font-size:13.5px;padding:10px 9px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
+.anb-site-nav-links a{text-decoration:none;color:inherit;font-weight:700;font-size:13.5px;padding:10px 9px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .anb-site-nav-links a:hover{background:#E6F4FD;color:#004A82}
 .anb-site-menu-btn{display:none;margin-left:auto;border:1px solid #DCE8F2;background:#FFFFFF;color:inherit;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:800;font-size:14px;min-height:48px;cursor:pointer;align-items:center;justify-content:center;gap:8px;text-align:center}
 .anb-site-nav-links a.anb-site-mobile-give-link{display:none !important}
