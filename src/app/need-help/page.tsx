@@ -374,8 +374,8 @@ export default function NeedHelpPage() {
           </section>
           <p style={{ marginTop: 36 }}>
             <Link href="/" style={{ color: '#EFE3AF', fontWeight: 700 }}>
-              Back to the home page
-            </Link>
+                Back to the home page
+              </Link>
           </p>
         </main>
       </div>
