@@ -7,7 +7,9 @@ import { assetPath } from '@/lib/assetPath'
 // Mirrors the standard header injected from content.ts / ChurchSite.tsx on the
 // hash-routed pages, so standalone routes (e.g. /need-help/) keep the same
 // menu bar. Subtitle, logo, links, and quick-contact destinations are copied
-// verbatim from that header (Stokesdale, NC).
+// verbatim from that header (Stokesdale, NC). Menu/Give min-height:48px
+// matches the ChurchSite.tsx accessibilityCss .btn rule so the header height
+// cannot drift from Home/Plan Your Visit.
 const navLinks = [
   { label: 'Need Help', href: '/need-help/' },
   { label: 'Home', href: '/' },
@@ -36,11 +38,11 @@ const headerCss = `
 .anb-site-nav-links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .anb-site-nav-links a{text-decoration:none;color:inherit;font-weight:700;font-size:13.5px;padding:10px 9px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .anb-site-nav-links a:hover{background:#E6F4FD;color:#004A82}
-.anb-site-menu-btn{display:none;margin-left:auto;border:1px solid #DCE8F2;background:#FFFFFF;color:inherit;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:800;font-size:14px;min-height:44px;cursor:pointer;align-items:center;justify-content:center;gap:8px;text-align:center}
+.anb-site-menu-btn{display:none;margin-left:auto;border:1px solid #DCE8F2;background:#FFFFFF;color:inherit;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:800;font-size:14px;min-height:48px;cursor:pointer;align-items:center;justify-content:center;gap:8px;text-align:center}
 .anb-site-nav-links a.anb-site-mobile-give-link{display:none !important}
-.anb-site-btn-give{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 16px;min-height:44px;border:1px solid transparent;cursor:pointer;font-size:14px;text-align:center;background:linear-gradient(135deg,#0077B6,#004A82);color:#FFFFFF;box-shadow:0 8px 20px rgba(0,119,182,.28);flex:0 0 auto}
+.anb-site-btn-give{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 16px;min-height:48px;border:1px solid transparent;cursor:pointer;font-size:14px;text-align:center;background:linear-gradient(135deg,#0077B6,#004A82);color:#FFFFFF;box-shadow:0 8px 20px rgba(0,119,182,.28);flex:0 0 auto}
 .anb-site-nav a:focus-visible,.anb-site-nav button:focus-visible,.anb-site-quick-bar a:focus-visible{outline:3px solid #00A3E8;outline-offset:2px}
-.anb-site-quick-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;padding:.5rem;background:#111827}
+.anb-site-quick-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;padding:.5rem max(.5rem,env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.35);background:#111827}
 .anb-site-quick-bar a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1rem;border-radius:.5rem;font-weight:700;text-decoration:none;background:#FFFFFF;color:#111827;text-align:center}
 .anb-site-quick-bar a:first-child{background:#EFE3AF}
 @media (prefers-color-scheme:dark){
@@ -57,10 +59,10 @@ const headerCss = `
 .anb-site-logo > span{min-width:0}
 .anb-site-logo-mark{width:40px;height:40px}
 .anb-site-menu-btn{display:inline-flex;flex:0 0 auto;margin-left:0;padding:10px 13px;font-size:14px}
-.anb-site-btn-give{flex:0 0 auto;padding:10px 16px;min-height:44px;font-size:14px}
+.anb-site-btn-give{flex:0 0 auto;padding:10px 16px;min-height:48px;font-size:14px}
 .anb-site-nav-links{display:none;position:absolute;top:100%;left:20px;right:20px;flex-direction:column;align-items:stretch;background:#FFFFFF;border:1px solid #DCE8F2;border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(16,42,67,.18);z-index:60}
 .anb-site-nav-links.anb-site-nav-links-open{display:flex}
-.anb-site-nav-links a{padding:12px 14px;font-size:15px;justify-content:center}
+.anb-site-nav-links a{padding:10px 9px;font-size:13.5px;justify-content:center}
 .anb-site-nav-links a.anb-site-mobile-give-link{display:inline-flex !important;justify-content:center;background:linear-gradient(135deg,#0077B6,#004A82);color:#FFFFFF;margin-top:6px}
 }
 @media (max-width:860px) and (prefers-color-scheme:dark){
