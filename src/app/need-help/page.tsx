@@ -261,17 +261,14 @@ export default function NeedHelpPage() {
               Crisis Lifeline, available 24 hours a day.
             </p>
           </section>
-          <section
-            aria-label="Request help from the church"
-            style={{
-              margin: '36px 0',
-              background: '#FFFFFF',
-              color: '#334155',
-              border: '1px solid #DCE8F2',
-              borderRadius: 16,
-              padding: 20,
-            }}
-          >
+          <section aria-label="Request help from the church" style={{
+            margin: '36px 0',
+            background: '#FFFFFF',
+            color: '#334155',
+            border: '1px solid #DCE8F2',
+            borderRadius: 16,
+            padding: 20,
+          }}>
             <h2 style={{ marginTop: 0, color: '#002f52' }}>Request help from the church</h2>
             <p>
               Tell us what you need using our request form, or contact the church directly at{' '}
