@@ -217,26 +217,26 @@ export default function NeedHelpPage() {
       {/* Navy background: exact dark --bg value from church-site content.ts. */}
       <div style={{ background: '#071625' }}>
         <main
-        id="main-content"
-        style={{
-          maxWidth: 880,
-          margin: '0 auto',
-          padding: '48px 20px 72px',
-          lineHeight: 1.6,
-          color: '#EFF6FD',
-        }}
-      >
-        <p
-            style={{
-              letterSpacing: 2,
-              textTransform: 'uppercase',
-              fontSize: 13,
-              fontWeight: 700,
-              color: '#EFE3AF',
-            }}
-          >
-            A New Beginning Triad Church of Faith
-          </p>
+          id="main-content"
+          style={{
+            maxWidth: 880,
+            margin: '0 auto',
+            padding: '48px 20px 72px',
+            lineHeight: 1.6,
+            color: '#EFF6FD',
+          }}
+        >
+          <p
+              style={{
+                letterSpacing: 2,
+                textTransform: 'uppercase',
+                fontSize: 13,
+                fontWeight: 700,
+                color: '#EFE3AF',
+              }}
+            >
+              A New Beginning Triad Church of Faith
+            </p>
           <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px', color: '#FFFFFF' }}>
             Need Help
           </h1>
