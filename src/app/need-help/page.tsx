@@ -228,23 +228,23 @@ export default function NeedHelpPage() {
         >
           <p
               style={{
-                letterSpacing: 2,
-                textTransform: 'uppercase',
-                fontSize: 13,
-                fontWeight: 700,
-                color: '#EFE3AF',
-              }}
-            >
-              A New Beginning Triad Church of Faith
-            </p>
-          <h1
-              style={{
-                fontSize: 42,
-                lineHeight: 1.15,
-                margin: '8px 0 16px',
-                color: '#FFFFFF',
-              }}
-            >
+              letterSpacing: 2,
+              textTransform: 'uppercase',
+              fontSize: 13,
+              fontWeight: 700,
+              color: '#EFE3AF',
+            }}
+          >
+            A New Beginning Triad Church of Faith
+          </p>
+        <h1
+            style={{
+              fontSize: 42,
+              lineHeight: 1.15,
+              margin: '8px 0 16px',
+              color: '#FFFFFF',
+            }}
+          >
             Need Help
           </h1>
           <p style={{ fontSize: 19 }}>
