@@ -237,7 +237,7 @@ export default function NeedHelpPage() {
           >
             A New Beginning Triad Church of Faith
           </p>
-        <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px', color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px', color: '#FFFFFF' }}>
             Need Help
           </h1>
           <p style={{ fontSize: 19 }}>
@@ -251,7 +251,7 @@ export default function NeedHelpPage() {
               padding: 20,
               margin: '28px 0',
               background: '#fef2f2',
-            color: '#334155',
+              color: '#334155',
             }}
           >
             <h2 style={{ marginTop: 0, color: '#002f52' }}>Emergency help</h2>
