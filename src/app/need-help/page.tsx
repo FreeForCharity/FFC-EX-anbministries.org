@@ -227,7 +227,7 @@ export default function NeedHelpPage() {
           }}
         >
           <p
-              style={{
+            style={{
               letterSpacing: 2,
               textTransform: 'uppercase',
               fontSize: 13,
