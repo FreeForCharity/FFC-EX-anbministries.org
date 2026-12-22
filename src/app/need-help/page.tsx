@@ -269,16 +269,16 @@ export default function NeedHelpPage() {
             </p>
           </section>
           <section
-              aria-label="Request help from the church"
-              style={{
-                margin: '36px 0',
-                background: '#FFFFFF',
-                color: '#334155',
-                border: '1px solid #DCE8F2',
-                borderRadius: 16,
-                padding: 20,
-              }}
-            >
+            aria-label="Request help from the church"
+            style={{
+              margin: '36px 0',
+              background: '#FFFFFF',
+              color: '#334155',
+              border: '1px solid #DCE8F2',
+              borderRadius: 16,
+              padding: 20,
+            }}
+          >
             <h2 style={{ marginTop: 0, color: '#002f52' }}>Request help from the church</h2>
             <p>
               Tell us what you need using our request form, or contact the church directly at{' '}
@@ -320,7 +320,7 @@ export default function NeedHelpPage() {
               {resources.map((resource) => (
                 <li
                   key={resource.name}
-                  style={{
+                style={{
                   background: '#FFFFFF',
                   color: '#334155',
                   border: '1px solid #dbe7f3',
@@ -381,8 +381,8 @@ export default function NeedHelpPage() {
           </section>
           <p style={{ marginTop: 36 }}>
             <Link href="/" style={{ color: '#EFE3AF', fontWeight: 700 }}>
-                Back to the home page
-              </Link>
+              Back to the home page
+            </Link>
           </p>
         </main>
       </div>
