@@ -297,17 +297,18 @@ export default function NeedHelpPage() {
               </a>
             </p>
             <p>
-              Canned food may be available at any time, but please contact us first so we can arrange
-              a pickup time. Other help depends on availability and donations, and we cannot promise
-              to pay bills. If we cannot meet a need directly, we will try to connect you with a local
-              resource that can.
+              Canned food may be available at any time, but please contact us first so we can
+              arrange a pickup time. Other help depends on availability and donations, and we cannot
+              promise to pay bills. If we cannot meet a need directly, we will try to connect you
+              with a local resource that can.
             </p>
           </section>
           <section aria-label="Community resources">
             <h2 style={{ color: '#FFFFFF' }}>Community resources</h2>
             <p style={{ color: '#DCE8F2' }}>
               Phone numbers and websites were checked against official sources on December 18, 2026.
-              Programs, eligibility, and funding change, so please call to confirm before you travel.
+              Programs, eligibility, and funding change, so please call to confirm before you
+              travel.
             </p>
             <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 16 }}>
               {resources.map((resource) => (
