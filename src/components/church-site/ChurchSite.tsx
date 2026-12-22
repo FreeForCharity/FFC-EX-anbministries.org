@@ -32,7 +32,7 @@ input,select,textarea{font-size:16px}body{padding-bottom:84px}.nav-links a,.mobi
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f7c948!important;outline-offset:3px}
 .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
 @media (min-width:861px){.menu-btn{display:none!important}}
-@media (max-width:860px){.menu-btn{display:inline-flex}}
+@media (max-width:860px){.menu-btn{display:inline-flex}.nav .btn-give{min-height:48px}}
 img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 /* Mobile layout tidy-ups. */
