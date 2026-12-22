@@ -314,14 +314,14 @@ export default function NeedHelpPage() {
               {resources.map((resource) => (
                 <li
                   key={resource.name}
-                style={{
-                  background: '#FFFFFF',
-                  color: '#334155',
-                  border: '1px solid #dbe7f3',
-                  borderRadius: 16,
-                  padding: 20,
-                }}
-              >
+                  style={{
+                    background: '#FFFFFF',
+                    color: '#334155',
+                    border: '1px solid #dbe7f3',
+                    borderRadius: 16,
+                    padding: 20,
+                  }}
+                >
                   <p
                     style={{
                       margin: '0 0 4px',
