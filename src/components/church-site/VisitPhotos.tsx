@@ -1,6 +1,6 @@
-'use client';
+'use client'
 
-import { useEffect } from 'react';
+import { useEffect } from 'react'
 
 const sectionHtml = `
   <p class="kicker">A New Beginning Triad Church of Faith · Stokesdale, NC</p>
@@ -22,7 +22,7 @@ const sectionHtml = `
     </figure>
   </div>
   <p style="margin-top:20px">Pastors James &amp; Lorraine Frazier invite you to join us. Come as you are — there is a place for you here. We walk by faith, not by sight (2 Corinthians 5:7).</p>
-`;
+`
 
 /**
  * Approved entrance/parking preview (Dec 25, 2026), integrated into the
@@ -30,20 +30,20 @@ const sectionHtml = `
  */
 export default function VisitPhotos() {
   useEffect(() => {
-    if (document.getElementById('visit-entrance-parking')) return;
+    if (document.getElementById('visit-entrance-parking')) return
     const heading = Array.from(document.querySelectorAll('h2')).find((el) =>
       el.textContent?.includes('Saving You a Seat')
-    );
-    const wrap = heading?.closest('.wrap') ?? heading?.parentElement;
-    const lead = wrap?.querySelector('.lead');
-    if (!wrap || !lead) return;
-    const section = document.createElement('section');
-    section.id = 'visit-entrance-parking';
-    section.setAttribute('aria-label', 'Plan Your Visit');
-    section.style.margin = '28px 0';
-    section.innerHTML = sectionHtml;
-    lead.insertAdjacentElement('afterend', section);
-    return () => section.remove();
-  }, []);
-  return null;
+    )
+    const wrap = heading?.closest('.wrap') ?? heading?.parentElement
+    const lead = wrap?.querySelector('.lead')
+    if (!wrap || !lead) return
+    const section = document.createElement('section')
+    section.id = 'visit-entrance-parking'
+    section.setAttribute('aria-label', 'Plan Your Visit')
+    section.style.margin = '28px 0'
+    section.innerHTML = sectionHtml
+    lead.insertAdjacentElement('afterend', section)
+    return () => section.remove()
+  }, [])
+  return null
 }
