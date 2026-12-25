@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { churchBody, churchScript, churchStyle } from './content';import VisitPhotos from './VisitPhotos'
+import { churchBody, churchScript, churchStyle } from './content'
+import VisitPhotos from './VisitPhotos'
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
@@ -56,7 +57,8 @@ export default function ChurchSite() {
     <>
       <style dangerouslySetInnerHTML={{ __html: churchStyle }} />
       <div dangerouslySetInnerHTML={{ __html: withBase(churchBody) }} />
-      <VisitPhotos />      <style>{accessibilityCss}</style>
+      <VisitPhotos />
+      <style>{accessibilityCss}</style>
       <section className="anb-footer" aria-label="Church contact and service information">
         <div className="anb-footer-inner">
           <section>
