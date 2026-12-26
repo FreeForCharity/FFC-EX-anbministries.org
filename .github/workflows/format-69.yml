@@ -1,0 +1,28 @@
+name: format-69
+on:
+  push:
+    branches: [fix/give-internal-lines]
+    paths: ['.github/workflows/format-69.yml']
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/give-internal-lines
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          pnpm exec prettier --write src/components/church-site/ChurchSite.tsx
+          rm .github/workflows/format-69.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'style: format ChurchSite'
+          git push
