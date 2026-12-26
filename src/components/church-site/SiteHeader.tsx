@@ -11,15 +11,11 @@ import { assetPath } from '@/lib/assetPath'
 // matches the ChurchSite.tsx accessibilityCss .btn rule so the header height
 // cannot drift from Home/Plan Your Visit.
 const navLinks = [
-  { label: 'Need Help', href: '/need-help/' },
-  { label: 'Home', href: '/' },
   { label: 'Visit', href: '/#/plan-your-visit' },
-  { label: 'Beliefs', href: '/#/what-we-believe' },
-  { label: 'Events', href: '/#/whats-coming-up' },
+  { label: 'Watch', href: '/watch/' },
+  { label: 'Listen', href: '/listen/' },
   { label: 'Devotionals', href: '/#/devotionals' },
-  { label: 'Kids & Families', href: '/#/kids' },
-  { label: 'Transcripts', href: '/#/transcripts' },
-  { label: 'Our Story', href: '/#/our-story' },
+  { label: 'About', href: '/#/our-story' },
 ]
 
 const directionsUrl =
