@@ -21,7 +21,7 @@ describe('Need Help page', () => {
     expect(screen.getByText('Weaver House')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'A New Beginning home' })).toHaveAttribute('href', '/')
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'Watch' })).toHaveAttribute('href', '/watch/')
   })
 
   it('lists verified phone and website resources for each help category', () => {
@@ -76,7 +76,7 @@ describe('Need Help page', () => {
 })
 
 describe('Need Help site header', () => {
-  it('renders the standard menu with 10 links and opens it from the Menu button', () => {
+  it('renders the standard menu with 6 links and opens it from the Menu button', () => {
     render(<NeedHelpPage />)
     const menuButton = screen.getByRole('button', { hidden: true })
     expect(menuButton).toHaveAttribute('aria-label', 'Menu')
@@ -84,15 +84,11 @@ describe('Need Help site header', () => {
     const nav = screen.getByRole('navigation', { name: 'Main', hidden: true })
     const links = Array.from(nav.querySelectorAll('a'))
     expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
-      ['Need Help', '/need-help/'],
-      ['Home', '/'],
       ['Visit', '/#/plan-your-visit'],
-      ['Beliefs', '/#/what-we-believe'],
-      ['Events', '/#/whats-coming-up'],
+      ['Watch', '/watch/'],
+      ['Listen', '/listen/'],
       ['Devotionals', '/#/devotionals'],
-      ['Kids & Families', '/#/kids'],
-      ['Transcripts', '/#/transcripts'],
-      ['Our Story', '/#/our-story'],
+      ['About', '/#/our-story'],
       ['Give', '/#/give'],
     ])
     fireEvent.click(menuButton)
