@@ -23,7 +23,7 @@ export default function ListenPage() {
           {' · '}
           <a href="https://podcasts.apple.com/us/podcast/a-new-beginning/id1880818248">Apple</a>
           {' · '}
-          <a href="/watch/">Watch instead</a>
+          <a href="../watch/">Watch instead</a>
         </p>
         <h2>Hey! Let’s Talk</h2>
         <p>
