@@ -38,7 +38,7 @@ const socialIconByLabel: Record<string, IconType | LucideIcon> = {
   X: FaXTwitter,
   LinkedIn: FaLinkedinIn,
   GitHub: FaGithub,
-  YouTube: FaYoutube, 
+  YouTube: FaYoutube,
   TikTok: FaTiktok,
 }
 
