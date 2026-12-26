@@ -91,7 +91,7 @@ function withHomeUpdates(text: string) {
     .replace('>Our Story<', '>About<')
     .replace(
       /(<a[^>]*href="[^"]*#\/plan-your-visit"[^>]*>Visit<\/a>)/,
-      '$1<a href="/watch/">Watch</a><a href="/listen/">Listen</a>'
+      `$1<a href="${basePath}/watch/">Watch</a><a href="${basePath}/listen/">Listen</a>`
     )
     .replace(
       '>Latest Teaching<',
