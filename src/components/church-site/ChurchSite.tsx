@@ -96,7 +96,7 @@ function withHomeUpdates(text: string) {
     )
     .replace(
       '>Latest Teaching<',
-      '>Latest Teaching — <a href="/watch/">Watch</a> · <a href="/listen/">Listen</a><'
+      `>Latest Teaching — <a href="${basePath}/watch/">Watch</a> · <a href="${basePath}/listen/">Listen</a><`,
     )
   const heading = updated.indexOf("This Week's Daily Devotionals")
   if (heading >= 0) {
