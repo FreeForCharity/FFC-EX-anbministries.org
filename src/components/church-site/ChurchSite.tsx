@@ -31,8 +31,7 @@ const homeFollowRow =
   '<div class="anb-follow-pills">' +
   followLinks
     .map(
-      ([label, href]) =>
-        `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`
+      ([label, href]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`
     )
     .join('') +
   '</div></div></section>'
@@ -82,7 +81,7 @@ function withHomeUpdates(text: string) {
     .replace(
       /<!-- DEVOTIONALS -->/,
       `${devotionalSection('Week of Dec 21 – 26, 2026')}<!-- DEVOTIONALS -->`
-        )
+    )
     .replace(
       /<a[^>]*href="[^"]*#\/(what-we-believe|whats-coming-up|kids|transcripts)"[^>]*>[^<]*<\/a>/g,
       ''
@@ -96,7 +95,7 @@ function withHomeUpdates(text: string) {
     )
     .replace(
       '>Latest Teaching<',
-      `>Latest Teaching — <a href="${basePath}/watch/">Watch</a> · <a href="${basePath}/listen/">Listen</a><`,
+      `>Latest Teaching — <a href="${basePath}/watch/">Watch</a> · <a href="${basePath}/listen/">Listen</a><`
     )
   const heading = updated.indexOf("This Week's Daily Devotionals")
   if (heading >= 0) {
@@ -194,7 +193,10 @@ export default function ChurchSite() {
             <ul className="anb-links">
               <li>Sunday Main Service: 10:45-11:30 AM</li>
               <li>Tuesday Main Service: 11:00 AM-12:00 PM</li>
-              <li>Intercessory Prayer, Monday-Saturday: 8:30-9:00 AM, by invitation — call or message us</li>
+              <li>
+                Intercessory Prayer, Monday-Saturday: 8:30-9:00 AM, by invitation — call or message
+                us
+              </li>
               <li>YouTube: Sundays at 1:00 PM</li>
             </ul>
           </section>
