@@ -138,7 +138,7 @@ input,select,textarea{font-size:16px}body{padding-bottom:84px}.nav-links a,.mobi
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f7c948!important;outline-offset:3px}
 .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
 @media (min-width:861px){.menu-btn{display:none!important}}
-@media (max-width:860px){.menu-btn{display:inline-flex}.nav .btn-give{min-height:48px}}
+/* Header consistency (issue #70): mirror SiteHeader.tsx exactly so Home matches Need Help, Watch and Listen at every width. */ .nav-in>.btn,.nav .btn-give{flex:0 0 auto;padding:10px 16px;min-height:48px;font-size:14px} @media (max-width:860px){.nav .wrap{padding:0 16px}.nav-in{gap:8px}.nav .logo{flex:1 1 auto;gap:9px}.nav .logo>span{min-width:0}.nav .logo-mark-img{width:40px;height:40px;flex:0 0 auto}.nav .menu-btn{display:inline-flex;flex:0 0 auto;margin:0;padding:10px 13px;min-height:48px;font-size:14px}.nav-in>.btn,.nav .btn-give{flex:0 0 auto;padding:10px 16px;min-height:48px;font-size:14px}} @media (max-width:480px){.nav-in{gap:6px}.nav .logo-mark-img{width:36px;height:36px}.nav .logo b{font-size:13.5px}.nav .logo small{font-size:9.5px;letter-spacing:.05em}.nav .logo .loc{display:none}.nav .menu-btn{padding:9px 11px!important}.nav-in>.btn,.nav .btn-give{padding:9px 13px!important}}
 img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .anb-follow{background:#f6f9fc;padding:1.5rem 1rem;text-align:center}
@@ -154,7 +154,7 @@ img{max-width:100%;height:auto}
 .anb-devo-grid img{width:100%;height:auto;border-radius:12px}
 .anb-devo-grid p{line-height:1.6}
 /* Mobile layout tidy-ups. */
-@media(max-width:600px){.logo .loc{display:none}}
+/* .loc hide breakpoint is 480px in the header-consistency block above (issue #70). */
 @media(max-width:759px){.quick-grid a:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:560px){.day-tabs:not(.archive-day-tabs){display:grid;grid-template-columns:repeat(3,1fr)}.day-tabs:not(.archive-day-tabs) button{justify-content:center;padding:10px 8px}}
 `
