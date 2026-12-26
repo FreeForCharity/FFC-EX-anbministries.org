@@ -3,7 +3,7 @@ import SiteHeader from '@/components/church-site/SiteHeader'
 
 export const metadata: Metadata = {
   title: 'Watch — A New Beginning Triad Church of Faith',
-  description: 'Watch the latest teaching from A New Beginning Triad Church of Faith.',
+  description: 'Watch the latest Sunday teaching from A New Beginning Triad Church of Faith.',
 }
 
 export default function WatchPage() {
