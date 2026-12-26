@@ -241,7 +241,14 @@ export default function NeedHelpPage() {
             Need Help
           </h1>
           <p style={{ fontSize: 19 }}>
-            You are not alone. Reach out to the church, or contact a trusted local resource below.
+            You are not alone. Reach out to the church, or contact a trusted local resource below.{' '}
+            <strong>
+              Please note: A New Beginning does not offer utility or bill-payment help. We cannot
+              pay electric, gas, water, rent, or other bills.
+            </strong>{' '}
+            For help with utilities or bills, please contact NC 211 by dialing 2-1-1, or Greensboro
+            Urban Ministry Emergency Assistance at 336-271-5959, ext. 314, listed in the community
+            resources below.
           </p>
           <section
             aria-label="Emergency help"
