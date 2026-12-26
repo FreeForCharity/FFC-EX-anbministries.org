@@ -44,10 +44,7 @@ function withHomeUpdates(text: string) {
       'Follow along on YouTube Community, Facebook, and YouTube each morning',
       'Follow along on YouTube Community, Facebook, and TikTok each morning'
     )
-    .replace(
-      /(<section[^>]*class="[^"]*\bwatch-top\b[^"]*"[^>]*>)/,
-      `${homeFollowRow}$1`
-    )
+    .replace(/(<section[^>]*class="[^"]*\bwatch-top\b[^"]*"[^>]*>)/, `${homeFollowRow}$1`)
 }
 
 const directionsUrl =
