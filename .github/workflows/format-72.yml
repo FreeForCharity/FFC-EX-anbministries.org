@@ -1,6 +1,8 @@
 name: Format PR 72 (temporary)
 on:
-  workflow_dispatch:
+  push:
+    branches: [fix/devotional-day-tabs-header]
+    paths: ['.github/workflows/format-72.yml']
 permissions:
   contents: write
 jobs:
