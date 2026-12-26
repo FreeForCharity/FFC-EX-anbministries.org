@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Mail, Phone, MapPin, ArrowRight, Link2 } from 'lucide-react'
 
 import { FaFacebookF, FaLinkedinIn, FaGithub } from 'react-icons/fa'
-import { FaXTwitter } from 'react-icons/fa6'
+import { FaTiktok, FaXTwitter, FaYoutube } from 'react-icons/fa6'
 import type { IconType } from 'react-icons'
 import type { LucideIcon } from 'lucide-react'
 import {
@@ -38,6 +38,8 @@ const socialIconByLabel: Record<string, IconType | LucideIcon> = {
   X: FaXTwitter,
   LinkedIn: FaLinkedinIn,
   GitHub: FaGithub,
+  YouTube: FaYoutube,
+  TikTok: FaTiktok,
 }
 
 const Footer: React.FC = () => {
