@@ -16,6 +16,40 @@ function withBase(text: string) {
     .join(`href='${basePath}/church-assets/`)
 }
 
+const followLinks = [
+  ['YouTube', 'https://www.youtube.com/@Anewbeginningtriad'],
+  ['Facebook', 'https://www.facebook.com/profile.php?id=61575387248501'],
+  ['TikTok', 'https://www.tiktok.com/@anbtriadmin'],
+  ['X', 'https://x.com/anbtriadmin'],
+  ['Spotify', 'https://open.spotify.com/show/033J2y8q3yU7c6j7H7yB0q'],
+] as const
+
+const homeFollowRow =
+  '<section class="anb-follow" aria-label="Follow A New Beginning online">' +
+  '<div class="anb-follow-inner">' +
+  '<p>Follow along for new teaching every week, daily devotionals, and clips — wherever you already spend time.</p>' +
+  '<div class="anb-follow-pills">' +
+  followLinks
+    .map(
+      ([label, href]) =>
+        `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`
+    )
+    .join('') +
+  '</div></div></section>'
+
+// Justin approved this follow row under the home hero; keep the Listen section unchanged.
+function withHomeUpdates(text: string) {
+  return text
+    .replace(
+      'Follow along on YouTube Community, Facebook, and YouTube each morning',
+      'Follow along on YouTube Community, Facebook, and TikTok each morning'
+    )
+    .replace(
+      /(<section[^>]*class="[^"]*\bwatch-top\b[^"]*"[^>]*>)/,
+      `${homeFollowRow}$1`
+    )
+}
+
 const directionsUrl =
   'https://www.google.com/maps/search/?api=1&query=9259+US-158,+Stokesdale,+NC+27357'
 const accessibilityCss = `
@@ -36,6 +70,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width:860px){.menu-btn{display:inline-flex}.nav .btn-give{min-height:48px}}
 img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.anb-follow{background:#f6f9fc;padding:1.5rem 1rem;text-align:center}
+.anb-follow-inner{max-width:72rem;margin:0 auto}
+.anb-follow p{margin:0 auto 1rem;max-width:44rem;line-height:1.6;color:#102a43;font-size:1.05rem}
+.anb-follow-pills{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center}
+.anb-follow-pills a{min-height:48px;display:inline-flex;align-items:center;padding:.65rem 1.1rem;border:2px solid #004a82;border-radius:999px;color:#004a82;background:#fff;font-weight:700;text-decoration:none}
+.anb-follow-pills a:hover{background:#efe3af}
 /* Mobile layout tidy-ups. */
 @media(max-width:600px){.logo .loc{display:none}}
 @media(max-width:759px){.quick-grid a:last-child:nth-child(odd){grid-column:1/-1}}
@@ -56,7 +96,7 @@ export default function ChurchSite() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: churchStyle }} />
-      <div dangerouslySetInnerHTML={{ __html: withBase(churchBody) }} />
+      <div dangerouslySetInnerHTML={{ __html: withBase(withHomeUpdates(churchBody)) }} />
       <VisitPhotos />
       <style>{accessibilityCss}</style>
       <section className="anb-footer" aria-label="Church contact and service information">
