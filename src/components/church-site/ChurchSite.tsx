@@ -51,7 +51,7 @@ const devotionalCards = `
 
 function devotionalSection(heading: string) {
   return (
-    `<section class="anb-devo"><h2>${heading}</h2><p>${devotionalIntro}</p><div id="dayTabs" hidden></div>` +
+    `<section class="anb-devo" id="devotionals"><h2>${heading}</h2><p>${devotionalIntro}</p><div id="dayTabs" hidden></div>` +
     `<div class="anb-devo-grid">${devotionalCards}</div></section>`
   )
 }
@@ -64,8 +64,8 @@ function withHomeUpdates(text: string) {
       'Follow along on YouTube Community, Facebook, and TikTok each morning'
     )
     .replace(/(<section[^>]*class="[^"]*\bwatch-top\b[^"]*"[^>]*>)/, `${homeFollowRow}$1`)
-    .replace(/• This page will live at[^<]*/g, '')
-    .replace(/👁 Views of this Give page[^<]*/g, '')
+    .replace(/(?:&nbsp;|\s)*•(?:&nbsp;|\s)*This page will live at[\s\S]*?redirect here too\)\./g, '')
+    .replace(/<p style="text-align:center;margin:0"><span class="view-badge">[\s\S]*?<\/span><\/p>/g, '')    .replace('<span class="platform-name">Apple Podcasts</span>', '<span class="platform-name">Apple</span>')
     .replace(
       'Scan either code with your phone camera to open our secure ChurchTrac giving page. ' +
         'Both codes open the same page — the large one is easier to scan from a distance.',
