@@ -37,14 +37,64 @@ const homeFollowRow =
     .join('') +
   '</div></div></section>'
 
+const devotionalIntro =
+  'This week from Sunday’s teaching, “A Touch From The Lord” — Matthew 11:28–29. ' +
+  'New devotionals post Monday–Saturday. Follow along on YouTube Community, Facebook, ' +
+  'and TikTok each morning — or check back here.'
+
+const devotionalCards = `
+<article><img src="${basePath}/devotionals/mon_2026-12-21_page.png" alt="Monday, December 21 devotional page"><p>Monday, December 21</p><h3>Strength for the Race</h3><p><strong>Hebrews 12:2</strong> — “Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross.”</p><p>Pastor Lorraine said Sunday: Jesus is the author and finisher of our faith. When the race feels long this week, don't look at the distance — look at Him. He endured the cross for the joy set before Him, and He will carry you to the finish.</p><p><strong>Prayer:</strong> Lord Jesus, fix my eyes on You today and give me strength for the race. Amen.</p><p><strong>Question:</strong> What is pulling your eyes away from Jesus this week?</p></article>
+<article><img src="${basePath}/devotionals/tue_2026-12-22_page.png" alt="Tuesday, December 22 devotional page"><p>Tuesday, December 22</p><h3>Wait on the Lord</h3><p><strong>Isaiah 40:31</strong> — “But they that wait upon the Lord shall renew their strength; they shall mount up with wings as eagles.”</p><p>Pastor Lorraine reminded us Sunday that waiting on the Lord is not wasted time. He renews strength in the waiting. If you're tired today, come to Him, wait on Him, and let Him lift you up.</p><p><strong>Prayer:</strong> Father, I wait on You today — renew my strength and help me not to faint. Amen.</p><p><strong>Question:</strong> Where do you need God to renew your strength today?</p></article>
+<article><img src="${basePath}/devotionals/wed_2026-12-23_page.png" alt="Wednesday, December 23 devotional page"><p>Wednesday, December 23</p><h3>One Touch</h3><p><strong>Mark 5:28</strong> — “For she said, If I may touch but his clothes, I shall be whole.”</p><p>All she needed was one touch. Pastor Lorraine said Sunday that the woman with the issue of blood pressed through the crowd because she believed one touch from Jesus would make her whole. Press through today — He is still touching lives.</p><p><strong>Prayer:</strong> Lord Jesus, I reach for You today — touch my life and make me whole. Amen.</p><p><strong>Question:</strong> What are you trusting Jesus to make whole in your life today?</p></article>
+<article><img src="${basePath}/devotionals/thu_2026-12-24_page.png" alt="Thursday, December 24 devotional page"><p>Thursday, December 24</p><h3>Don’t Get Tired of Doing Good</h3><p><strong>Galatians 6:9</strong> — “And let us not be weary in well doing: for in due season we shall reap, if we faint not.”</p><p>Christmas Eve can wear a person out — cooking, cleaning, and doing for everybody else. Pastor Lorraine said we must not get tired of doing good, and we must not give up. Come to Him first, then do the rest, and trust Him for the harvest in due season.</p><p><strong>Prayer:</strong> Father, thank You for this Christmas Eve — keep me from fainting and help me do good with joy. Amen.</p><p><strong>Question:</strong> Who can you do good to today without expecting anything back?</p></article>
+<article><img src="${basePath}/devotionals/fri_2026-12-25_page.png" alt="Friday, December 25 devotional page"><p>Friday, December 25</p><h3>That One Touch — We’re Still Celebrating Jesus</h3><p><strong>Luke 1:35</strong> — “The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God.”</p><p>Merry Christmas! Pastor Lorraine said it Sunday: that one touch Mary had, we're still celebrating it today — still celebrating Jesus. That's a powerful touch. In other words, Christmas is about the very One who came for you, and He can touch your life today too.</p><p><strong>Prayer:</strong> Lord Jesus, thank You for coming for me — touch my life today. Merry Christmas, and amen.</p><p><strong>Question:</strong> What are you thanking Jesus for this Christmas Day?</p></article>
+<article><img src="${basePath}/devotionals/sat_2026-12-26_page.png" alt="Saturday, December 26 devotional page"><p>Saturday, December 26</p><h3>Rest for Your Soul</h3><p><strong>Matthew 11:29</strong> — “Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls.”</p><p>All week we have heard it plain: you just need a touch from the Lord. His yoke is easy and His burden is light, and you shall find rest unto your soul. Don't give up — and if you're nearby, we'd love to have you with us tomorrow as we worship Him together.</p><p><strong>Prayer:</strong> Father, thank You for rest for my soul — help me learn of Jesus and walk in it. Amen.</p><p><strong>Question:</strong> How will you make room for His rest this weekend?</p></article>`
+
+function devotionalSection(heading: string) {
+  return (
+    `<section class="anb-devo"><h2>${heading}</h2><p>${devotionalIntro}</p>` +
+    `<div class="anb-devo-grid">${devotionalCards}</div></section>`
+  )
+}
+
 // Justin approved this follow row under the home hero; keep the Listen section unchanged.
 function withHomeUpdates(text: string) {
-  return text
+  let updated = text
     .replace(
       'Follow along on YouTube Community, Facebook, and YouTube each morning',
       'Follow along on YouTube Community, Facebook, and TikTok each morning'
     )
     .replace(/(<section[^>]*class="[^"]*\bwatch-top\b[^"]*"[^>]*>)/, `${homeFollowRow}$1`)
+    .replace(/• This page will live at[^<]*/g, '')
+    .replace(/👁 Views of this Give page[^<]*/g, '')
+    .replace(
+      'Scan either code with your phone camera to open our secure ChurchTrac giving page. ' +
+        'Both codes open the same page — the large one is easier to scan from a distance.',
+      ''
+    )
+    .replace(/The QR codes are generated in your browser[^<]*/g, '')
+    .replace(
+      'singing between the intro and the teaching is not transcribed.',
+      'singing between the intro and the teaching is not transcribed. ' +
+        'Note: the recording mentions our old ChurchTrac giving address — please give at ' +
+        '<a href="#/give">anbministries.org/give</a> instead.'
+    )
+    .replace(
+      /(<h[23][^>]*>Week of Dec 14)/,
+      `${devotionalSection('Week of Dec 21 – 26, 2026')}$1`
+    )
+  const heading = updated.indexOf("This Week's Daily Devotionals")
+  if (heading >= 0) {
+    const start = updated.lastIndexOf('<section', heading)
+    const end = updated.indexOf('<section', heading)
+    if (start >= 0 && end > start) {
+      updated =
+        updated.slice(0, start) +
+        devotionalSection("This Week's Daily Devotionals") +
+        updated.slice(end)
+    }
+  }
+  return updated
 }
 
 const directionsUrl =
@@ -73,6 +123,12 @@ img{max-width:100%;height:auto}
 .anb-follow-pills{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center}
 .anb-follow-pills a{min-height:48px;display:inline-flex;align-items:center;padding:.65rem 1.1rem;border:2px solid #004a82;border-radius:999px;color:#004a82;background:#fff;font-weight:700;text-decoration:none}
 .anb-follow-pills a:hover{background:#efe3af}
+.anb-devo{padding:2rem 1rem;background:#fff}
+.anb-devo>h2,.anb-devo>p{max-width:72rem;margin:0 auto 1rem}
+.anb-devo-grid{max-width:72rem;margin:0 auto;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.anb-devo-grid article{border:1px solid #d7e3ee;border-radius:16px;padding:1rem;background:#f6f9fc}
+.anb-devo-grid img{width:100%;height:auto;border-radius:12px}
+.anb-devo-grid p{line-height:1.6}
 /* Mobile layout tidy-ups. */
 @media(max-width:600px){.logo .loc{display:none}}
 @media(max-width:759px){.quick-grid a:last-child:nth-child(odd){grid-column:1/-1}}
@@ -121,9 +177,9 @@ export default function ChurchSite() {
           <section>
             <h3>Service Times</h3>
             <ul className="anb-links">
-              <li>Sunday Worship: 10:45-11:30 AM</li>
-              <li>Tuesday Bible Study: 11:00 AM-12:00 PM</li>
-              <li>Prayer, Monday-Saturday: 8:30-9:00 AM</li>
+              <li>Sunday Main Service: 10:45-11:30 AM</li>
+              <li>Tuesday Main Service: 11:00 AM-12:00 PM</li>
+              <li>Intercessory Prayer, Monday-Saturday: 8:30-9:00 AM, by invitation — call or message us</li>
               <li>YouTube: Sundays at 1:00 PM</li>
             </ul>
           </section>
@@ -197,6 +253,16 @@ export default function ChurchSite() {
                   aria-label="A New Beginning on X"
                 >
                   X
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/a-new-beginning-triad-church-of-faith"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="A New Beginning on LinkedIn"
+                >
+                  LinkedIn
                 </a>
               </li>
             </ul>
