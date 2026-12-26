@@ -79,9 +79,9 @@ function withHomeUpdates(text: string) {
         'Note: the recording mentions our old ChurchTrac giving address — please give at ' +
         '<a href="#/give">anbministries.org/give</a> instead.'
     )
-    .replace(
-      /(<h[23][^>]*>Week of Dec 14)/,
-      `${devotionalSection('Week of Dec 21 – 26, 2026')}$1`
+.replace(
+      /<!-- DEVOTIONALS -->/,
+      `${devotionalSection('Week of Dec 21 – 26, 2026')}<!-- DEVOTIONALS -->`
     )
     .replace(/<a[^>]*href="[^"]*#\/(what-we-believe|whats-coming-up|kids|transcripts)"[^>]*>[^<]*<\/a>/g, '')
     .replace(/<a[^>]*>Home<\/a>/, '')
