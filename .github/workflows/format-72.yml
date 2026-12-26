@@ -1,0 +1,29 @@
+name: Format PR 72 (temporary)
+on:
+  push:
+    branches: [fix/devotional-day-tabs-header]
+    paths: ['.github/workflows/format-72.yml']
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/devotional-day-tabs-header
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prettier --write src/components/church-site/ChurchSite.tsx src/components/church-site/SiteHeader.tsx src/app/need-help/page.tsx
+      - name: Commit formatting and remove this workflow
+        run: |
+          rm .github/workflows/format-72.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'style: format PR 72 changes'
+          git push
