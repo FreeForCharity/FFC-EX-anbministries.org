@@ -13,8 +13,8 @@ export default function WatchPage() {
       <main style={{ maxWidth: 960, margin: '0 auto', padding: '2rem 1rem 4rem' }}>
         <h1>Watch</h1>
         <p>
-          Catch up on the latest teaching from A New Beginning, then join us live Sundays at
-          10:45 a.m. and Tuesdays at 11:00 a.m.
+          Catch up on the latest teaching from A New Beginning, then join us live Sundays at 10:45
+          a.m. and Tuesdays at 11:00 a.m.
         </p>
         <h2>Latest teaching: “A Touch From The Lord”</h2>
         <p>December 20, 2026 · Pastor Lorraine Frazier · Matthew 11:28–29</p>
