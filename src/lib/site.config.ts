@@ -227,7 +227,7 @@ export const siteConfig: SiteConfig = {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/company/a-new-beginning-triad-church-of-faith-nc',
     },
-    { label: 'YouTube', href: 'https://www.youtube.com/@anbministries' }, 
+    { label: 'YouTube', href: 'https://www.youtube.com/@anbministries' },
     { label: 'TikTok', href: 'https://www.tiktok.com/@anbministries' },
   ],
   ein: '56-1874493',
