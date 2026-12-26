@@ -94,8 +94,6 @@ function withHomeUpdates(text: string) {
       /(<a[^>]*href="[^"]*#\/plan-your-visit"[^>]*>Visit<\/a>)/,
       '$1<a href="/watch/">Watch</a><a href="/listen/">Listen</a>'
     )
-    .replace('Listen on Spotify', 'Spotify')
-    .replace('Listen on Apple Podcasts', 'Apple')
     .replace(
       '>Latest Teaching<',
       '>Latest Teaching — <a href="/watch/">Watch</a> · <a href="/listen/">Listen</a><'
