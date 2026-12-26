@@ -30,9 +30,9 @@ export default function WatchPage() {
         <p>
           <a href="https://www.youtube.com/watch?v=ThpBu7dalC0">Watch on YouTube</a>
           {' · '}
-          <a href="/#/transcripts/a-touch-from-the-lord">Read the transcript</a>
+          <a href="../#/transcripts/a-touch-from-the-lord">Read the transcript</a>
           {' · '}
-          <a href="/listen/">Listen instead</a>
+          <a href="../listen/">Listen instead</a>
         </p>
       </main>
     </>
