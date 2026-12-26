@@ -49,7 +49,26 @@ const devotionalCards = `
 <article><img src="${basePath}/devotionals/fri_2026-12-25_page.png" alt="Friday, December 25 devotional page"><p>Friday, December 25</p><h3>That One Touch — We’re Still Celebrating Jesus</h3><p><strong>Luke 1:35</strong> — “The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God.”</p><p>Merry Christmas! Pastor Lorraine said it Sunday: that one touch Mary had, we're still celebrating it today — still celebrating Jesus. That's a powerful touch. In other words, Christmas is about the very One who came for you, and He can touch your life today too.</p><p><strong>Prayer:</strong> Lord Jesus, thank You for coming for me — touch my life today. Merry Christmas, and amen.</p><p><strong>Question:</strong> What are you thanking Jesus for this Christmas Day?</p></article>
 <article><img src="${basePath}/devotionals/sat_2026-12-26_page.png" alt="Saturday, December 26 devotional page"><p>Saturday, December 26</p><h3>Rest for Your Soul</h3><p><strong>Matthew 11:29</strong> — “Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls.”</p><p>All week we have heard it plain: you just need a touch from the Lord. His yoke is easy and His burden is light, and you shall find rest unto your soul. Don't give up — and if you're nearby, we'd love to have you with us tomorrow as we worship Him together.</p><p><strong>Prayer:</strong> Father, thank You for rest for my soul — help me learn of Jesus and walk in it. Amen.</p><p><strong>Question:</strong> How will you make room for His rest this weekend?</p></article>`
 
-const devotionalDays = [['mon','Monday','Dec 21','2026-12-21'],['tue','Tuesday','Dec 22','2026-12-22'],['wed','Wednesday','Dec 23','2026-12-23'],['thu','Thursday','Dec 24','2026-12-24'],['fri','Friday','Dec 25','2026-12-25'],['sat','Saturday','Dec 26','2026-12-26']] as const; function devotionalSection(heading: string, sectionId?: string) { let dayIndex = 0; const cards = devotionalCards.replace(/<article>/g, () => { const day = devotionalDays[dayIndex++]; return `<article data-devo-day="${day[0]}" data-devo-date="${day[3]}"${day[0] === 'sat' ? '' : ' hidden'}>` }); const dayTabs = devotionalDays.map((day) => `<button type="button" class="day-tab${day[0] === 'sat' ? ' active' : ''}" data-devo-tab="${day[0]}" aria-pressed="${day[0] === 'sat'}">${day[1]}<span>${day[2]}</span></button>`).join('');
+const devotionalDays = [
+  ['mon', 'Monday', 'Dec 21', '2026-12-21'],
+  ['tue', 'Tuesday', 'Dec 22', '2026-12-22'],
+  ['wed', 'Wednesday', 'Dec 23', '2026-12-23'],
+  ['thu', 'Thursday', 'Dec 24', '2026-12-24'],
+  ['fri', 'Friday', 'Dec 25', '2026-12-25'],
+  ['sat', 'Saturday', 'Dec 26', '2026-12-26'],
+] as const
+function devotionalSection(heading: string, sectionId?: string) {
+  let dayIndex = 0
+  const cards = devotionalCards.replace(/<article>/g, () => {
+    const day = devotionalDays[dayIndex++]
+    return `<article data-devo-day="${day[0]}" data-devo-date="${day[3]}"${day[0] === 'sat' ? '' : ' hidden'}>`
+  })
+  const dayTabs = devotionalDays
+    .map(
+      (day) =>
+        `<button type="button" class="day-tab${day[0] === 'sat' ? ' active' : ''}" data-devo-tab="${day[0]}" aria-pressed="${day[0] === 'sat'}">${day[1]}<span>${day[2]}</span></button>`
+    )
+    .join('')
   return (
     `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${devotionalIntro}</p>` +
     `<div class="day-tabs" role="group" aria-label="Choose a devotional day">${dayTabs}</div><div class="anb-devo-grid anb-devo-single">${cards}</div></section>`
@@ -167,7 +186,32 @@ export default function ChurchSite() {
     // Prep site is a hash-routed single-page app; run its script once mounted.
     const el = document.createElement('script')
     el.textContent = withBase(churchScript)
-    document.body.appendChild(el); const now = new Date(); const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; document.querySelectorAll('.anb-devo').forEach((section) => { const selectDay = (day: string) => { section.querySelectorAll('[data-devo-tab]').forEach((tab) => { const active = (tab as HTMLElement).dataset.devoTab === day; tab.classList.toggle('active', active); tab.setAttribute('aria-pressed', String(active)) }); section.querySelectorAll('[data-devo-day]').forEach((card) => { (card as HTMLElement).hidden = (card as HTMLElement).dataset.devoDay !== day }) }; section.querySelectorAll('[data-devo-tab]').forEach((tab) => tab.addEventListener('click', () => selectDay((tab as HTMLElement).dataset.devoTab || 'sat'))); const todayCard = section.querySelector(`[data-devo-date="${todayIso}"]`) as HTMLElement | null; if (todayCard?.dataset.devoDay) selectDay(todayCard.dataset.devoDay) })
+    document.body.appendChild(el)
+    const now = new Date()
+    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    document.querySelectorAll('.anb-devo').forEach((section) => {
+      const selectDay = (day: string) => {
+        section.querySelectorAll('[data-devo-tab]').forEach((tab) => {
+          const active = (tab as HTMLElement).dataset.devoTab === day
+          tab.classList.toggle('active', active)
+          tab.setAttribute('aria-pressed', String(active))
+        })
+        section.querySelectorAll('[data-devo-day]').forEach((card) => {
+          ;(card as HTMLElement).hidden = (card as HTMLElement).dataset.devoDay !== day
+        })
+      }
+      section
+        .querySelectorAll('[data-devo-tab]')
+        .forEach((tab) =>
+          tab.addEventListener('click', () =>
+            selectDay((tab as HTMLElement).dataset.devoTab || 'sat')
+          )
+        )
+      const todayCard = section.querySelector(
+        `[data-devo-date="${todayIso}"]`
+      ) as HTMLElement | null
+      if (todayCard?.dataset.devoDay) selectDay(todayCard.dataset.devoDay)
+    })
   }, [])
 
   return (
