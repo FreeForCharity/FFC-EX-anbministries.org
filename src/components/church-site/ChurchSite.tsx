@@ -51,7 +51,7 @@ const devotionalCards = `
 
 function devotionalSection(heading: string) {
   return (
-    `<section class="anb-devo"><h2>${heading}</h2><p>${devotionalIntro}</p>` +
+    `<section class="anb-devo"><h2>${heading}</h2><p>${devotionalIntro}</p><div id="dayTabs" hidden></div>` +
     `<div class="anb-devo-grid">${devotionalCards}</div></section>`
   )
 }
@@ -79,8 +79,8 @@ function withHomeUpdates(text: string) {
         '<a href="#/give">anbministries.org/give</a> instead.'
     )
     .replace(
-      /<!-- DEVOTIONALS -->/,
-      `${devotionalSection('Week of Dec 21 – 26, 2026')}<!-- DEVOTIONALS -->`
+      /(<h[23][^>]*>Past Devotionals, Week by Week)/,
+      `${devotionalSection('Week of Dec 21 – 26, 2026')}$1`
     )
     .replace(
       /<a[^>]*href="[^"]*#\/(what-we-believe|whats-coming-up|kids|transcripts)"[^>]*>[^<]*<\/a>/g,
@@ -97,7 +97,7 @@ function withHomeUpdates(text: string) {
       '>Latest Teaching<',
       `>Latest Teaching — <a href="${basePath}/watch/">Watch</a> · <a href="${basePath}/listen/">Listen</a><`
     )
-  const heading = updated.indexOf("This Week's Daily Devotionals")
+  const heading = updated.indexOf('Stay in the Word All Week')
   if (heading >= 0) {
     const start = updated.lastIndexOf('<section', heading)
     const end = updated.indexOf('<section', heading)
