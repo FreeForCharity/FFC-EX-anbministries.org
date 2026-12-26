@@ -49,9 +49,9 @@ const devotionalCards = `
 <article><img src="${basePath}/devotionals/fri_2026-12-25_page.png" alt="Friday, December 25 devotional page"><p>Friday, December 25</p><h3>That One Touch — We’re Still Celebrating Jesus</h3><p><strong>Luke 1:35</strong> — “The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God.”</p><p>Merry Christmas! Pastor Lorraine said it Sunday: that one touch Mary had, we're still celebrating it today — still celebrating Jesus. That's a powerful touch. In other words, Christmas is about the very One who came for you, and He can touch your life today too.</p><p><strong>Prayer:</strong> Lord Jesus, thank You for coming for me — touch my life today. Merry Christmas, and amen.</p><p><strong>Question:</strong> What are you thanking Jesus for this Christmas Day?</p></article>
 <article><img src="${basePath}/devotionals/sat_2026-12-26_page.png" alt="Saturday, December 26 devotional page"><p>Saturday, December 26</p><h3>Rest for Your Soul</h3><p><strong>Matthew 11:29</strong> — “Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls.”</p><p>All week we have heard it plain: you just need a touch from the Lord. His yoke is easy and His burden is light, and you shall find rest unto your soul. Don't give up — and if you're nearby, we'd love to have you with us tomorrow as we worship Him together.</p><p><strong>Prayer:</strong> Father, thank You for rest for my soul — help me learn of Jesus and walk in it. Amen.</p><p><strong>Question:</strong> How will you make room for His rest this weekend?</p></article>`
 
-function devotionalSection(heading: string) {
+function devotionalSection(heading: string, sectionId?: string) {
   return (
-    `<section class="anb-devo"><h2>${heading}</h2><p>${devotionalIntro}</p><div id="dayTabs" hidden></div>` +
+    `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${devotionalIntro}</p><div id="dayTabs" hidden></div>` +
     `<div class="anb-devo-grid">${devotionalCards}</div></section>`
   )
 }
@@ -64,8 +64,18 @@ function withHomeUpdates(text: string) {
       'Follow along on YouTube Community, Facebook, and TikTok each morning'
     )
     .replace(/(<section[^>]*class="[^"]*\bwatch-top\b[^"]*"[^>]*>)/, `${homeFollowRow}$1`)
-    .replace(/• This page will live at[^<]*/g, '')
-    .replace(/👁 Views of this Give page[^<]*/g, '')
+    .replace(
+      /(?:&nbsp;|\s)*•(?:&nbsp;|\s)*This page will live at[\s\S]*?redirect here too\)\./g,
+      ''
+    )
+    .replace(
+      /<p style="text-align:center;margin:0"><span class="view-badge">[\s\S]*?<\/span><\/p>/g,
+      ''
+    )
+    .replace(
+      '<span class="platform-name">Apple Podcasts</span>',
+      '<span class="platform-name">Apple</span>'
+    )
     .replace(
       'Scan either code with your phone camera to open our secure ChurchTrac giving page. ' +
         'Both codes open the same page — the large one is easier to scan from a distance.',
@@ -104,7 +114,7 @@ function withHomeUpdates(text: string) {
     if (start >= 0 && end > start) {
       updated =
         updated.slice(0, start) +
-        devotionalSection("This Week's Daily Devotionals") +
+        devotionalSection("This Week's Daily Devotionals", 'devotionals') +
         updated.slice(end)
     }
   }
