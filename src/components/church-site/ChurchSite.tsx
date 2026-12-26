@@ -51,7 +51,7 @@ const devotionalCards = `
 
 function devotionalSection(heading: string) {
   return (
-    `<section class="anb-devo"><h2>${heading}</h2><p>${devotionalIntro}</p>` +
+    `<section class="anb-devo"><h2>${heading}</h2><p>${devotionalIntro}</p><div id="dayTabs" hidden></div>` +
     `<div class="anb-devo-grid">${devotionalCards}</div></section>`
   )
 }
