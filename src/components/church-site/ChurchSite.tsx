@@ -100,8 +100,7 @@ function withHomeUpdates(text: string) {
   const heading = updated.indexOf('Stay in the Word All Week')
   if (heading >= 0) {
     const start = updated.lastIndexOf('<section', heading)
-    const prayer = updated.indexOf('Prayer Changes Things', heading)
-    const end = updated.lastIndexOf('<section', prayer)
+const end = updated.indexOf('<section', heading)
     if (start >= 0 && end > start) {
       updated =
         updated.slice(0, start) +
