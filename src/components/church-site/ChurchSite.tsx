@@ -70,7 +70,7 @@ function devotionalSection(heading: string, sectionId?: string) {
     )
     .join('')
   return (
-    `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${devotionalIntro}</p>` +
+    `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${devotionalIntro}</p>${sectionId === 'devotionals' ? '<div id="dayTabs" hidden></div>' : ''}` +
     `<div class="day-tabs" role="group" aria-label="Choose a devotional day">${dayTabs}</div><div class="anb-devo-grid anb-devo-single">${cards}</div></section>`
   )
 }
