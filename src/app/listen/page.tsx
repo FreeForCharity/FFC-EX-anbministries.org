@@ -1,10 +1,11 @@
-import type { Metadata } from 'next'
 import SiteHeader from '@/components/church-site/SiteHeader'
+import { pageMetadata } from '@/lib/pageMetadata'
 
-export const metadata: Metadata = {
-  title: 'Listen — A New Beginning Triad Church of Faith',
+export const metadata = pageMetadata({
+  title: 'Listen',
   description: 'Listen to teaching and Hey! Let’s Talk from A New Beginning.',
-}
+  path: '/listen',
+})
 
 export default function ListenPage() {
   return (
