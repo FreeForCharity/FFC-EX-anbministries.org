@@ -83,6 +83,20 @@ function withHomeUpdates(text: string) {
       /(<h[23][^>]*>Week of Dec 14)/,
       `${devotionalSection('Week of Dec 21 – 26, 2026')}$1`
     )
+    .replace(/<a[^>]*href="[^"]*#\/(what-we-believe|whats-coming-up|kids|transcripts)"[^>]*>[^<]*<\/a>/g, '')
+    .replace(/<a[^>]*>Home<\/a>/, '')
+    .replace(/<a[^>]*href="[^"]*need-help[^"]*"[^>]*>Need Help<\/a>/, '')
+    .replace('>Our Story<', '>About<')
+    .replace(
+      /(<a[^>]*href="[^"]*#\/plan-your-visit"[^>]*>Visit<\/a>)/,
+      '$1<a href="/watch/">Watch</a><a href="/listen/">Listen</a>'
+    )
+    .replace('Listen on Spotify', 'Spotify')
+    .replace('Listen on Apple Podcasts', 'Apple')
+    .replace(
+      '>Latest Teaching<',
+      '>Latest Teaching — <a href="/watch/">Watch</a> · <a href="/listen/">Listen</a><'
+    )
   const heading = updated.indexOf("This Week's Daily Devotionals")
   if (heading >= 0) {
     const start = updated.lastIndexOf('<section', heading)
