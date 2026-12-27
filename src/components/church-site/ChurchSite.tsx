@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 import { churchBody, churchScript, churchStyle } from './content'
-import VisitPhotos from './VisitPhotos' import { currentDevotionalCards, currentDevotionalDays, currentDevotionalIntro } from './currentDevotionals'
+import VisitPhotos from './VisitPhotos' 
+import { currentDevotionalCards, currentDevotionalDays, currentDevotionalIntro } from './currentDevotionals'
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
@@ -137,7 +138,8 @@ function withHomeUpdates(text: string) {
         updated.slice(end)
     }
   }
-  updated = updated.replace('Week of Dec 20, 2026', 'Week of Dec 27, 2026').replace(/(?:church-)?assets\/coloring-matthew-11-28\.png/g, `${basePath}/coloring_psalm-150-6.jpg`).replace(' (coming Dec 27)', '').replace('Matthew 11:28 — Come unto me, all ye that labour and are heavy laden, and I will give you rest.', 'Psalm 150:6 — Let every thing that hath breath praise the LORD. Praise ye the LORD.').replace('Come unto me, all ye that labour and are heavy laden, and I will give you rest.', 'Let every thing that hath breath praise the LORD. Praise ye the LORD.').replace('— Matthew 11:28', '— Psalm 150:6').replace('Jesus invites everyone who feels tired or heavy to come to Him for rest. When you feel tired, worried, or sad, you can talk to Jesus — He cares for you and gives you peace.', 'God made everything that breathes to praise Him. When you sing, clap, pray, or say thank You to God, you are praising Him. Let every thing that hath breath praise the LORD!').replace('our old ChurchTrac giving address', 'our old giving address') return updated
+  updated = updated.replace('Week of Dec 20, 2026', 'Week of Dec 27, 2026').replace(/(?:church-)?assets\/coloring-matthew-11-28\.png/g, `${basePath}/coloring_psalm-150-6.jpg`).replace(' (coming Dec 27)', '').replace('Matthew 11:28 — Come unto me, all ye that labour and are heavy laden, and I will give you rest.', 'Psalm 150:6 — Let every thing that hath breath praise the LORD. Praise ye the LORD.').replace('Come unto me, all ye that labour and are heavy laden, and I will give you rest.', 'Let every thing that hath breath praise the LORD. Praise ye the LORD.').replace('— Matthew 11:28', '— Psalm 150:6').replace('Jesus invites everyone who feels tired or heavy to come to Him for rest. When you feel tired, worried, or sad, you can talk to Jesus — He cares for you and gives you peace.', 'God made everything that breathes to praise Him. When you sing, clap, pray, or say thank You to God, you are praising Him. Let every thing that hath breath praise the LORD!').replace('our old ChurchTrac giving address', 'our old giving address') 
+    return updated
 }
 
 const directionsUrl =
