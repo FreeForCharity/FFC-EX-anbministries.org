@@ -261,7 +261,7 @@ export default function ChurchSite() {
                 <a href="#/plan-your-visit">Plan Your Visit</a>
               </li>
               <li>
-                <a href="https://youtu.be/ThpBu7dalC0" target="_blank" rel="noopener noreferrer">
+                <a href="https://youtu.be/NVlE5Q57kzg" target="_blank" rel="noopener noreferrer">
                   Watch Latest Teaching
                 </a>
               </li>
