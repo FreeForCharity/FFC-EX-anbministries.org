@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { churchBody, churchScript, churchStyle } from './content'
-import VisitPhotos from './VisitPhotos'
+import VisitPhotos from './VisitPhotos' import { currentDevotionalCards, currentDevotionalDays, currentDevotionalIntro } from './currentDevotionals'
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
@@ -57,20 +57,20 @@ const devotionalDays = [
   ['fri', 'Friday', 'Dec 25', '2026-12-25'],
   ['sat', 'Saturday', 'Dec 26', '2026-12-26'],
 ] as const
-function devotionalSection(heading: string, sectionId?: string) {
+function devotionalSection(heading: string, sectionId?: string, intro = devotionalIntro, cardsHtml = devotionalCards, days = devotionalDays, activeDay = 'sat') {
   let dayIndex = 0
-  const cards = devotionalCards.replace(/<article>/g, () => {
-    const day = devotionalDays[dayIndex++]
-    return `<article data-devo-day="${day[0]}" data-devo-date="${day[3]}"${day[0] === 'sat' ? '' : ' hidden'}>`
+  const cards = cardsHtml.replace(/<article>/g, () => {
+    const day = days[dayIndex++]
+    return `<article data-devo-day="${day[0]}" data-devo-date="${day[3]}"${day[0] === activeDay ? '' : ' hidden'}>`
   })
-  const dayTabs = devotionalDays
+  const dayTabs = days
     .map(
       (day) =>
-        `<button type="button" class="day-tab${day[0] === 'sat' ? ' active' : ''}" data-devo-tab="${day[0]}" aria-pressed="${day[0] === 'sat'}">${day[1]}<span>${day[2]}</span></button>`
+        `<button type="button" class="day-tab${day[0] === activeDay ? ' active' : ''}" data-devo-tab="${day[0]}" aria-pressed="${day[0] === activeDay}">${day[1]}<span>${day[2]}</span></button>`
     )
     .join('')
   return (
-    `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${devotionalIntro}</p>${sectionId === 'devotionals' ? '<div id="dayTabs" hidden></div>' : ''}` +
+    `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${intro}</p>${sectionId === 'devotionals' ? '<div id="dayTabs" hidden></div>' : ''}` +
     `<div class="day-tabs" role="group" aria-label="Choose a devotional day">${dayTabs}</div><div class="anb-devo-grid anb-devo-single">${cards}</div></section>`
   )
 }
@@ -109,7 +109,7 @@ function withHomeUpdates(text: string) {
     )
     .replace(
       /(<h[23][^>]*>Past Devotionals, Week by Week)/,
-      `${devotionalSection('Week of Dec 21 – 26, 2026')}$1`
+      `${devotionalSection('Week of Dec 28, 2026 – Jan 2, 2027', 'devotionals-current', currentDevotionalIntro, currentDevotionalCards(basePath), currentDevotionalDays, 'mon')}${devotionalSection('Week of Dec 21 – 26, 2026')}$1`
     )
     .replace(
       /<a[^>]*href="[^"]*#\/(what-we-believe|whats-coming-up|kids|transcripts)"[^>]*>[^<]*<\/a>/g,
@@ -133,11 +133,11 @@ function withHomeUpdates(text: string) {
     if (start >= 0 && end > start) {
       updated =
         updated.slice(0, start) +
-        devotionalSection("This Week's Daily Devotionals", 'devotionals') +
+        devotionalSection("This Week's Daily Devotionals — Dec 28–Jan 2", 'devotionals', currentDevotionalIntro, currentDevotionalCards(basePath), currentDevotionalDays, 'mon') +
         updated.slice(end)
     }
   }
-  return updated
+  updated = updated.replace('Week of Dec 20, 2026', 'Week of Dec 27, 2026').replace(/(?:church-)?assets\/coloring-matthew-11-28\.png/g, `${basePath}/coloring_psalm-150-6.jpg`).replace(' (coming Dec 27)', '').replace('Matthew 11:28 — Come unto me, all ye that labour and are heavy laden, and I will give you rest.', 'Psalm 150:6 — Let every thing that hath breath praise the LORD. Praise ye the LORD.').replace('Come unto me, all ye that labour and are heavy laden, and I will give you rest.', 'Let every thing that hath breath praise the LORD. Praise ye the LORD.').replace('— Matthew 11:28', '— Psalm 150:6').replace('Jesus invites everyone who feels tired or heavy to come to Him for rest. When you feel tired, worried, or sad, you can talk to Jesus — He cares for you and gives you peace.', 'God made everything that breathes to praise Him. When you sing, clap, pray, or say thank You to God, you are praising Him. Let every thing that hath breath praise the LORD!').replace('our old ChurchTrac giving address', 'our old giving address') return updated
 }
 
 const directionsUrl =
