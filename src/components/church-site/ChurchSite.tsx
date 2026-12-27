@@ -17,7 +17,7 @@ function withBase(text: string) {
 }
 
 const followLinks = [
-  ['YouTube', 'https://www.youtube.com/@Anewbeginningtriad'],
+  ['YouTube', 'https://www.youtube.com/@anbministries'],
   ['Facebook', 'https://www.facebook.com/profile.php?id=61575387248501'],
   ['TikTok', 'https://www.tiktok.com/@anbtriadmin'],
   ['X', 'https://x.com/anbtriadmin'],
