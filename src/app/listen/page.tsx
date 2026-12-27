@@ -17,10 +17,12 @@ export default function ListenPage() {
           Hear the Word taught plain, so you can live it every day — at home, on the road, or
           wherever you listen.
         </p>
-        <h2>Latest teaching: “A Touch From The Lord”</h2>
-        <p>December 20, 2026 · Pastor Lorraine Frazier · Matthew 11:28–29</p>
+        <h2>Latest teaching: “Time to Praise God”</h2>
+        <p>December 27, 2026 · Pastors James &amp; Lorraine Frazier · Psalm 150:6</p>
         <p>
-          <a href="https://open.spotify.com/show/033J2y8q3yU7c6j7H7yB0q">Spotify</a>
+          <a href="https://open.spotify.com/episode/53oZugkWauVxNX0lPlXJmd">Spotify</a>
+          {' · '}
+          <a href="https://open.spotify.com/show/4ukyY0CpcwB1Xx8NeRyAWh">Spotify show</a>
           {' · '}
           <a href="https://podcasts.apple.com/us/podcast/a-new-beginning/id1880818248">Apple</a>
           {' · '}
