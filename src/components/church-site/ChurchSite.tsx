@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { churchBody, churchScript, churchStyle } from './content'
-import VisitPhotos from './VisitPhotos' 
+import VisitPhotos from './VisitPhotos'
 import {
   currentDevotionalCards,
   currentDevotionalDays,
@@ -62,12 +62,14 @@ const devotionalDays = [
   ['fri', 'Friday', 'Dec 25', '2026-12-25'],
   ['sat', 'Saturday', 'Dec 26', '2026-12-26'],
 ] as const
+type DevotionalDay = readonly [id: string, name: string, label: string, isoDate: string]
+
 function devotionalSection(
   heading: string,
   sectionId?: string,
   intro = devotionalIntro,
   cardsHtml = devotionalCards,
-  days = devotionalDays,
+  days: readonly DevotionalDay[] = devotionalDays,
   activeDay = 'sat'
 ) {
   let dayIndex = 0
@@ -153,38 +155,47 @@ function withHomeUpdates(text: string) {
       updated =
         updated.slice(0, start) +
         devotionalSection(
-        "This Week's Daily Devotionals — Dec 28–Jan 2",
-        'devotionals',
-        currentDevotionalIntro,
-        currentDevotionalCards(basePath),
-        currentDevotionalDays,
-        'mon'
-      ) +
+          "This Week's Daily Devotionals — Dec 28–Jan 2",
+          'devotionals',
+          currentDevotionalIntro,
+          currentDevotionalCards(basePath),
+          currentDevotionalDays,
+          'mon'
+        ) +
         updated.slice(end)
     }
   }
-  updated = updated
-    .replace('Week of Dec 20, 2026', 'Week of Dec 27, 2026')
+  updated = updated.replace('our old ChurchTrac giving address', 'our old giving address')
+  return withCurrentColoringPage(updated)
+}
+
+// Only the current Kids card changes. The coloring archive below it (Dec 20 and
+// earlier) and past devotionals keep their own verses and pages.
+function withCurrentColoringPage(text: string) {
+  const start = text.indexOf('id="kids"')
+  const end = text.indexOf('id="coloring-archive"', start)
+  if (start < 0 || end < 0) return text
+  const card = text
+    .slice(start, end)
     .replace(
-      /(?:church-)?assets\/coloring-matthew-11-28\.png/g,
-      `${basePath}/coloring_psalm-150-6.jpg`
+      'Week of Dec 20, 2026: “A Touch From The Lord”',
+      'Week of Dec 27, 2026: “Time to Praise God”'
     )
-    .replace(' (coming Dec 27)', '')
-    .replace(
-      'Matthew 11:28 — Come unto me, all ye that labour and are heavy laden, and I will give you rest.',
-      'Psalm 150:6 — Let every thing that hath breath praise the LORD. Praise ye the LORD.'
-    )
+    .replace('Verse: Matthew 11:28', 'Verse: Psalm 150:6')
     .replace(
       'Come unto me, all ye that labour and are heavy laden, and I will give you rest.',
       'Let every thing that hath breath praise the LORD. Praise ye the LORD.'
     )
-    .replace('— Matthew 11:28', '— Psalm 150:6')
     .replace(
-      'Jesus invites everyone who feels tired or heavy to come to Him for rest. When you feel tired, worried, or sad, you can talk to Jesus — He cares for you and gives you peace.',
-      'God made everything that breathes to praise Him. When you sing, clap, pray, or say thank You to God, you are praising Him. Let every thing that hath breath praise the LORD!'
+      'talk about how Jesus invites us to come to Him and rest.',
+      'talk about how God made everything that breathes to praise Him. When you sing, clap, pray, or say thank You to God, you are praising Him. Let every thing that hath breath praise the LORD!'
     )
-    .replace('our old ChurchTrac giving address', 'our old giving address') 
-    return updated
+    .replace(
+      /(src|href)="(?:__BASE__\/church-)?assets\/coloring-matthew-11-28\.png"/g,
+      `$1="${basePath}/coloring_psalm-150-6.jpg"`
+    )
+    .replace('download="coloring-matthew-11-28.png"', 'download="coloring-psalm-150-6.jpg"')
+  return text.slice(0, start) + card + text.slice(end)
 }
 
 const directionsUrl =
