@@ -11,17 +11,68 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: feature/transcript-for-with-god-nothing-shall-be-impossible
-      - name: Inspect2
+      - name: Publish
         run: |
           python3 - <<'PY'
-          import re
-          s=open('src/components/church-site/content.ts').read()
-          kws=['bless-to-be-a-blessing','routeToPage','pageToNav','pageTitles','pagePaths','pageLabels','order=','data-page','November 29, 2026','December 13, 2026']
-          [print('KW',k,s.count(k),[m.start() for m in re.finditer(re.escape(k),s)][:30]) for k in kws]
-          [print('CTX',k,m.start(),repr(s[max(0,m.start()-220):m.start()+420])) for k in kws for m in list(re.finditer(re.escape(k),s))[:8]]
+          p='src/components/church-site/content.ts'
+          s=open(p).read()
           card=open('index-card.html').read()
           page=open('transcript-page.html').read()
-          print('CARD',repr(card))
-          print('PAGE_HEAD',repr(page[:600]))
-          print('PAGE_TAIL',repr(page[-400:]))
+          print('CARD_HEAD',repr(card[:200]))
+          print('PAGE_HEAD',repr(page[:200]))
+          assert 'transcript-impossible' not in s
+          assert 'f5lYXeROVEM' in page
+          ct=s.count('ChurchTrac')
+          b=chr(92)
+          esc=lambda x: x.replace(b,b*2).replace(chr(39),b+chr(39)).replace(chr(13),'').replace(chr(10),b+'n')
+          pairs=[("'transcripts/he-that-does-the-will-of-his-father':'transcript-will'","'transcripts/for-with-god-nothing-shall-be-impossible':'transcript-impossible',"),("'transcript-will':'transcripts'","'transcript-impossible':'transcripts',"),("'transcript-will':'/transcripts/he-that-does-the-will-of-his-father'","'transcript-impossible':'/transcripts/for-with-god-nothing-shall-be-impossible',")]
+          [print('PAIR',a,s.count(a)) for a,i in pairs]
+          assert all(s.count(a)==1 for a,i in pairs)
+          s=''.join([]) or s
+          for a,i in pairs:
+              s=s.replace(a,i+a,1)
+          a="'transcript-will':'Transcript "+b+'u2014 '+b+'u201cHe That Does The Will'+b+"u201d'"
+          print('label anchor',s.count(a),repr(a))
+          assert s.count(a)==1
+          ins="'transcript-impossible':'Transcript "+b+'u2014 '+b+'u201cFor With God Nothing Shall Be Impossible'+b+"u201d',"
+          s=s.replace(a,ins+a,1)
+          a="'transcript-will':'"+b+'u201cHe That Does The Will'+b+'u201d Transcript '+b+"u2014 A New Beginning'"
+          print('title anchor',s.count(a),repr(a))
+          assert s.count(a)==1
+          ins="'transcript-impossible':'"+b+'u201cFor With God Nothing Shall Be Impossible'+b+'u201d Transcript '+b+"u2014 A New Beginning',"
+          s=s.replace(a,ins+a,1)
+          a="'transcripts','transcript','transcript-will','transcript-touch'"
+          print('traffic anchor',s.count(a))
+          assert s.count(a)==1
+          s=s.replace(a,"'transcripts','transcript','transcript-impossible','transcript-will','transcript-touch'",1)
+          hrefs=['#/transcripts/time-to-praise-god','#/transcripts/a-touch-from-the-lord','#/transcripts/he-that-does-the-will-of-his-father','#/transcripts/bless-the-lord']
+          pos=[s.find(x) for x in hrefs]
+          print('HREF_POS',pos)
+          assert pos==sorted(pos) and all(x>0 for x in pos)
+          d=pos[3]
+          c=s.rfind('<div class="card',0,d)
+          print('CARD_ANCHOR',c,d,repr(s[c:d]))
+          assert 0<d-c<900
+          s=s[:c]+esc(card.strip())+b+'n'+s[c:]
+          a='<!-- PAGE: TRANSCRIPT '+b+'u2014 BLESS THE LORD -->'
+          print('page anchor',s.count(a))
+          assert s.count(a)==1
+          s=s.replace(a,esc(page.strip())+b+'n'+a,1)
+          assert s.count('ChurchTrac')==ct
+          hrefs2=['#/transcripts/time-to-praise-god','#/transcripts/a-touch-from-the-lord','#/transcripts/he-that-does-the-will-of-his-father','#/transcripts/for-with-god-nothing-shall-be-impossible','#/transcripts/bless-the-lord']
+          pos=[s.find(x) for x in hrefs2]
+          print('HREF_POS2',pos)
+          assert pos==sorted(pos)
+          print('IMPOSSIBLE_COUNT',s.count('transcript-impossible'))
+          assert s.count('transcript-impossible')>=7
+          assert 'data-page="transcript-impossible"' in s
+          assert 'f5lYXeROVEM' in s
+          open(p,'w').write(s)
+          print('DONE',len(s))
           PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/components/church-site/content.ts
+          git rm -q transcript-page.html index-card.html BROWSER-PUBLISH-INSTRUCTIONS.md .github/workflows/temp-transcript-publish.yml
+          git commit -m "feat: add For With God Nothing Shall Be Impossible transcript (Dec 6)"
+          git push origin HEAD:feature/transcript-for-with-god-nothing-shall-be-impossible
