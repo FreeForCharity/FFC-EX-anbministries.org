@@ -11,67 +11,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: feature/transcript-for-with-god-nothing-shall-be-impossible
-      - name: Publish
+      - name: Inspect2
         run: |
           python3 - <<'PY'
-          p='src/components/church-site/content.ts'
-          s=open(p).read()
+          import re
+          s=open('src/components/church-site/content.ts').read()
+          kws=['bless-to-be-a-blessing','routeToPage','pageToNav','pageTitles','pagePaths','pageLabels','order=','data-page','November 29, 2026','December 13, 2026']
+          [print('KW',k,s.count(k),[m.start() for m in re.finditer(re.escape(k),s)][:30]) for k in kws]
+          [print('CTX',k,m.start(),repr(s[max(0,m.start()-220):m.start()+420])) for k in kws for m in list(re.finditer(re.escape(k),s))[:8]]
           card=open('index-card.html').read()
           page=open('transcript-page.html').read()
-          print('CARD_HEAD',repr(card[:300]))
-          print('PAGE_HEAD',repr(page[:300]))
-          print('PAGE_TAIL',repr(page[-300:]))
-          print('BLOCKS',page.count('block'))
-          assert 'transcript-impossible' not in s
-          assert 'f5lYXeROVEM' in page
-          ct=s.count('ChurchTrac')
-          esc=lambda x: x.replace(chr(92),chr(92)*2).replace(chr(39),chr(92)+chr(39)).replace(chr(34),chr(92)+chr(34)).replace(chr(13),'').replace(chr(10),chr(92)+'n')
-          a=esc("'transcripts/bless-to-be-a-blessing':'transcript'")
-          assert s.count(a)==1,('route',s.count(a))
-          s=s.replace(a,esc("'transcripts/for-with-god-nothing-shall-be-impossible':'transcript-impossible',")+a,1)
-          a=esc("'transcript':'transcripts'")
-          assert s.count(a)==1,('nav',s.count(a))
-          s=s.replace(a,esc("'transcript-impossible':'transcripts',")+a,1)
-          a=esc("'transcript':'")+chr(92)+'u201cBless'
-          assert s.count(a)==1,('title',s.count(a))
-          ins=esc("'transcript-impossible':'")+chr(92)+'u201cFor With God Nothing Shall Be Impossible'+chr(92)+'u201d Transcript '+chr(92)+'u2014 A New Beginning'+esc("',")
-          s=s.replace(a,ins+a,1)
-          a=esc("'transcript':'/transcripts/bless-to-be-a-blessing'")
-          assert s.count(a)==1,('path',s.count(a))
-          s=s.replace(a,esc("'transcript-impossible':'/transcripts/for-with-god-nothing-shall-be-impossible',")+a,1)
-          a=esc("'transcript':'Transcript ")+chr(92)+'u2014 '+chr(92)+'u201cBless'
-          assert s.count(a)==1,('label',s.count(a))
-          ins=esc("'transcript-impossible':'Transcript ")+chr(92)+'u2014 '+chr(92)+'u201cFor With God Nothing Shall Be Impossible'+chr(92)+'u201d'+esc("',")
-          s=s.replace(a,ins+a,1)
-          a=esc("'transcripts','transcript','transcript-will'")
-          assert s.count(a)==1,('traffic',s.count(a))
-          s=s.replace(a,esc("'transcripts','transcript','transcript-impossible','transcript-will'"),1)
-          d=s.find('November 29, 2026')
-          c=s.rfind('<div',0,d)
-          print('CARD_ANCHOR',c,d,repr(s[c:d+30]))
-          assert d>0 and 0<d-c<250
-          s=s[:c]+esc(card.strip())+chr(92)+'n'+s[c:]
-          q=chr(92)+chr(34)
-          m='data-page='+q+'transcript'+q
-          i=s.find(m)
-          print('PAGE_MARKER',i,s.count(m),repr(s[max(0,i-200):i+200]))
-          assert i>0 and s.count(m)==1
-          c=max(s.rfind('<section',0,i),s.rfind('<div',0,i))
-          assert 0<i-c<350,('pageanchor',c,i)
-          s=s[:c]+esc(page.strip())+chr(92)+'n'+s[c:]
-          assert s.count('ChurchTrac')==ct,('churchtrac',ct,s.count('ChurchTrac'))
-          dates=['December 27, 2026','December 20, 2026','December 13, 2026','December 6, 2026','November 29, 2026']
-          pos=[s.find(x) for x in dates]
-          print('DATE_POS',pos)
-          assert all(x>0 for x in pos) and pos==sorted(pos),pos
-          assert s.count('transcript-impossible')>=7,s.count('transcript-impossible')
-          assert 'f5lYXeROVEM' in s
-          open(p,'w').write(s)
-          print('DONE',len(s),s.count('transcript-impossible'))
+          print('CARD',repr(card))
+          print('PAGE_HEAD',repr(page[:600]))
+          print('PAGE_TAIL',repr(page[-400:]))
           PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/components/church-site/content.ts
-          git rm -q transcript-page.html index-card.html BROWSER-PUBLISH-INSTRUCTIONS.md .github/workflows/temp-transcript-publish.yml
-          git commit -m "feat: add For With God Nothing Shall Be Impossible transcript (Dec 6)"
-          git push origin HEAD:feature/transcript-for-with-god-nothing-shall-be-impossible
