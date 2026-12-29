@@ -1,0 +1,25 @@
+name: temp-transcript-publish
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/transcript-for-with-god-nothing-shall-be-impossible
+      - name: Inspect
+        run: |
+          python3 - <<'PY'
+          import re
+          s=open('src/components/church-site/content.ts').read()
+          print('LEN',len(s))
+          [print('LINE',i,len(x),repr(x[:500])) for i,x in enumerate(s.splitlines())]
+          kws=['routeToPage','pageToNav','pageTitles','pagePaths','pageLabels','traffic','December 27','December 13','November 29','Dec 27','Nov 29','transcripts/']
+          [print('KW',k,s.count(k),[m.start() for m in re.finditer(re.escape(k),s)][:20]) for k in kws]
+          [print('CTX',k,repr(s[max(0,m.start()-300):m.start()+600])) for k in kws for m in list(re.finditer(re.escape(k),s))[:4]]
+          print('CARD',repr(open('index-card.html').read()))
+          print('PAGE_HEAD',repr(open('transcript-page.html').read()[:1000]))
+          print('PAGE_TAIL',repr(open('transcript-page.html').read()[-500:]))
+          PY
