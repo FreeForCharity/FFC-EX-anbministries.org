@@ -1,5 +1,7 @@
 name: temp-transcript-publish
-on: workflow_dispatch
+on:
+  push:
+    branches: [feature/transcript-for-with-god-nothing-shall-be-impossible]
 permissions:
   contents: write
 jobs:
