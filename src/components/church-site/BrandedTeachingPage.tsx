@@ -134,8 +134,8 @@ export function VisitNextStep() {
       <p className="anb-tp-kicker">New Here?</p>
       <h2>Join Us in Person</h2>
       <p>
-        We would love to meet you. Sunday service begins at 10:45 a.m. and Tuesday teaching at
-        11:00 a.m. in Stokesdale — come as you are, and bring the family.
+        We would love to meet you. Sunday service begins at 10:45 a.m. and Tuesday teaching at 11:00
+        a.m. in Stokesdale — come as you are, and bring the family.
       </p>
       <div className="anb-tp-actions">
         <a className="anb-tp-btn anb-tp-btn-blue" href={assetPath('/#/plan-your-visit')}>

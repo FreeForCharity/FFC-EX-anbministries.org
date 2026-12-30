@@ -40,14 +40,14 @@ function wireDevotionalSections(root: ParentNode, todayIso: string) {
         ;(card as HTMLElement).hidden = (card as HTMLElement).dataset.devoDay !== day
       })
     }
-    section.querySelectorAll('[data-devo-tab]').forEach((tab) =>
-      tab.addEventListener('click', () =>
-        selectDay((tab as HTMLElement).dataset.devoTab || 'sat')
+    section
+      .querySelectorAll('[data-devo-tab]')
+      .forEach((tab) =>
+        tab.addEventListener('click', () =>
+          selectDay((tab as HTMLElement).dataset.devoTab || 'sat')
+        )
       )
-    )
-    const todayCard = section.querySelector(
-      `[data-devo-date="${todayIso}"]`
-    ) as HTMLElement | null
+    const todayCard = section.querySelector(`[data-devo-date="${todayIso}"]`) as HTMLElement | null
     if (todayCard?.dataset.devoDay) {
       selectDay(todayCard.dataset.devoDay)
       const todayTab = section.querySelector(
@@ -122,10 +122,7 @@ function buildPastWeekDropdown(root: ParentNode) {
   applyWeek('recent-past')
 }
 
-export function initDevotionalViewer(
-  root: ParentNode,
-  todayIso: string = todayInEasternTime()
-) {
+export function initDevotionalViewer(root: ParentNode, todayIso: string = todayInEasternTime()) {
   stripLegacyTodayLabels(root)
   wireDevotionalSections(root, todayIso)
   buildPastWeekDropdown(root)
