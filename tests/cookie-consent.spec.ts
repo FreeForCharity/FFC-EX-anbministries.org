@@ -76,6 +76,24 @@ test.describe('Cookie Consent Banner', () => {
     }
     expect(Math.abs(boxes[0].y - boxes[1].y)).toBeLessThan(2)
     expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThan(2)
+
+    // The real Latest Teaching play target must be tappable on first visit,
+    // with the banner still showing: center it, confirm nothing covers its
+    // center, tap it, and verify the privacy-enhanced embed loads.
+    const play = page.locator('#playLatestVideo')
+    await play.scrollIntoViewIfNeeded()
+    const covered = await play.evaluate((el) => {
+      el.scrollIntoView({ block: 'center' })
+      const r = el.getBoundingClientRect()
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+      return !(top === el || el.contains(top))
+    })
+    expect(covered).toBe(false)
+    await play.click()
+    await expect(page.locator('#latestVideoThumb iframe')).toHaveAttribute(
+      'src',
+      /youtube-nocookie\.com\/embed\//
+    )
   })
 
   test('should hide banner after clicking Accept All', async ({ page }) => {
