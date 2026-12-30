@@ -6,7 +6,8 @@ import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata = pageMetadata({
   title: 'Why We Give',
-  description: 'Biblical giving in plain words, with no pressure — Pastors James & Lorraine Frazier.',
+  description:
+    'Biblical giving in plain words, with no pressure — Pastors James & Lorraine Frazier.',
   path: '/why-we-give',
 })
 
@@ -16,15 +17,19 @@ export default function WhyWeGivePage() {
       <SiteHeader />
       <main style={{ maxWidth: 820, margin: '0 auto', padding: '2rem 1rem 4rem' }}>
         <h1>Why We Give</h1>
-        <p><strong>Pastors James &amp; Lorraine Frazier</strong></p>
+        <p>
+          <strong>Pastors James &amp; Lorraine Frazier</strong>
+        </p>
         {/* [PARENTS-APPROVED WORDING SLOT: plain biblical giving, cheerful giver,
             no pressure, no prosperity promise. Clip slot: clean teaching segment
             per website-embed standard, captions from finished clip, no autoplay.] */}
         <p>
-          Giving is worship, not a bill. Nobody here will pressure you. If this ministry has
-          blessed you and you want to sow into it, every way to give is on one page.
+          Giving is worship, not a bill. Nobody here will pressure you. If this ministry has blessed
+          you and you want to sow into it, every way to give is on one page.
         </p>
-        <p><a href="/give/">Ways to give</a></p>
+        <p>
+          <a href="/give/">Ways to give</a>
+        </p>
         <p>Be blessed, Pastors James &amp; Lorraine Frazier</p>
       </main>
     </>
