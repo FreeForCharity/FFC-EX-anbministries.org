@@ -79,7 +79,7 @@ export default function BeginningStepsPage() {
         <p>
           <Link href="/devotionals/">Daily devotionals, Monday–Saturday</Link> ·{' '}
           <Link href="/watch/">Watch the weekly teaching</Link> ·{' '}
-        <Link href="/listen/">Listen anytime</Link>
+          <Link href="/listen/">Listen anytime</Link>
         </p>
         <h2>Step 4: Walk by Faith, Not by Sight</h2>
         <p>
