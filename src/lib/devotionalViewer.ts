@@ -122,7 +122,37 @@ function buildPastWeekDropdown(root: ParentNode) {
   applyWeek('recent-past')
 }
 
+// "Tap any page image to see it full size" must be true for every
+// devotional page image (Justin, Dec 30, 2026: tapping did nothing on his
+// phone). Current/past-week cards are linked in the markup and older
+// archive cards link theirs in content.ts; this wraps anything left bare
+// so no devotional image can silently stay untappable.
+function wrapDevotionalImages(root: ParentNode) {
+  root
+    .querySelectorAll('.anb-devo article img, [data-week-panel] .day-card img, #devPageImg')
+    .forEach((node) => {
+      const img = node as HTMLImageElement
+      const existing = img.closest('a')
+      if (existing) {
+        if (!existing.target) existing.target = '_blank'
+        if (!existing.rel) existing.rel = 'noopener noreferrer'
+        return
+      }
+      const src = img.getAttribute('src')
+      if (!src) return
+      const link = document.createElement('a')
+      link.className = 'anb-devo-img-link'
+      link.href = src
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.setAttribute('aria-label', `View ${img.alt || 'devotional page'} full size`)
+      img.parentNode?.insertBefore(link, img)
+      link.appendChild(img)
+    })
+}
+
 export function initDevotionalViewer(root: ParentNode, todayIso: string = todayInEasternTime()) {
+  wrapDevotionalImages(root)
   stripLegacyTodayLabels(root)
   wireDevotionalSections(root, todayIso)
   buildPastWeekDropdown(root)

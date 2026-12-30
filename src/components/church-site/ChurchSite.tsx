@@ -42,10 +42,11 @@ const homeFollowRow =
     .join('') +
   '</div></div></section>'
 
-const devotionalIntro =
-  'This week from Sunday’s teaching, “A Touch From The Lord” — Matthew 11:28–29. ' +
-  'New devotionals post Monday–Saturday. Follow along on YouTube Community, Facebook, ' +
-  'and TikTok each morning — or check back here.'
+// Past week (Dec 21–26): archive wording only. It must not read like the
+// current week ("This week… New devotionals post… Follow along…") — Justin
+// flagged that on Dec 30, 2026. Older archive weeks in content.ts already
+// use this same "From the teaching …" form.
+const pastDevotionalIntro = 'From the teaching “A Touch From The Lord” — Matthew 11:28–29.'
 
 const devotionalCards = `
 <article><img src="${basePath}/devotionals/mon_2026-12-21_page.png" alt="Monday, December 21 devotional page"><p>Monday, December 21</p><h3>Strength for the Race</h3><p><strong>Hebrews 12:2</strong> — “Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross.”</p><p>Pastor Lorraine said Sunday: Jesus is the author and finisher of our faith. When the race feels long this week, don't look at the distance — look at Him. He endured the cross for the joy set before Him, and He will carry you to the finish.</p><p><strong>Prayer:</strong> Lord Jesus, fix my eyes on You today and give me strength for the race. Amen.</p><p><strong>Question:</strong> What is pulling your eyes away from Jesus this week?</p></article>
@@ -68,14 +69,24 @@ type DevotionalDay = readonly [id: string, name: string, label: string, isoDate:
 function devotionalSection(
   heading: string,
   sectionId?: string,
-  intro = devotionalIntro,
+  intro = pastDevotionalIntro,
   cardsHtml = devotionalCards,
   days: readonly DevotionalDay[] = devotionalDays,
   activeDay = 'sat',
   pastHref?: string
 ) {
   let dayIndex = 0
-  const cards = cardsHtml.replace(/<article>/g, () => {
+  // Every devotional page image (current week and past weeks) is a real
+  // tappable link to the full-size image — the page says "Tap any page
+  // image to see it full size," and Justin found tapping did nothing on
+  // his phone (Dec 30, 2026) because these images were bare <img> tags.
+  // Older archive weeks in content.ts already link their images this way.
+  const linkedCardsHtml = cardsHtml.replace(
+    /<img src="([^"]+)" alt="([^"]*)"\s*\/?>/g,
+    '<a class="anb-devo-img-link" href="$1" target="_blank" rel="noopener noreferrer" ' +
+      'aria-label="View $2 full size"><img src="$1" alt="$2"></a>'
+  )
+  const cards = linkedCardsHtml.replace(/<article>/g, () => {
     const day = days[dayIndex++]
     return `<article data-devo-day="${day[0]}" data-devo-date="${day[3]}"${day[0] === activeDay ? '' : ' hidden'}>`
   })
@@ -95,7 +106,7 @@ function devotionalSection(
     ? `<p style="text-align:center;margin:1.25rem auto 0"><a class="btn btn-blue" href="${pastHref}">📖 Past Devotionals — Browse Past Weeks →</a></p>`
     : ''
   return (
-    `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${intro}</p>${pastTop}${sectionId === 'devotionals' ? '<div id="dayTabs" hidden></div>' : ''}` +
+    `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${intro}</p><p class="anb-devo-tap-hint">Tap any page image to see it full size.</p>${pastTop}${sectionId === 'devotionals' ? '<div id="dayTabs" hidden></div>' : ''}` +
     `<div class="day-tabs" role="group" aria-label="Choose a devotional day">${dayTabs}</div><div class="anb-devo-grid anb-devo-single">${cards}</div>${pastBottom}</section>`
   )
 }
@@ -126,12 +137,6 @@ function withHomeUpdates(text: string) {
       ''
     )
     .replace(/The QR codes are generated in your browser[^<]*/g, '')
-    .replace(
-      'singing between the intro and the teaching is not transcribed.',
-      'singing between the intro and the teaching is not transcribed. ' +
-        'Note: the recording mentions our old ChurchTrac giving address — please give at ' +
-        '<a href="#/give">anbministries.org/give</a> instead.'
-    )
     // Devotionals page: current week only in the main area; past weeks
     // (Dec 21-26, then the older week tabs) sit below under the archive heading.
     .replace(
@@ -190,12 +195,28 @@ function withHomeUpdates(text: string) {
           currentDevotionalCards(basePath),
           currentDevotionalDays,
           'mon',
-          '#/devotionals'
+          // Land directly at the past-weeks archive/dropdown, not the top
+          // of the Devotionals page (Auditor PR #92 fail, carried Dec 30).
+          '#past-devotionals'
         ) +
         updated.slice(end)
     }
   }
-  updated = updated.replace('our old ChurchTrac giving address', 'our old giving address')
+  // Home links that promise past weeks / the archive must land at the
+  // past-weeks archive heading and dropdown, not the Devotionals page top.
+  updated = updated
+    .replace(
+      '<a href="#/devotionals"><strong>browse past weeks →</strong></a>',
+      '<a href="#past-devotionals"><strong>browse past weeks →</strong></a>'
+    )
+    .replace(
+      '<a class="card explore-card" href="#/devotionals">',
+      '<a class="card explore-card" href="#past-devotionals">'
+    )
+    .replace(
+      '<a href="#/devotionals" style="font-weight:700">Browse the archive →</a>',
+      '<a href="#past-devotionals" style="font-weight:700">Browse the archive →</a>'
+    )
   // Clickable-links audit (Dec 30, 2026): plain phone/email text in the
   // generated body must be tappable on a phone. Exact-context replaces only,
   // so already-linked instances are never double-wrapped. Transcript text
@@ -290,6 +311,8 @@ img{max-width:100%;height:auto}
 .anb-devo-grid{max-width:72rem;margin:0 auto;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .anb-devo-grid article{border:1px solid #d7e3ee;border-radius:16px;padding:1rem;background:#f6f9fc}
 .anb-devo-grid img{width:100%;height:auto;border-radius:12px}
+.anb-devo-img-link{display:block;line-height:0;border-radius:12px}
+.anb-devo-tap-hint{font-size:.95rem}
 .nav{font-family:"Public Sans",system-ui,sans-serif}.nav .wrap{max-width:1120px;padding-left:18px;padding-right:18px}.nav-in{display:flex;align-items:center;gap:14px;padding:10px 0}.nav .logo{display:flex;align-items:center;gap:11px;min-width:0}.nav .logo-mark-img{width:46px;height:46px;flex:0 0 auto}.nav .logo b{font-size:15px;line-height:1.1}.nav .logo small{font-size:11px;line-height:1.2}.nav .nav-links a{font-size:13.5px;padding:10px 9px;min-height:48px}.nav .btn-give,.nav .menu-btn{font-size:14px;min-height:48px}.nav .btn-give{padding:10px 16px}@media(max-width:860px){.nav .wrap{padding-left:16px;padding-right:16px}.nav-in{gap:8px}.nav .logo{gap:9px}.nav .logo-mark-img{width:40px;height:40px}.nav .menu-btn{padding:10px 13px}.nav .btn-give{padding:10px 16px}}@media(max-width:480px){.nav-in{gap:6px}.nav .logo-mark-img{width:36px;height:36px}.nav .logo b{font-size:13.5px}.nav .logo small{font-size:9.5px}.nav .logo .loc{display:none}.nav .menu-btn{padding:9px 11px}.nav .btn-give{padding:9px 13px}}.anb-devo-grid p{line-height:1.6}.anb-devo .day-tabs{max-width:72rem;margin:0 auto 1rem;display:flex;flex-wrap:wrap;gap:.5rem}.anb-devo .day-tab{min-height:48px;padding:.55rem .9rem;border:2px solid #0b4f71;border-radius:999px;background:#fff;color:#0b4f71;font:inherit;font-weight:700;cursor:pointer;flex-direction:column;gap:0}.anb-devo .day-tab span{display:block;font-size:.8rem;font-weight:400}.anb-devo .day-tab.active{background:#0b4f71;color:#fff}.anb-devo-single{grid-template-columns:minmax(0,42rem);justify-content:center}.anb-devo-grid article[hidden]{display:none}@media(max-width:560px){.anb-devo .day-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.anb-devo .day-tab{padding:.5rem .25rem}}
 /* Mobile layout tidy-ups. */
 /* .loc hide breakpoint is 480px in the header-consistency block above (issue #70). */
