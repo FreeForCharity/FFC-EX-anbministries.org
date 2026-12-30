@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { churchBody, churchScript, churchStyle } from './content'
 import VisitPhotos from './VisitPhotos'
+import { initDevotionalViewer } from '@/lib/devotionalViewer'
 import {
   currentDevotionalCards,
   currentDevotionalDays,
@@ -285,6 +286,14 @@ img{max-width:100%;height:auto}
 /* .loc hide breakpoint is 480px in the header-consistency block above (issue #70). */
 @media(max-width:759px){.quick-grid a:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:560px){.day-tabs:not(.archive-day-tabs){display:grid;grid-template-columns:repeat(3,1fr)}.day-tabs:not(.archive-day-tabs) button{justify-content:center;padding:10px 8px}}
+/* TODAY badge: date-exact (Eastern Time), current week only — see devotionalViewer.ts. */
+.anb-devo .day-tab .anb-today-badge{display:inline-block;margin:.25rem auto 0;background:#efe3af;color:#2b1e08;border:1px solid #8a6a2a;border-radius:999px;padding:.12rem .5rem;font-size:.68rem;font-weight:800;letter-spacing:.06em;line-height:1.2}
+.anb-devo[hidden],[data-week-panel][hidden],#archiveDayTabs[hidden],#weekTabs[hidden]{display:none}
+/* Past-week dropdown: choose a week, then tap a day (Justin, Dec 30, 2026). */
+.anb-week-picker{max-width:72rem;margin:0 auto 1rem;padding:0 1rem;color:#102a43}
+.anb-week-picker label{display:block;font-weight:800;color:#0b2a4a;margin:0 0 .4rem}
+.anb-week-picker select{width:min(100%,28rem);min-height:52px;font:inherit;font-size:16px;font-weight:700;color:#0b2a4a;background:#fff;border:2px solid #004a82;border-radius:999px;padding:.7rem 1rem}
+.anb-week-picker p{color:#243b53;margin:.5rem 0 0}
 `
 export default function ChurchSite() {
   const ran = useRef(false)
@@ -296,31 +305,10 @@ export default function ChurchSite() {
     const el = document.createElement('script')
     el.textContent = withBase(churchScript)
     document.body.appendChild(el)
-    const now = new Date()
-    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
-    document.querySelectorAll('.anb-devo').forEach((section) => {
-      const selectDay = (day: string) => {
-        section.querySelectorAll('[data-devo-tab]').forEach((tab) => {
-          const active = (tab as HTMLElement).dataset.devoTab === day
-          tab.classList.toggle('active', active)
-          tab.setAttribute('aria-pressed', String(active))
-        })
-        section.querySelectorAll('[data-devo-day]').forEach((card) => {
-          ;(card as HTMLElement).hidden = (card as HTMLElement).dataset.devoDay !== day
-        })
-      }
-      section
-        .querySelectorAll('[data-devo-tab]')
-        .forEach((tab) =>
-          tab.addEventListener('click', () =>
-            selectDay((tab as HTMLElement).dataset.devoTab || 'sat')
-          )
-        )
-      const todayCard = section.querySelector(
-        `[data-devo-date="${todayIso}"]`
-      ) as HTMLElement | null
-      if (todayCard?.dataset.devoDay) selectDay(todayCard.dataset.devoDay)
-    })
+    // TODAY badge (Eastern Time, date-exact), day tabs, and the past-week
+    // dropdown. Runs after the legacy script above so its weekday-only
+    // archive "Today" label can be stripped — past weeks never show TODAY.
+    initDevotionalViewer(document)
   }, [])
 
   return (
