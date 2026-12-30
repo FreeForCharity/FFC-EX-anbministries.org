@@ -797,7 +797,9 @@ export default function CookieConsent() {
       <div className="max-w-7xl mx-auto p-3 sm:p-6">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-2 sm:gap-4">
           <div className="flex-1">
-            <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1 sm:mb-2">We Value Your Privacy</h3>
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1 sm:mb-2">
+              We Value Your Privacy
+            </h3>
             <p className="text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3">
               We use cookies to improve your experience on our site, analyze traffic, and enable
               certain features. By clicking &quot;Accept All&quot;, you consent to our use of
