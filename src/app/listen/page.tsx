@@ -24,14 +24,14 @@ export default function ListenPage() {
           {' · '}
           <a href="https://open.spotify.com/show/4ukyY0CpcwB1Xx8NeRyAWh">Spotify show</a>
           {' · '}
-          <a href="https://podcasts.apple.com/us/podcast/a-new-beginning/id1880818248">Apple</a>
+          <a href="https://podcasts.apple.com/us/podcast/id6838581861">Apple</a>
           {' · '}
           <a href="../watch/">Watch instead</a>
         </p>
         <h2>Hey! Let’s Talk</h2>
         <p>
-          “Hey! Let’s Talk” is our daily weekday devotional and encouragement for men and women of
-          all ages. Join us live Monday–Friday, 8:45–9:30 a.m.
+          “Hey! Let’s Talk” is a guest-conversation podcast with Pastors James &amp; Lorraine
+          Frazier — real talk about faith, family, and everyday life.
         </p>
         <p>
           <a href="https://open.spotify.com/show/033J2y8q3yU7c6j7H7yB0q">Spotify</a>
