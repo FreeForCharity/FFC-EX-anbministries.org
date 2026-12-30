@@ -4,7 +4,11 @@ import HashRedirect from '@/components/HashRedirect'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: 'Kids & Families', description: 'Kids & Families — A New Beginning Triad Church of Faith, Stokesdale, NC.', path: '/kids' }),
+  ...pageMetadata({
+    title: 'Kids & Families',
+    description: 'Kids & Families — A New Beginning Triad Church of Faith, Stokesdale, NC.',
+    path: '/kids',
+  }),
   robots: { index: false, follow: true },
 }
 
