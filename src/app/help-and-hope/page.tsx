@@ -20,7 +20,7 @@ const routes = [
   {
     title: 'I Need Prayer',
     text: 'Send a prayer request — you don’t have to carry it alone.',
-    href: '/#/prayer',
+    href: '/#prayer',
   },
   {
     title: 'New to Faith?',
