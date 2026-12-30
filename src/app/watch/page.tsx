@@ -14,8 +14,8 @@ export default function WatchPage() {
       <main style={{ maxWidth: 960, margin: '0 auto', padding: '2rem 1rem 4rem' }}>
         <h1>Watch</h1>
         <p>
-          Catch up on the latest teaching from A New Beginning, then join us live Sundays at 10:45
-          a.m. and Tuesdays at 11:00 a.m.
+          Watch this week&apos;s teaching, listen on the podcast, or read the transcript — whichever
+          fits your day. Then join us Sundays at 10:45 a.m. and Tuesdays at 11:00 a.m.
         </p>
         <h2>Latest teaching: “Time to Praise God”</h2>
         <p>December 27, 2026 · Pastors James & Lorraine Frazier · Psalm 150:6</p>
@@ -32,6 +32,8 @@ export default function WatchPage() {
           <a href="https://www.youtube.com/watch?v=NVlE5Q57kzg">Watch on YouTube</a>
           {' · '}
           <a href="../listen/">Listen instead</a>
+          {' · '}
+          <a href="../#/transcripts/time-to-praise-god">Read transcript</a>
         </p>
       </main>
     </>
