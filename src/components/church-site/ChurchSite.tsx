@@ -121,16 +121,20 @@ function withHomeUpdates(text: string) {
         'Note: the recording mentions our old ChurchTrac giving address — please give at ' +
         '<a href="#/give">anbministries.org/give</a> instead.'
     )
+    // Devotionals page: current week only in the main area; past weeks
+    // (Dec 21-26, then the older week tabs) sit below under the archive heading.
     .replace(
-      /(<h[23][^>]*>Past Devotionals, Week by Week)/,
-      `${devotionalSection(
-        'Week of Dec 28, 2026 – Jan 2, 2027',
+      /<p class="kicker">Devotionals Archive • Past Weeks<\/p>\s*<h2>Past Devotionals, Week by Week<\/h2>\s*(<p class="lead">[\s\S]*?<\/p>)/,
+      `<p class="kicker">Daily Devotionals • This Week</p>${devotionalSection(
+        "This Week's Daily Devotionals — Dec 28, 2026 – Jan 2, 2027",
         'devotionals-current',
         currentDevotionalIntro,
         currentDevotionalCards(basePath),
         currentDevotionalDays,
         'mon'
-      )}${devotionalSection('Week of Dec 21 – 26, 2026')}$1`
+      )}<p class="kicker">Devotionals Archive • Past Weeks</p><h2>Past Devotionals, Week by Week</h2>$1${devotionalSection(
+        'Week of Dec 21 – 26, 2026'
+      )}`
     )
     .replace(
       /<a[^>]*href="[^"]*#\/(what-we-believe|whats-coming-up|kids|transcripts)"[^>]*>[^<]*<\/a>/g,
@@ -224,8 +228,14 @@ img{max-width:100%;height:auto}
 .anb-follow-pills{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center}
 .anb-follow-pills a{min-height:48px;display:inline-flex;align-items:center;padding:.65rem 1.1rem;border:2px solid #004a82;border-radius:999px;color:#004a82;background:#fff;font-weight:700;text-decoration:none}
 .anb-follow-pills a:hover{background:#efe3af}
-.anb-devo{padding:2rem 1rem;background:#fff}
+.anb-devo{padding:2rem 1rem;background:#fff;color:#102a43}
+.anb-devo>h2{color:#0b2a4a}
+.anb-devo>p{color:#243b53;line-height:1.6}
 .anb-devo>h2,.anb-devo>p{max-width:72rem;margin:0 auto 1rem}
+.anb-devo a{color:#004a82;text-decoration:underline;text-underline-offset:3px}
+.anb-devo-grid article{color:#102a43}
+.anb-devo-grid article h3{color:#0b2a4a}
+.anb-devo-grid article p{color:#243b53}
 .anb-devo-grid{max-width:72rem;margin:0 auto;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .anb-devo-grid article{border:1px solid #d7e3ee;border-radius:16px;padding:1rem;background:#f6f9fc}
 .anb-devo-grid img{width:100%;height:auto;border-radius:12px}
