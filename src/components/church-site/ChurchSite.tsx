@@ -170,6 +170,28 @@ function withHomeUpdates(text: string) {
     }
   }
   updated = updated.replace('our old ChurchTrac giving address', 'our old giving address')
+  // Clickable-links audit (Dec 30, 2026): plain phone/email text in the
+  // generated body must be tappable on a phone. Exact-context replaces only,
+  // so already-linked instances are never double-wrapped. Transcript text
+  // mentioning the old ChurchTrac address stays plain (historical spoken
+  // words; never link to ChurchTrac).
+  updated = updated
+    .replace(
+      '📞 336-402-3351</p>',
+      '📞 <a href="tel:+13364023351" style="color:inherit;font-weight:700">336-402-3351</a></p>'
+    )
+    .replace(
+      'Stokesdale, NC 27357<br/>📞 336-402-3351</p>',
+      'Stokesdale, NC 27357<br/>📞 <a href="tel:+13364023351" style="font-weight:700">336-402-3351</a></p>'
+    )
+    .replace(
+      'Give &nbsp;•&nbsp; anbministries.org/give',
+      'Give &nbsp;•&nbsp; <a href="#/give" style="color:inherit">anbministries.org/give</a>'
+    )
+    .replace(
+      '<span style="color:#F7FCFF;font-size:13.5px">anbmins@gmail.com',
+      '<span style="color:#F7FCFF;font-size:13.5px"><a href="mailto:anbmins@gmail.com" style="color:inherit;font-weight:700">anbmins@gmail.com</a>'
+    )
   return withCurrentColoringPage(updated)
 }
 
