@@ -4,6 +4,7 @@
 // Parent-facing only. NO forms, NO chat, NO child data collected.
 import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
+import { assetPath } from '@/lib/assetPath'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata = pageMetadata({
@@ -30,7 +31,7 @@ export default function KidsFaithPage() {
         <h2>This Week’s Coloring Page</h2>
         {/* Verify image renders inline phone + desktop at build. */}
         <img
-          src="/coloring_psalm-150-6.jpg"
+          src={assetPath('/coloring_psalm-150-6.jpg')}
           alt="Coloring page: Let every thing that hath breath praise the LORD — Psalm 150:6"
           style={{ width: '100%', maxWidth: 640 }}
         />

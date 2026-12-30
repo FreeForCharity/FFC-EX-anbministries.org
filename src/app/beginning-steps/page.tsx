@@ -1,6 +1,6 @@
 // PROPOSED — preview only, not applied/published. A2 Beginning Steps.
-// Wording = parents-approved draft verbatim. Clip: approved faded Nov 29 clip,
-// copy to public/videos/beginning-steps-salvation-clip.mp4 at build. No autoplay.
+// Wording = parents-approved draft verbatim. Clip: Nov 29 salvation segment
+// (43:10-44:09) embedded from YouTube; no local video asset, no autoplay.
 import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
 import { pageMetadata } from '@/lib/pageMetadata'
@@ -44,11 +44,13 @@ export default function BeginningStepsPage() {
             not by sight. Amen.”
           </em>
         </p>
-        <video
-          controls
-          preload="metadata"
-          style={{ width: '100%', aspectRatio: '16 / 9' }}
-          src="/videos/beginning-steps-salvation-clip.mp4"
+        <iframe
+          title="How to receive Jesus — Romans 10:9"
+          src="https://www.youtube-nocookie.com/embed/vVSnNwK9XoQ?start=2590&end=2649&rel=0"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          style={{ width: '100%', aspectRatio: '16 / 9', border: 0 }}
         />
         <p>
           <a href="https://www.youtube.com/watch?v=vVSnNwK9XoQ">
