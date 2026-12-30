@@ -53,7 +53,10 @@ export default function HelpAndHopePage() {
   return (
     <>
       <SiteHeader />
-      <main style={{ maxWidth: 960, margin: '0 auto', padding: '2rem 1rem 4rem' }}>
+      <main
+        id="main-content"
+        style={{ maxWidth: 960, margin: '0 auto', padding: '2rem 1rem 4rem' }}
+      >
         <h1>Help &amp; Hope</h1>
         <p>
           You don’t have to carry it alone. Tell us what you need — we will point you to the right
@@ -65,7 +68,7 @@ export default function HelpAndHopePage() {
         </p>
         <div style={{ display: 'grid', gap: 12 }}>
           {routes.map((r) => (
-            <a
+            <Link
               key={r.href}
               href={r.href}
               style={{
@@ -78,7 +81,7 @@ export default function HelpAndHopePage() {
               <strong>{r.title}</strong>
               <br />
               {r.text}
-            </a>
+            </Link>
           ))}
         </div>
         {/* Give stays below the welcome, never first. */}

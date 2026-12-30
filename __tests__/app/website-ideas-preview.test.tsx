@@ -19,14 +19,14 @@ describe('website ideas preview pages', () => {
     render(<HelpAndHopePage />)
     expect(screen.getByRole('heading', { name: 'Help & Hope' })).toBeInTheDocument()
     expect(screen.getAllByText(/reply within 2 business days/i).length).toBeGreaterThan(0)
-    expect(screen.getByRole('link', { name: /I Need Help/ })).toHaveAttribute('href', '/need-help/')
+    expect(screen.getByRole('link', { name: /I Need Help/ })).toHaveAttribute('href', '/need-help')
     expect(screen.getByRole('link', { name: /New to Faith/ })).toHaveAttribute(
       'href',
-      '/beginning-steps/'
+      '/beginning-steps'
     )
     expect(screen.getByRole('link', { name: 'Why we give' })).toHaveAttribute(
       'href',
-      '/why-we-give/'
+      '/why-we-give'
     )
     expect(helpMeta.title).toBe('Help & Hope')
   })
@@ -42,7 +42,7 @@ describe('website ideas preview pages', () => {
       'https://www.youtube-nocookie.com/embed/vVSnNwK9XoQ?start=2590&end=2649&rel=0'
     )
     expect(container.querySelector('video')).toBeNull()
-    expect(screen.getByRole('link', { name: 'Message Us' })).toHaveAttribute('href', '/need-help/')
+    expect(screen.getByRole('link', { name: 'Message Us' })).toHaveAttribute('href', '/need-help')
     expect(screen.getByRole('link', { name: '336-402-3351' })).toHaveAttribute(
       'href',
       'tel:+13364023351'
@@ -54,14 +54,14 @@ describe('website ideas preview pages', () => {
     render(<KidsFaithPage />)
     expect(screen.getByRole('heading', { name: 'Kids Faith Corner' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /Coloring Page/ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Plan your visit' })).toHaveAttribute('href', '/visit/')
+    expect(screen.getByRole('link', { name: 'Plan your visit' })).toHaveAttribute('href', '/visit')
     expect(kidsFaithMeta.title).toBe('Kids Faith Corner')
   })
 
   it('renders Why We Give without a pressure ask', () => {
     render(<WhyWeGivePage />)
     expect(screen.getByRole('heading', { name: 'Why We Give' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Ways to give' })).toHaveAttribute('href', '/give/')
+    expect(screen.getByRole('link', { name: 'Ways to give' })).toHaveAttribute('href', '/give')
     expect(whyMeta.title).toBe('Why We Give')
   })
 

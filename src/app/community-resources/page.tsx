@@ -21,7 +21,10 @@ export default function CommunityResourcesPage() {
   return (
     <>
       <SiteHeader />
-      <main style={{ maxWidth: 960, margin: '0 auto', padding: '2rem 1rem 4rem' }}>
+      <main
+        id="main-content"
+        style={{ maxWidth: 960, margin: '0 auto', padding: '2rem 1rem 4rem' }}
+      >
         <h1>Community Resources</h1>
         <p>
           Help across Greensboro, Winston-Salem and High Point, through the organizations listed

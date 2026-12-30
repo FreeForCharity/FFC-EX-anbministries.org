@@ -16,7 +16,10 @@ export default function WhyWeGivePage() {
   return (
     <>
       <SiteHeader />
-      <main style={{ maxWidth: 820, margin: '0 auto', padding: '2rem 1rem 4rem' }}>
+      <main
+        id="main-content"
+        style={{ maxWidth: 820, margin: '0 auto', padding: '2rem 1rem 4rem' }}
+      >
         <h1>Why We Give</h1>
         <p>
           <strong>Pastors James &amp; Lorraine Frazier</strong>
