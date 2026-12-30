@@ -90,8 +90,12 @@ export default function PrivacyPolicy() {
             <strong>3.2. Microsoft Forms - Application Forms</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We use Microsoft Forms (forms.office.com) for our charity application process. When you
-            submit an application through our website:
+            We use Microsoft Forms (
+            <a href="https://forms.office.com" target="_blank" rel="noopener noreferrer">
+              forms.office.com
+            </a>
+            ) for our charity application process. When you submit an application through our
+            website:
           </p>
           <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
