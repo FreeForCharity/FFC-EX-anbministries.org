@@ -41,8 +41,7 @@ export default function KidsFaithPage() {
         <p>
           God asked Jonah to go and tell people about Him, but Jonah ran the other way. A big storm
           came, and a big fish swallowed Jonah. Inside the fish, Jonah prayed and thanked God — even
-          before he was out. Then God had the fish spit Jonah out on dry land, and Jonah obeyed
-          God.
+          before he was out. Then God had the fish spit Jonah out on dry land, and Jonah obeyed God.
         </p>
         <p>
           The lesson: God hears us when we pray, even in hard places. We can thank Him before
