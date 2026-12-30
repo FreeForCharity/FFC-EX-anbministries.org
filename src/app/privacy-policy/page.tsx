@@ -91,7 +91,12 @@ export default function PrivacyPolicy() {
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             We use Microsoft Forms (
-            <a href="https://forms.office.com" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://forms.office.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#0062cc] underline"
+            >
               forms.office.com
             </a>
             ) for our charity application process. When you submit an application through our

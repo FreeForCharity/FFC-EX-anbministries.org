@@ -247,9 +247,14 @@ export default function NeedHelpPage() {
               pay electric, gas, water, rent, or other bills.
             </strong>{' '}
             For help with utilities or bills, please contact NC 211 by dialing{' '}
-            <a href="tel:211">2-1-1</a>, or Greensboro Urban Ministry Emergency Assistance at{' '}
-            <a href="tel:+13362715959">336-271-5959, ext. 314</a>, listed in the community resources
-            below.
+            <a href="tel:211" className="font-bold text-[#004a82] underline">
+              2-1-1
+            </a>
+            , or Greensboro Urban Ministry Emergency Assistance at{' '}
+            <a href="tel:+13362715959" className="font-bold text-[#004a82] underline">
+              336-271-5959, ext. 314
+            </a>
+            , listed in the community resources below.
           </p>
           <section
             aria-label="Emergency help"
