@@ -14,8 +14,8 @@ export default function WatchPage() {
       <main style={{ maxWidth: 960, margin: '0 auto', padding: '2rem 1rem 4rem' }}>
         <h1>Watch</h1>
         <p>
-          Watch this week's teaching, listen on the podcast, or read the transcript — whichever fits
-          your day. Then join us Sundays at 10:45 a.m. and Tuesdays at 11:00 a.m.
+          Watch this week&apos;s teaching, listen on the podcast, or read the transcript — whichever
+          fits your day. Then join us Sundays at 10:45 a.m. and Tuesdays at 11:00 a.m.
         </p>
         <h2>Latest teaching: “Time to Praise God”</h2>
         <p>December 27, 2026 · Pastors James & Lorraine Frazier · Psalm 150:6</p>
