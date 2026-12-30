@@ -34,9 +34,9 @@ export default function ListenPage() {
           Frazier — real talk about faith, family, and everyday life.
         </p>
         <p>
-          <a href="https://open.spotify.com/show/033J2y8q3yU7c6j7H7yB0q">Spotify</a>
+          <a href="https://open.spotify.com/show/7AclQK9BetoUKBh9BVhML4">Spotify</a>
           {' · '}
-          <a href="https://podcasts.apple.com/us/podcast/a-new-beginning/id1880818248">Apple</a>
+          <a href="https://podcasts.apple.com/us/podcast/id1583578740">Apple</a>
         </p>
       </main>
     </>

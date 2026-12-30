@@ -26,7 +26,7 @@ const followLinks = [
   ['Facebook', 'https://www.facebook.com/profile.php?id=61575387248501'],
   ['TikTok', 'https://www.tiktok.com/@anbministries'],
   ['X', 'https://x.com/anbministries'],
-  ['Spotify', 'https://open.spotify.com/show/033J2y8q3yU7c6j7H7yB0q'],
+  ['Spotify', 'https://open.spotify.com/show/4ukyY0CpcwB1Xx8NeRyAWh'],
 ] as const
 
 const homeFollowRow =
