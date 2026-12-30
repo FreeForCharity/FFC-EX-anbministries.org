@@ -1,6 +1,7 @@
 // PROPOSED — preview only, not applied/published. A2 Beginning Steps.
 // Wording = parents-approved draft verbatim. Clip: approved faded Nov 29 clip,
 // copy to public/videos/beginning-steps-salvation-clip.mp4 at build. No autoplay.
+import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
 import { pageMetadata } from '@/lib/pageMetadata'
 
@@ -59,12 +60,12 @@ export default function BeginningStepsPage() {
           rejoice with you and help you take the next step.
         </p>
         <p>
-          <a
+          <Link
             href="/need-help/"
             style={{ display: 'inline-block', padding: '14px 22px', minHeight: 48 }}
           >
             Message Us
-          </a>{' '}
+          </Link>{' '}
           or call <a href="tel:+13364023351">336-402-3351</a>
         </p>
 
@@ -76,8 +77,9 @@ export default function BeginningStepsPage() {
         </p>
         <h2>Step 3: Feed Your Faith</h2>
         <p>
-          <a href="/devotionals/">Daily devotionals, Monday–Saturday</a> ·{' '}
-          <a href="/watch/">Watch the weekly teaching</a> · <a href="/listen/">Listen anytime</a>
+          <Link href="/devotionals/">Daily devotionals, Monday–Saturday</Link> ·{' '}
+          <Link href="/watch/">Watch the weekly teaching</Link> ·{' '}
+        <Link href="/listen/">Listen anytime</Link>
         </p>
         <h2>Step 4: Walk by Faith, Not by Sight</h2>
         <p>
@@ -90,7 +92,7 @@ export default function BeginningStepsPage() {
           <br /> A New Beginning Triad Church of Faith, 9259 US-158, Stokesdale, NC
         </p>
         <p>
-          <a href="/visit/">Plan your visit</a>
+          <Link href="/visit/">Plan your visit</Link>
         </p>
         <p>Be blessed, Pastors James &amp; Lorraine Frazier</p>
       </main>

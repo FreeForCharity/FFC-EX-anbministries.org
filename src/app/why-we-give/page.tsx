@@ -1,6 +1,7 @@
 // PROPOSED STRUCTURE ONLY — exact wording/clip need parents + Justin approval.
 // A7 Why We Give. Linked from Give/footer, NOT from Beginning Steps Step 1.
 // No prosperity promises. Giving action -> /give (Zeffy first, 17% Other/$0 notice there).
+import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
 import { pageMetadata } from '@/lib/pageMetadata'
 
@@ -28,7 +29,7 @@ export default function WhyWeGivePage() {
           you and you want to sow into it, every way to give is on one page.
         </p>
         <p>
-          <a href="/give/">Ways to give</a>
+          <Link href="/give/">Ways to give</Link>
         </p>
         <p>Be blessed, Pastors James &amp; Lorraine Frazier</p>
       </main>

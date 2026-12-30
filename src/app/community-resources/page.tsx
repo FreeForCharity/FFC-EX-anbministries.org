@@ -1,6 +1,7 @@
 // PROPOSED STRUCTURE ONLY — zero listings until Administrator verifies each
 // with a "Verified on" date. A9 Triad resources: Greensboro, Winston-Salem,
 // High Point. Route by ZIP/county. No guarantees. Modest Needs excluded.
+import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
 import { pageMetadata } from '@/lib/pageMetadata'
 
@@ -35,7 +36,7 @@ export default function CommunityResourcesPage() {
         {resources.length === 0 ? (
           <p>
             Verified listings are being prepared. Until they are posted, please use NC 211 above or{' '}
-            <a href="/need-help/">tell us what you need</a> — we reply within 2 business days.
+            <Link href="/need-help/">tell us what you need</Link> — we reply within 2 business days.
           </p>
         ) : (
           resources.map((r) => (

@@ -1,5 +1,6 @@
 // PROPOSED — preview only, not applied/published. A1 Help & Hope routing hub.
 // Reuses existing pages only; does not replace Need Help form.
+import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
 import { pageMetadata } from '@/lib/pageMetadata'
 
@@ -82,8 +83,8 @@ export default function HelpAndHopePage() {
         </div>
         {/* Give stays below the welcome, never first. */}
         <p style={{ marginTop: 32 }}>
-          Want to help someone else? <a href="/why-we-give/">Why we give</a> ·{' '}
-          <a href="/give/">Give</a>
+          Want to help someone else? <Link href="/why-we-give/">Why we give</Link> ·{' '}
+          <Link href="/give/">Give</Link>
         </p>
         <p>Be blessed, Pastors James &amp; Lorraine Frazier</p>
       </main>

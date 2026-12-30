@@ -2,6 +2,7 @@
 // Social matching story page: story/verse match this week's coloring page
 // (Psalm 150:6, Jonah — Dec 27, 2026 teaching "Time to Praise God").
 // Parent-facing only. NO forms, NO chat, NO child data collected.
+import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
 import { pageMetadata } from '@/lib/pageMetadata'
 
@@ -76,7 +77,7 @@ export default function KidsFaithPage() {
           <br /> A New Beginning Triad Church of Faith, 9259 US-158, Stokesdale, NC
         </p>
         <p>
-          <a href="/visit/">Plan your visit</a>
+          <Link href="/visit/">Plan your visit</Link>
         </p>
         <p>Be blessed, Pastors James &amp; Lorraine Frazier</p>
       </main>
