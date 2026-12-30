@@ -155,10 +155,7 @@ function withHomeUpdates(text: string) {
     // Justin flagged (Dec 30, 2026) duplicate Need Help: hero button + bottom
     // sticky bar. Remove the hero button only; the bottom bar (and the
     // /need-help/ page and footer link) stay.
-    .replace(
-      /<a class="btn btn-white" href="[^"]*need-help[^"]*"[^>]*>Need Help<\/a>/,
-      ''
-    )
+    .replace(/<a class="btn btn-white" href="[^"]*need-help[^"]*"[^>]*>Need Help<\/a>/, '')
     .replace(/<a[^>]*href="[^"]*need-help[^"]*"[^>]*>Need Help<\/a>/, '')
     .replace('>Our Story<', '>About<')
     .replace(
