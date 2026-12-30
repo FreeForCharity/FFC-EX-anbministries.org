@@ -132,4 +132,26 @@ describe('devotional TODAY logic', () => {
     expect(recentPast.hidden).toBe(false)
     expect(panels[0].hidden).toBe(true)
   })
+
+  it('makes every devotional page image a tappable full-size link', () => {
+    document.body.innerHTML = `
+      <section class="anb-devo">
+        <article><img src="/devotionals/mon_2026-12-28_page.png" alt="Monday, Dec 28 devotional page"></article>
+        <article><a href="/devotionals/tue_2026-12-29_page.png"><img src="/devotionals/tue_2026-12-29_page.png" alt="Tuesday, Dec 29 devotional page"></a></article>
+      </section>
+      <div data-week-panel>
+        <article class="day-card"><img src="/church-assets/devotional-2026-12-14.jpg" alt="Monday, Dec 14 devotional page"></article>
+      </div>`
+    initDevotionalViewer(document, '2026-12-30')
+    const links = Array.from(document.querySelectorAll('a')).map((a) => a.getAttribute('href'))
+    expect(links).toEqual([
+      '/devotionals/mon_2026-12-28_page.png',
+      '/devotionals/tue_2026-12-29_page.png',
+      '/church-assets/devotional-2026-12-14.jpg',
+    ])
+    document.querySelectorAll('img').forEach((img) => {
+      expect(img.closest('a')).not.toBeNull()
+      expect(img.closest('a')?.getAttribute('target')).toBe('_blank')
+    })
+  })
 })
