@@ -70,7 +70,8 @@ function devotionalSection(
   intro = devotionalIntro,
   cardsHtml = devotionalCards,
   days: readonly DevotionalDay[] = devotionalDays,
-  activeDay = 'sat'
+  activeDay = 'sat',
+  pastHref?: string
 ) {
   let dayIndex = 0
   const cards = cardsHtml.replace(/<article>/g, () => {
@@ -83,9 +84,18 @@ function devotionalSection(
         `<button type="button" class="day-tab${day[0] === activeDay ? ' active' : ''}" data-devo-tab="${day[0]}" aria-pressed="${day[0] === activeDay}">${day[1]}<span>${day[2]}</span></button>`
     )
     .join('')
+  // Justin approved (Dec 30, 2026) Past Devotionals access at BOTH the top
+  // (link under the intro) and the bottom (button after the cards) of the
+  // current-week section, which previously had neither.
+  const pastTop = pastHref
+    ? `<p class="anb-devo-past-top"><a href="${pastHref}" style="font-weight:700">📖 Past Devotionals — browse past weeks →</a></p>`
+    : ''
+  const pastBottom = pastHref
+    ? `<p style="text-align:center;margin:1.25rem auto 0"><a class="btn btn-blue" href="${pastHref}">📖 Past Devotionals — Browse Past Weeks →</a></p>`
+    : ''
   return (
-    `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${intro}</p>${sectionId === 'devotionals' ? '<div id="dayTabs" hidden></div>' : ''}` +
-    `<div class="day-tabs" role="group" aria-label="Choose a devotional day">${dayTabs}</div><div class="anb-devo-grid anb-devo-single">${cards}</div></section>`
+    `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${intro}</p>${pastTop}${sectionId === 'devotionals' ? '<div id="dayTabs" hidden></div>' : ''}` +
+    `<div class="day-tabs" role="group" aria-label="Choose a devotional day">${dayTabs}</div><div class="anb-devo-grid anb-devo-single">${cards}</div>${pastBottom}</section>`
   )
 }
 
@@ -131,8 +141,9 @@ function withHomeUpdates(text: string) {
         currentDevotionalIntro,
         currentDevotionalCards(basePath),
         currentDevotionalDays,
-        'mon'
-      )}<p class="kicker">Devotionals Archive • Past Weeks</p><h2>Past Devotionals, Week by Week</h2>$1${devotionalSection(
+        'mon',
+        '#past-devotionals'
+      )}<p class="kicker">Devotionals Archive • Past Weeks</p><h2 id="past-devotionals">Past Devotionals, Week by Week</h2>$1${devotionalSection(
         'Week of Dec 21 – 26, 2026'
       )}`
     )
@@ -141,6 +152,13 @@ function withHomeUpdates(text: string) {
       ''
     )
     .replace(/<a[^>]*>Home<\/a>/, '')
+    // Justin flagged (Dec 30, 2026) duplicate Need Help: hero button + bottom
+    // sticky bar. Remove the hero button only; the bottom bar (and the
+    // /need-help/ page and footer link) stay.
+    .replace(
+      /<a class="btn btn-white" href="[^"]*need-help[^"]*"[^>]*>Need Help<\/a>/,
+      ''
+    )
     .replace(/<a[^>]*href="[^"]*need-help[^"]*"[^>]*>Need Help<\/a>/, '')
     .replace('>Our Story<', '>About<')
     .replace(
@@ -164,7 +182,8 @@ function withHomeUpdates(text: string) {
           currentDevotionalIntro,
           currentDevotionalCards(basePath),
           currentDevotionalDays,
-          'mon'
+          'mon',
+          '#/devotionals'
         ) +
         updated.slice(end)
     }
@@ -255,6 +274,9 @@ img{max-width:100%;height:auto}
 .anb-devo>p{color:#243b53;line-height:1.6}
 .anb-devo>h2,.anb-devo>p{max-width:72rem;margin:0 auto 1rem}
 .anb-devo a{color:#004a82;text-decoration:underline;text-underline-offset:3px}
+.anb-devo a.btn{color:#fff;text-decoration:none}
+.anb-devo-past-top a{display:inline-flex;align-items:center;min-height:48px}
+#past-devotionals{scroll-margin-top:90px}
 .anb-devo-grid article{color:#102a43}
 .anb-devo-grid article h3{color:#0b2a4a}
 .anb-devo-grid article p{color:#243b53}
