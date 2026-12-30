@@ -48,7 +48,7 @@ export default function WatchPage() {
                 ▶ Watch on YouTube
               </a>
               <a className="anb-tp-btn anb-tp-btn-cream" href={assetPath('/listen/')}>
-                🎧 Listen Instead
+                🎧 Listen Podcast
               </a>
               <a
                 className="anb-tp-btn anb-tp-btn-outline"

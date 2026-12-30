@@ -163,9 +163,18 @@ function withHomeUpdates(text: string) {
       /(<a[^>]*href="[^"]*#\/plan-your-visit"[^>]*>Visit<\/a>)/,
       `$1<a href="${basePath}/watch/">Watch</a><a href="${basePath}/listen/">Listen</a>`
     )
+    // Justin (Dec 30, 2026): the Watch · Listen · Read heading links were not
+    // obviously clickable and the homepage Latest Teaching card had no Listen
+    // button. Plain heading; clear Watch on YouTube / Listen Podcast / Read
+    // Transcript buttons below it instead (no "instead" wording anywhere).
     .replace(
-      '>Latest Teaching<',
-      `>Latest Teaching — <a href="${basePath}/watch/">Watch</a> · <a href="${basePath}/listen/">Listen</a><`
+      /<h2>Latest Teaching — <a[^>]*>Watch<\/a> · <a[^>]*>Listen<\/a> · <a[^>]*>Read<\/a><\/h2>/,
+      '<h2>Latest Teaching</h2>'
+    )
+    .replace(
+      '<a class="btn btn-blue" href="https://youtu.be/NVlE5Q57kzg" target="_blank" rel="noopener">▶ Watch on YouTube</a>',
+      '<a class="btn btn-blue" href="https://youtu.be/NVlE5Q57kzg" target="_blank" rel="noopener">▶ Watch on YouTube</a>' +
+        `<a class="btn btn-cream" href="${basePath}/listen/" style="border-color:#8A6A2A">🎧 Listen Podcast</a>`
     )
   const heading = updated.indexOf('Stay in the Word All Week')
   if (heading >= 0) {

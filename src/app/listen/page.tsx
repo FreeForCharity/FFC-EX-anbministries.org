@@ -53,8 +53,13 @@ export default function ListenPage() {
               >
                 🍎 Apple Podcasts
               </a>
-              <a className="anb-tp-btn anb-tp-btn-outline" href={assetPath('/watch/')}>
-                ▶ Watch Instead
+              <a
+                className="anb-tp-btn anb-tp-btn-outline"
+                href="https://www.youtube.com/watch?v=NVlE5Q57kzg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ▶ Watch on YouTube
               </a>
               <a
                 className="anb-tp-btn anb-tp-btn-outline"
