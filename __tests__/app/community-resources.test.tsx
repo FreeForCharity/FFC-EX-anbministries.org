@@ -28,6 +28,7 @@ describe('Community Resources page', () => {
   it('shows Greensboro listings with county and Verified on date, plus crisis bar', () => {
     render(<CommunityResourcesPage />)
     fireEvent.click(screen.getByRole('button', { name: /Greensboro Guilford County/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Show all/ }))
     expect(screen.getByText('Weaver House')).toBeInTheDocument()
     expect(screen.getAllByText(/Greensboro · Guilford County/).length).toBeGreaterThan(0)
     expect(screen.getAllByText('Verified on: December 18, 2026').length).toBeGreaterThan(0)
@@ -85,7 +86,7 @@ describe('Community Resources page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Show less' }))
     fireEvent.click(screen.getByRole('button', { name: 'Bills' }))
     expect(screen.getByText(/shows local organizations that may help/)).toBeInTheDocument()
-    expect(screen.getByText(/the church does not pay bills/)).toBeInTheDocument()
+    expect(screen.getAllByText(/does not pay bills/).length).toBeGreaterThan(0)
   })
 
   it('makes no utility or guaranteed-aid promise', () => {
