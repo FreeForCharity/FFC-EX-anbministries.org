@@ -44,14 +44,14 @@ function wireDevotionalSections(root: ParentNode, todayIso: string) {
       .querySelectorAll('[data-devo-tab]')
       .forEach((tab) =>
         tab.addEventListener('click', () =>
-          selectDay((tab as HTMLElement).dataset.devoTab || 'sat')
-        )
+          selectDay((tab as HTMLElement).dataset.devoTab || 'sat'),
+        ),
       )
     const todayCard = section.querySelector(`[data-devo-date="${todayIso}"]`) as HTMLElement | null
     if (todayCard?.dataset.devoDay) {
       selectDay(todayCard.dataset.devoDay)
       const todayTab = section.querySelector(
-        `[data-devo-tab="${todayCard.dataset.devoDay}"]`
+        `[data-devo-tab="${todayCard.dataset.devoDay}"]`,
       ) as HTMLElement | null
       if (todayTab && !todayTab.querySelector('.anb-today-badge')) {
         const label = (todayTab.textContent || '').replace(/\s+/g, ' ').trim()
@@ -76,7 +76,7 @@ function buildPastWeekDropdown(root: ParentNode) {
   const archiveDayTabs = root.querySelector('#archiveDayTabs') as HTMLElement | null
   const panels = Array.from(root.querySelectorAll('[data-week-panel]')) as HTMLElement[]
   const recentPast = Array.from(root.querySelectorAll('.anb-devo')).find((section) =>
-    (section.querySelector('h2')?.textContent || '').includes('Dec 21')
+    (section.querySelector('h2')?.textContent || '').includes('Dec 21'),
   ) as HTMLElement | undefined
   if (!weekTabs || !archiveDayTabs || !panels.length || !recentPast?.parentNode) return
 
@@ -149,7 +149,6 @@ function wrapDevotionalImages(root: ParentNode) {
     })
 }
 
-
 // In-page lightbox (Justin, Dec 31, 2026): tapping a devotional image
 // opened the raw image with no way back, and the phone back button
 // minimized the whole site. The image now opens over the page with a
@@ -189,11 +188,15 @@ function openDevotionalLightbox(src: string, alt: string) {
     document.removeEventListener('keydown', onKey)
   }
   const onPop = () => cleanup()
-  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') history.back() }
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') history.back()
+  }
   window.addEventListener('popstate', onPop)
   document.addEventListener('keydown', onKey)
   close.addEventListener('click', () => history.back())
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) history.back() })
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) history.back()
+  })
   close.focus()
 }
 function wireDevotionalLightbox(root: ParentNode) {

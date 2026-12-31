@@ -11,7 +11,9 @@ describe('devotional image lightbox', () => {
     const box = document.querySelector('.anb-devo-lightbox')
     expect(box).not.toBeNull()
     expect(box?.querySelector('img')?.getAttribute('src')).toContain('thu_page.png')
-    expect(document.querySelector('.anb-devo-lightbox-close')?.textContent).toContain('Back to devotional')
+    expect(document.querySelector('.anb-devo-lightbox-close')?.textContent).toContain(
+      'Back to devotional',
+    )
     window.dispatchEvent(new PopStateEvent('popstate'))
     expect(document.querySelector('.anb-devo-lightbox')).toBeNull()
   })

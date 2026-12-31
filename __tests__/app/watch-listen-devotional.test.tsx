@@ -20,16 +20,16 @@ describe('branded Watch page', () => {
     fireEvent.click(screen.getByRole('button', { name: /Play Time to Praise God/ }))
     expect(screen.getByTitle('Time to Praise God — latest teaching')).toHaveAttribute(
       'src',
-      'https://www.youtube-nocookie.com/embed/NVlE5Q57kzg?autoplay=1&rel=0'
+      'https://www.youtube-nocookie.com/embed/NVlE5Q57kzg?autoplay=1&rel=0',
     )
     expect(screen.getByRole('link', { name: /Watch on YouTube/ })).toHaveAttribute(
       'href',
-      'https://www.youtube.com/watch?v=NVlE5Q57kzg'
+      'https://www.youtube.com/watch?v=NVlE5Q57kzg',
     )
     expect(screen.getByRole('link', { name: /Listen Podcast/ })).toHaveAttribute('href', '/listen/')
     expect(screen.getByRole('link', { name: /Read Transcript/ })).toHaveAttribute(
       'href',
-      '/#/transcripts/time-to-praise-god'
+      '/#/transcripts/time-to-praise-god',
     )
   })
 })
@@ -48,11 +48,11 @@ describe('branded Listen page', () => {
     expect(hrefs).toContain('https://podcasts.apple.com/us/podcast/id1583578740')
     expect(screen.getByRole('link', { name: /Watch on YouTube/ })).toHaveAttribute(
       'href',
-      'https://www.youtube.com/watch?v=NVlE5Q57kzg'
+      'https://www.youtube.com/watch?v=NVlE5Q57kzg',
     )
     expect(screen.getByRole('link', { name: /Read Transcript/ })).toHaveAttribute(
       'href',
-      '/#/transcripts/time-to-praise-god'
+      '/#/transcripts/time-to-praise-god',
     )
   })
 })
@@ -100,7 +100,7 @@ describe('devotional TODAY logic', () => {
     expect(badges[0].textContent).toBe('TODAY')
     expect(badges[0].closest('#devotionals-current')).not.toBeNull()
     expect((document.querySelector('[data-devo-date="2026-12-30"]') as HTMLElement).hidden).toBe(
-      false
+      false,
     )
     // Past weeks: no Today label anywhere, even on Wednesday tabs.
     expect(document.querySelector('.today-label')).toBeNull()
@@ -123,7 +123,7 @@ describe('devotional TODAY logic', () => {
     expect(panels[1].hidden).toBe(true)
     expect((document.querySelector('#archiveDayTabs') as HTMLElement).hidden).toBe(false)
     const recentPast = Array.from(document.querySelectorAll('.anb-devo')).find((section) =>
-      section.querySelector('h2')?.textContent?.includes('Dec 21')
+      section.querySelector('h2')?.textContent?.includes('Dec 21'),
     ) as HTMLElement
     expect(recentPast.hidden).toBe(true)
 
