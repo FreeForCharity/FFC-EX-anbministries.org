@@ -22,6 +22,7 @@ type Resource = {
   area: Area
   place: string
   type: string
+  alsoTypes?: string[]
   verifiedOn: string
 }
 
@@ -153,6 +154,7 @@ const resources: Resource[] = [
     area: 'greensboro',
     place: 'Greensboro \u00b7 Guilford County',
     type: 'Utilities & bills',
+    alsoTypes: ['Food'],
     verifiedOn: 'December 18, 2026',
   },
   {
@@ -375,7 +377,8 @@ export default function CommunityResourcesFilter() {
   const [city, setCity] = useState<Area | 'all'>('all')
   const [type, setType] = useState('All help')
 
-  const matchesType = (r: Resource) => type === 'All help' || r.type === type
+  const matchesType = (r: Resource) =>
+    type === 'All help' || r.type === type || (r.alsoTypes?.includes(type) ?? false)
   const local =
     city === 'all'
       ? resources.filter((r) => r.area !== 'statewide' && r.area !== 'triad' && matchesType(r))
@@ -520,7 +523,10 @@ export default function CommunityResourcesFilter() {
                 NC 211 (dial 2-1-1)
               </a>{' '}
               for free, confidential local help today &mdash; or tell us what you need and we reply
-              within 2 business days. Statewide help that serves your city is listed below.
+              within 2 business days.
+              {everywhere.length > 0
+                ? ' Statewide help that serves your city is listed below.'
+                : ''}
             </p>
             <p style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 20px', margin: 0 }}>
               <a
@@ -571,7 +577,7 @@ export default function CommunityResourcesFilter() {
                   textTransform: 'uppercase',
                 }}
               >
-                {r.type}
+                {[r.type, ...(r.alsoTypes ?? [])].join(' · ')}
               </p>
               <h3 style={{ margin: '0 0 6px', color: '#002f52' }}>{r.name}</h3>
               <p style={{ margin: '0 0 8px', fontWeight: 700 }}>{r.place}</p>

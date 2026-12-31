@@ -38,6 +38,7 @@ describe('Community Resources page', () => {
     fireEvent.click(screen.getByRole('button', { name: /Greensboro & surrounding area/ }))
     fireEvent.click(screen.getByRole('button', { name: 'Food' }))
     expect(screen.getByText('Guilford County WIC')).toBeInTheDocument()
+    expect(screen.getByText('Greensboro Urban Ministry Emergency Assistance')).toBeInTheDocument()
     expect(screen.queryByText('Weaver House')).not.toBeInTheDocument()
   })
 
@@ -51,6 +52,11 @@ describe('Community Resources page', () => {
     expect(screen.getByText('NC 211')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /High Point & surrounding area/ }))
     expect(screen.getByText(/in High Point yet/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Seniors & veterans' }))
+    expect(screen.getByText(/in High Point yet/)).toBeInTheDocument()
+    expect(
+      screen.queryByText(/Statewide help that serves your city is listed below/)
+    ).not.toBeInTheDocument()
   })
 
   it('makes no utility or guaranteed-aid promise', () => {
