@@ -21,10 +21,10 @@ const stepsCss = `
 .anb-steps-hero{background:#0095d8;color:#fff;border:4px solid #004a82;border-radius:26px;padding:30px 28px 34px;text-align:center;box-shadow:0 10px 30px rgba(0,74,130,.2)}
 .anb-steps-logo{display:inline-block;max-width:100%;border:5px solid #fff;outline:2px solid #e8c594;border-radius:20px;padding:10px 18px;box-shadow:0 4px 14px rgba(0,40,80,.35)}
 .anb-steps-logo img{width:min(430px,66vw);height:auto;display:block}
-.anb-steps-eyebrow{letter-spacing:.18em;font-weight:800;font-size:13px;color:#fff;margin-top:20px;text-transform:uppercase}
+.anb-steps-eyebrow{letter-spacing:.18em;font-weight:800;font-size:13px;color:#16233f;margin-top:20px;text-transform:uppercase}
 .anb-steps h1{font-size:46px;line-height:1.05;margin:8px 0 10px}
 .anb-steps-rule{width:120px;height:5px;background:#e8c594;border-radius:3px;margin:14px auto}
-.anb-steps-hero p{font-size:20px;max-width:700px;margin:0 auto 14px;color:#fff}
+.anb-steps-hero p{font-size:20px;max-width:700px;margin:0 auto 14px;color:#16233f}
 .anb-steps-hero .pastors{font-weight:700;font-size:16px;letter-spacing:.04em}
 .anb-steps-btn{display:inline-block;background:#004a82;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 24px;border-radius:999px;margin:8px 6px 0;min-height:52px}
 .anb-steps-btn.cream{background:#fff7e6;color:#004a82;border:2px solid #e8c594}
@@ -32,13 +32,13 @@ const stepsCss = `
 .anb-steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
 .anb-steps-card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 8px 28px rgba(0,74,130,.12);border-top:6px solid #0095d8}
 .anb-steps-card.gold{border-top-color:#e8c594}
-.anb-steps-card.wide{grid-column:1/-1}
+.anb-steps-card.wide{grid-column:1/-1;scroll-margin-top:130px}
 .anb-steps-label{font-size:12px;letter-spacing:.16em;font-weight:800;color:#0077b6;text-transform:uppercase}
 .anb-steps h2{font-size:30px;line-height:1.15;margin:6px 0 12px;color:#004a82}
 .anb-steps p{font-size:19px;margin:0 0 15px}
 .anb-steps .small{font-size:16px;color:#4b5872}
 .anb-steps-verse{background:#fff7e6;border:2px solid #e8c594;border-radius:16px;padding:18px 20px;font-size:21px;margin:14px 0}
-.anb-steps-prayer{background:#0095d8;color:#fff;border-radius:16px;padding:20px 22px;font-size:20px;font-style:italic;margin:14px 0}
+.anb-steps-prayer{background:#0095d8;color:#16233f;border-radius:16px;padding:20px 22px;font-size:20px;font-style:italic;margin:14px 0}
 .anb-steps-callout{background:#e3f4fd;border-radius:16px;padding:16px 18px;font-size:18px}
 .anb-steps-video{border-radius:18px;overflow:hidden;border:3px solid #004a82}
 .anb-steps ul{font-size:19px;padding-left:22px;margin:0 0 8px}
