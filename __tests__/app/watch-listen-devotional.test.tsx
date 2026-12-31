@@ -151,7 +151,7 @@ describe('devotional TODAY logic', () => {
     ])
     document.querySelectorAll('img').forEach((img) => {
       expect(img.closest('a')).not.toBeNull()
-      expect(img.closest('a')?.getAttribute('target')).toBe('_blank')
+      expect(img.closest('a')?.getAttribute('target')).toBeNull() // lightbox in-page, no new tab
     })
   })
 })
