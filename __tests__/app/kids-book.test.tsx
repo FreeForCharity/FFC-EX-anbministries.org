@@ -24,7 +24,7 @@ describe('Kids 2-page book', () => {
     )
     expect(screen.getByRole('link', { name: /Download \/ Print Book/ })).toHaveAttribute(
       'href',
-      '/kids-faith/print-book/'
+      '/kids-faith/print-book'
     )
     expect(
       screen.getByText(/color the children praising the Lord together on the next page/)
