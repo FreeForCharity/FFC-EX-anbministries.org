@@ -10,8 +10,8 @@ const sectionHtml = `
   <p class="lead">We would love to welcome you. Here is what to look for when you arrive — where to park, and the doors to come in.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0">
     <div class="card"><h3>Sunday Service</h3><p>10:45–11:30 a.m.</p></div>
-    <div class="card"><h3>Address</h3><p>9259 US-158, Stokesdale, NC 27357</p></div>
-    <div class="card"><h3>Questions?</h3><p>Call or text <a href="tel:+13364023351">336-402-3351</a></p></div>
+    <div class="card"><h3>Address</h3><p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=9259+US-158%2C+Stokesdale%2C+NC+27357" target="_blank" rel="noopener noreferrer" aria-label="Get directions to 9259 US-158, Stokesdale, NC 27357 on Google Maps" style="font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px">9259 US-158, Stokesdale, NC 27357</a></p></div>
+    <div class="card"><h3>Questions?</h3><p>Call or text <a href="tel:+13364023351" style="font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px">336-402-3351</a></p></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
     <figure class="card" style="margin:0">
