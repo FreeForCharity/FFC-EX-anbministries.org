@@ -156,21 +156,32 @@ export default function SiteHeader() {
         </div>
       </header>
       <nav className="anb-site-quick-bar" aria-label="Quick contact">
-        <a href="tel:+13364023351" aria-label="Call A New Beginning at 336-402-3351">
+        <a
+          href="tel:+13364023351"
+          data-analytics-event="call_click"
+          aria-label="Call A New Beginning at 336-402-3351"
+        >
           Call
         </a>
-        <a href="sms:+13364023351" aria-label="Text A New Beginning at 336-402-3351">
+        <a
+          href="sms:+13364023351"
+          data-analytics-event="message_click"
+          aria-label="Text A New Beginning at 336-402-3351"
+        >
           Text
         </a>
         <a
           href={directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
+          data-analytics-event="directions_click"
           aria-label="Directions to 9259 US-158 on Google Maps"
         >
           Directions
         </a>
-        <a href={assetPath('/need-help/')}>Need Help</a>
+        <a href={assetPath('/need-help/')} data-analytics-event="need_help_form">
+          Need Help
+        </a>
       </nav>
     </>
   )

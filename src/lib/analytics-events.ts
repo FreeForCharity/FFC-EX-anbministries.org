@@ -71,13 +71,14 @@ export function classifyLinkClick(input: {
     return base
   }
 
-  if (href.startsWith('tel:')) {
+  const lowerHref = href.trim().toLowerCase()
+  if (lowerHref.startsWith('tel:')) {
     return { event: 'call_click', page_path: pagePath, link_text, contact_method: 'phone' }
   }
-  if (href.startsWith('sms:')) {
+  if (lowerHref.startsWith('sms:')) {
     return { event: 'message_click', page_path: pagePath, link_text, contact_method: 'text' }
   }
-  if (href.startsWith('mailto:')) {
+  if (lowerHref.startsWith('mailto:')) {
     const isPrayer = lowerText.includes('prayer') || href.toLowerCase().includes('prayer')
     return {
       event: isPrayer ? 'prayer_click' : 'message_click',
@@ -96,7 +97,9 @@ export function classifyLinkClick(input: {
 
   if (
     (url.hostname.includes('google.') && url.pathname.startsWith('/maps')) ||
+    url.hostname.startsWith('maps.') ||
     url.hostname === 'maps.apple.com' ||
+    lowerHref.includes('9259') ||
     lowerText.includes('directions')
   ) {
     return {
@@ -121,11 +124,24 @@ export function classifyLinkClick(input: {
     }
   }
 
+  // Prayer anchors: /#prayer and #prayer resolve to pathname '/' with the
+  // intent only in the hash, which the pathname check alone missed.
   if (
-    lowerText.includes('prayer') &&
-    (url.pathname.includes('help') || url.pathname.includes('prayer'))
+    url.hash.toLowerCase().includes('prayer') ||
+    url.pathname.toLowerCase().includes('prayer') ||
+    (lowerText.includes('prayer') &&
+      (url.pathname.includes('help') || lowerHref.startsWith('#') || lowerHref.startsWith('/#')))
   ) {
     return { event: 'prayer_click', page_path: pagePath, link_text, contact_method: 'web' }
+  }
+
+  // Need Help route itself is the form-open intent (sticky bar, footer and
+  // Help & Hope card all land on /need-help/ where the form button lives).
+  // Explicit data-analytics-event still wins above, so Beginning Steps
+  // "Message Us" -> /need-help/ stays message_click. Legacy /help included
+  // so any stale anchor still counts; /help-and-hope/ deliberately excluded.
+  if (/^\/(need-help|help)\/?$/.test(url.pathname)) {
+    return { event: 'need_help_form', page_path: pagePath, link_text, form_action: 'open' }
   }
 
   return null

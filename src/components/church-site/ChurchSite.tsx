@@ -415,10 +415,15 @@ export default function ChurchSite() {
                 </a>
               </li>
               <li>
-                <a href="#prayer">Prayer</a>
+                <a href="#prayer" data-analytics-event="prayer_click">
+                  Prayer
+                </a>
               </li>
               <li>
-                <a href="mailto:anbmins@gmail.com?subject=Prayer%20Request">
+                <a
+                  href="mailto:anbmins@gmail.com?subject=Prayer%20Request"
+                  data-analytics-event="prayer_click"
+                >
                   Email a Prayer Request
                 </a>
               </li>
@@ -429,7 +434,9 @@ export default function ChurchSite() {
                 <a href={`${basePath}/community-resources/`}>Community Resources</a>
               </li>
               <li>
-                <a href={`${basePath}/need-help/`}>Need Help</a>
+                <a href={`${basePath}/need-help/`} data-analytics-event="need_help_form">
+                  Need Help
+                </a>
               </li>
               <li>
                 <a href={directionsUrl} target="_blank" rel="noopener noreferrer">
@@ -496,21 +503,32 @@ export default function ChurchSite() {
         </div>
       </section>
       <nav className="anb-sticky" aria-label="Quick contact">
-        <a href="tel:+13364023351" aria-label="Call A New Beginning at 336-402-3351">
+        <a
+          href="tel:+13364023351"
+          data-analytics-event="call_click"
+          aria-label="Call A New Beginning at 336-402-3351"
+        >
           Call
         </a>
-        <a href="sms:+13364023351" aria-label="Text A New Beginning at 336-402-3351">
+        <a
+          href="sms:+13364023351"
+          data-analytics-event="message_click"
+          aria-label="Text A New Beginning at 336-402-3351"
+        >
           Text
         </a>
         <a
           href={directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
+          data-analytics-event="directions_click"
           aria-label="Directions to 9259 US-158 on Google Maps"
         >
           Directions
         </a>
-        <a href={`${basePath}/need-help/`}>Need Help</a>
+        <a href={`${basePath}/need-help/`} data-analytics-event="need_help_form">
+          Need Help
+        </a>
       </nav>
     </>
   )
