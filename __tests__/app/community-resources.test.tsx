@@ -7,25 +7,25 @@ describe('Community Resources page', () => {
     expect(metadata.alternates?.canonical).toContain('/community-resources')
   })
 
-  it('shows city buttons with surrounding area, county labels, and honest counts', () => {
+  it('shows city-name buttons with county and count below', () => {
     render(<CommunityResourcesPage />)
     expect(
-      screen.getByRole('button', { name: /Greensboro & surrounding area \(13\)/ })
+      screen.getByRole('button', { name: /Greensboro Guilford County · 13/ })
     ).toBeInTheDocument()
-    expect(screen.getAllByText('Guilford County').length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Guilford County ·/).length).toBeGreaterThan(0)
     expect(
-      screen.getByRole('button', { name: /Winston-Salem & surrounding area \(8\)/ })
+      screen.getByRole('button', { name: /Winston-Salem Forsyth County · 8/ })
     ).toBeInTheDocument()
-    expect(screen.getByText('Forsyth County')).toBeInTheDocument()
+    expect(screen.getByText('Forsyth County · 8')).toBeInTheDocument()
     expect(
-      screen.getByRole('button', { name: /High Point & surrounding area \(7\)/ })
+      screen.getByRole('button', { name: /High Point Guilford & nearby · 7/ })
     ).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Stokesdale & nearby \(3\)/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Stokesdale Guilford County · 3/ })).toBeInTheDocument()
   })
 
   it('shows Greensboro listings with county and Verified on date, plus crisis bar', () => {
     render(<CommunityResourcesPage />)
-    fireEvent.click(screen.getByRole('button', { name: /Greensboro & surrounding area/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Greensboro Guilford County/ }))
     expect(screen.getByText('Weaver House')).toBeInTheDocument()
     expect(screen.getAllByText(/Greensboro · Guilford County/).length).toBeGreaterThan(0)
     expect(screen.getAllByText('Verified on: December 18, 2026').length).toBeGreaterThan(0)
@@ -35,7 +35,7 @@ describe('Community Resources page', () => {
 
   it('filters by help type within a city', () => {
     render(<CommunityResourcesPage />)
-    fireEvent.click(screen.getByRole('button', { name: /Greensboro & surrounding area/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Greensboro Guilford County/ }))
     fireEvent.click(screen.getByRole('button', { name: 'Food' }))
     expect(screen.getByText('Guilford County WIC')).toBeInTheDocument()
     expect(screen.getByText('Greensboro Urban Ministry Emergency Assistance')).toBeInTheDocument()
@@ -44,27 +44,46 @@ describe('Community Resources page', () => {
 
   it('shows approved Winston-Salem, High Point, and Stokesdale listings', () => {
     render(<CommunityResourcesPage />)
-    fireEvent.click(screen.getByRole('button', { name: /Winston-Salem & surrounding area/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Winston-Salem Forsyth County/ }))
     expect(screen.getByText('Forsyth DSS')).toBeInTheDocument()
     expect(screen.getByText('Crisis Control')).toBeInTheDocument()
     expect(screen.getAllByText('Verified on: December 31, 2026').length).toBeGreaterThan(0)
     expect(screen.queryByText('Weaver House')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Show all/ }))
     expect(screen.getByText('NC 211')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /High Point & surrounding area/ }))
+    fireEvent.click(screen.getByRole('button', { name: /High Point Guilford/ }))
     expect(screen.getByText('Open Door')).toBeInTheDocument()
     expect(screen.getByText('Guilford DSS — High Point')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Stokesdale & nearby/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Stokesdale Guilford County/ }))
     expect(screen.getByText('WIC — Greensboro')).toBeInTheDocument()
     expect(screen.getAllByText(/Guilford County \(Stokesdale\)/).length).toBeGreaterThan(0)
   })
 
   it('shows NC 211 empty state for an unfilled help type in a city', () => {
     render(<CommunityResourcesPage />)
-    fireEvent.click(screen.getByRole('button', { name: /Stokesdale & nearby/ }))
-    fireEvent.click(screen.getByRole('button', { name: 'Seniors & veterans' }))
+    fireEvent.click(screen.getByRole('button', { name: /Stokesdale Guilford County/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Seniors' }))
     expect(screen.getByText('No verified listings here yet.')).toBeInTheDocument()
     expect(screen.getByText(/in Stokesdale yet/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Call NC 211' })).toHaveAttribute('href', 'tel:211')
+  })
+
+  it('shows first 5, Show all / Show less, and Bills guardrail only on Bills', () => {
+    render(<CommunityResourcesPage />)
+    expect(screen.getByRole('button', { name: 'Shelter' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Jobs' })).toBeInTheDocument()
+    expect(screen.queryByText(/shows local organizations that may help/)).not.toBeInTheDocument()
+    const showAll = screen.getByRole('button', { name: /Show all \d+/ })
+    expect(showAll).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(showAll)
+    expect(screen.getByRole('button', { name: 'Show less' })).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Show less' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Bills' }))
+    expect(screen.getByText(/shows local organizations that may help/)).toBeInTheDocument()
+    expect(screen.getByText(/the church does not pay bills/)).toBeInTheDocument()
   })
 
   it('makes no utility or guaranteed-aid promise', () => {
