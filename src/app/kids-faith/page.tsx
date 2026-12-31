@@ -23,13 +23,13 @@ const PAGE2 = '/church-assets/kids-book-psalm-150-6-page2.svg'
 
 const kidsCss = `
 .anb-kids{max-width:980px;margin:0 auto;padding:28px 18px 90px;color:#16233f;line-height:1.65}
-.anb-kids-hero{background:linear-gradient(135deg,#0095d8,#00a2eb);color:#fff;border-radius:24px;padding:34px 28px;border-bottom:6px solid #e8c594}
+.anb-kids-hero{background:linear-gradient(135deg,#00679c,#0077b6);color:#fff;border-radius:24px;padding:34px 28px;border-bottom:6px solid #e8c594}
 .anb-kids-eyebrow{letter-spacing:.16em;color:#e8c594;font-weight:700;font-size:13px;text-transform:uppercase}
 .anb-kids h1{font-size:44px;line-height:1.05;margin:8px 0}
 .anb-kids h2{font-size:32px;line-height:1.15;margin:0 0 10px;color:#0d1b3e}
 .anb-kids h3{font-size:24px;margin:0 0 8px;color:#0d1b3e}
 .anb-kids p{font-size:19px;margin:0 0 16px}
-.anb-kids-hero p{color:#eef3ff;max-width:720px}
+.anb-kids-hero p{color:#ffffff;max-width:720px}
 .anb-kids-card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 8px 28px rgba(13,27,62,.09);border-top:6px solid #e8c594;margin-top:22px}
 .anb-kids-card.blue{border-top-color:#0095d8}
 .anb-kids-label{font-size:12px;letter-spacing:.15em;font-weight:800;color:#8a5f14;text-transform:uppercase}
@@ -55,8 +55,8 @@ export default function KidsFaithPage() {
       <style>{kidsCss}</style>
       <main id="main-content" className="anb-kids">
         <section className="anb-kids-hero">
-          <div className="anb-kids-eyebrow">Kids Faith Corner</div>
-          <h1>Welcome, families!</h1>
+          <div className="anb-kids-eyebrow">Welcome, families!</div>
+          <h1>Kids Faith Corner</h1>
           <p>
             <strong>Pastors James &amp; Lorraine Frazier</strong>
           </p>

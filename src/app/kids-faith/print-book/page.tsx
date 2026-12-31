@@ -22,6 +22,7 @@ const printCss = `
   @page{size:letter portrait;margin:.4in}
   .anb-print-book{padding:0;max-width:none}
   .anb-print-book .no-print{display:none!important}
+  body>*:not(.anb-print-book){display:none!important}
   .anb-print-book img{width:7.7in;max-width:7.7in;height:auto;max-height:10.2in;object-fit:contain;margin:0 auto;border:0;page-break-after:always}
   .anb-print-book img:last-of-type{page-break-after:auto}
 }
