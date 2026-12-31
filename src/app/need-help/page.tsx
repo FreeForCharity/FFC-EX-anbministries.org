@@ -271,8 +271,8 @@ export default function NeedHelpPage() {
               Looking for food or local help near you?
             </h2>
             <p>
-              Pick your city — Greensboro, Winston-Salem, High Point or Stokesdale — and the kind
-              of help you need. These are local organizations you can call directly.
+              Pick your city — Greensboro, Winston-Salem, High Point or Stokesdale — and the kind of
+              help you need. These are local organizations you can call directly.
             </p>
             <p>
               <a
