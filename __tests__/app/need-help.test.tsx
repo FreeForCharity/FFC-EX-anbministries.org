@@ -22,7 +22,7 @@ describe('Need Help page', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Food & Local Resources/ })).toHaveAttribute(
       'href',
-      '/community-resources/'
+      '/community-resources'
     )
     expect(screen.getByText(/We cannot promise aid from any listing/)).toBeInTheDocument()
     expect(screen.getByText('NC 211')).toBeInTheDocument()
