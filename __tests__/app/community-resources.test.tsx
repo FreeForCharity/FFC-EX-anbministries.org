@@ -63,12 +63,17 @@ describe('Community Resources page', () => {
   })
 
   it('shows NC 211 empty state for an unfilled help type in a city', () => {
-    render(<CommunityResourcesPage />)
+    const { container } = render(<CommunityResourcesPage />)
     fireEvent.click(screen.getByRole('button', { name: /Stokesdale Guilford County/ }))
     fireEvent.click(screen.getByRole('button', { name: 'Seniors' }))
     expect(screen.getByText('No verified listings here yet.')).toBeInTheDocument()
     expect(screen.getByText(/in Stokesdale yet/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Call NC 211' })).toHaveAttribute('href', 'tel:211')
+    // With a matching NC/Triad program below, the empty state says so plainly.
+    fireEvent.click(screen.getByRole('button', { name: 'Jobs' }))
+    expect(screen.getByText('No verified listings here yet.')).toBeInTheDocument()
+    expect(container.textContent).toContain('A few NC programs, like 211, are listed below.')
+    expect(container.textContent).not.toContain('Statewide help that serves your city')
   })
 
   it('shows first 5, Show all / Show less, and Bills guardrail only on Bills', () => {
@@ -109,6 +114,18 @@ describe('Community Resources page', () => {
     expect(site).toHaveStyle({ textDecoration: 'underline' })
     // No per-listing email links.
     expect(container.querySelectorAll('a[href^="mailto:"]').length).toBe(0)
+  })
+
+  it('labels Greensboro WIC as Call and explains NC programs plainly', () => {
+    const { container } = render(<CommunityResourcesPage />)
+    expect(container.textContent).toContain('A few NC programs, like 211, show under every city.')
+    expect(container.textContent).not.toContain('Statewide help is included')
+    fireEvent.click(screen.getByRole('button', { name: /Greensboro Guilford County/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Food' }))
+    const call = screen.getByRole('link', { name: 'Call 336-641-3214' })
+    expect(call).toHaveAttribute('href', 'tel:+13366413214')
+    expect(call).toHaveClass('anb-call-btn')
+    expect(screen.queryByRole('link', { name: /Greensboro: 336/ })).not.toBeInTheDocument()
   })
 
   it('makes no utility or guaranteed-aid promise', () => {
