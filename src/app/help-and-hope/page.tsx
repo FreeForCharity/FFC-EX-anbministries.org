@@ -28,8 +28,8 @@ const routes = [
     href: '/beginning-steps/',
   },
   {
-    title: 'Food, Diapers & Local Resources',
-    text: 'Verified help across the Triad, by ZIP and county.',
+    title: 'Food & Local Resources',
+    text: 'Verified help across the Triad — pick your city: Greensboro, Winston-Salem or High Point.',
     href: '/community-resources/',
   },
   {
