@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { churchBody, churchScript, churchStyle } from './content'
 import VisitPhotos from './VisitPhotos'
 import { initDevotionalViewer } from '@/lib/devotionalViewer'
+import { initImageLightbox } from '@/lib/imageLightbox'
 import {
   currentDevotionalCards,
   currentDevotionalDays,
@@ -254,6 +255,10 @@ function withHomeUpdates(text: string) {
       '<span style="color:#F7FCFF;font-size:13.5px">anbmins@gmail.com',
       '<span style="color:#F7FCFF;font-size:13.5px"><a href="mailto:anbmins@gmail.com" style="color:inherit;font-weight:700">anbmins@gmail.com</a>'
     )
+  updated = updated.replace(
+    /class="btn btn-ghost btn-sm" href="(assets\/coloring-[^"]+)" target="_blank" rel="noopener">Open Full Size/g,
+    'class="btn btn-ghost btn-sm anb-lb-open" href="$1">Open Full Size'
+  )
   return withCurrentColoringPage(updated)
 }
 
@@ -362,6 +367,7 @@ export default function ChurchSite() {
     // dropdown. Runs after the legacy script above so its weekday-only
     // archive "Today" label can be stripped — past weeks never show TODAY.
     initDevotionalViewer(document)
+    initImageLightbox(document)
   }, [])
 
   return (
