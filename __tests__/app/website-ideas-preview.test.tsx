@@ -11,7 +11,9 @@ import TranscriptsPage, { metadata as transcriptsMeta } from '@/app/transcripts/
 import VisitPage, { metadata as visitMeta } from '@/app/visit/page'
 import WhyWeGivePage, { metadata as whyMeta } from '@/app/why-we-give/page'
 
-jest.mock('../../src/lib/replaceLocation', () => ({ replaceLocation: jest.fn() }))
+jest.mock('../../src/lib/replaceLocation', () => ({
+  replaceLocation: jest.fn(),
+}))
 import { replaceLocation } from '../../src/lib/replaceLocation'
 
 describe('website ideas preview pages', () => {
@@ -34,7 +36,9 @@ describe('website ideas preview pages', () => {
   it('renders Beginning Steps readability landing with tap-to-play salvation segment', () => {
     const { container } = render(<BeginningStepsPage />)
     expect(
-      screen.getByRole('heading', { name: /New to faith\? You don’t have to carry it alone/ })
+      screen.getByRole('heading', {
+        name: /New to faith\? You don’t have to carry it alone/,
+      })
     ).toBeInTheDocument()
     expect(
       screen.getByText('Start with Step 1. The rest is here when you are ready.')
@@ -44,7 +48,9 @@ describe('website ideas preview pages', () => {
     // Facade first: nothing from YouTube until the visitor taps.
     expect(screen.queryByTitle('How to receive Jesus — Romans 10:9')).toBeNull()
     fireEvent.click(
-      screen.getByRole('button', { name: 'Play video: How to receive Jesus — Romans 10:9' })
+      screen.getByRole('button', {
+        name: 'Play video: How to receive Jesus — Romans 10:9',
+      })
     )
     const frame = screen.getByTitle('How to receive Jesus — Romans 10:9')
     expect(frame).toHaveAttribute(
@@ -80,10 +86,8 @@ describe('website ideas preview pages', () => {
 
   it('renders Community Resources with NC 211 and no invented listings', () => {
     render(<CommunityResourcesPage />)
-    expect(screen.getByRole('heading', { name: 'Community Resources' })).toBeInTheDocument()
-    expect(
-      screen.getByRole('button', { name: /Greensboro & surrounding area/ })
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Find Help Near You' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Greensboro Guilford County/ })).toBeInTheDocument()
     expect(screen.getAllByText(/Verified on: December 18, 2026/).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: '1-888-892-1162' }).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: '1-888-892-1162' })[0]).toHaveAttribute(

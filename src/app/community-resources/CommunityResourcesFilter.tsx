@@ -530,28 +530,27 @@ const resources: Resource[] = [
   },
 ]
 
+// Justin approved Dec 31, 2026 chips design: city name only with county
+// below, then short help chips. Internal listing types stay exact; chips
+// map to them so no listing wording or category is invented.
 const cities: Array<{ id: Area | 'all'; label: string; county: string }> = [
-  { id: 'all', label: 'All Triad', county: 'Every verified listing' },
-  { id: 'greensboro', label: 'Greensboro & surrounding area', county: 'Guilford County' },
-  { id: 'winston-salem', label: 'Winston-Salem & surrounding area', county: 'Forsyth County' },
-  {
-    id: 'high-point',
-    label: 'High Point & surrounding area',
-    county: 'Guilford, Randolph, Davidson & Forsyth counties',
-  },
-  { id: 'stokesdale', label: 'Stokesdale & nearby', county: 'Guilford County' },
+  { id: 'all', label: 'All Triad', county: 'Every city' },
+  { id: 'greensboro', label: 'Greensboro', county: 'Guilford County' },
+  { id: 'winston-salem', label: 'Winston-Salem', county: 'Forsyth County' },
+  { id: 'high-point', label: 'High Point', county: 'Guilford & nearby' },
+  { id: 'stokesdale', label: 'Stokesdale', county: 'Guilford County' },
 ]
 
-const types = [
-  'All help',
-  'Food',
-  'Housing & shelter',
-  'Utilities & bills',
-  'Health & benefits',
-  'Jobs, childcare & transport',
-  'Crisis & safety',
-  'Seniors & veterans',
-]
+const types = ['All help', 'Food', 'Shelter', 'Bills', 'Jobs', 'Seniors'] as const
+
+const chipType: Record<(typeof types)[number], string | null> = {
+  'All help': null,
+  Food: 'Food',
+  Shelter: 'Housing & shelter',
+  Bills: 'Utilities & bills',
+  Jobs: 'Jobs, childcare & transport',
+  Seniors: 'Seniors & veterans',
+}
 
 function localCount(id: Area | 'all') {
   if (id === 'all') return resources.length
@@ -575,28 +574,48 @@ function CrisisBar() {
         <strong>Need help right now?</strong> Emergency:{' '}
         <a
           href="tel:911"
-          style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+          style={{
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
+          }}
         >
           Call 911
         </a>{' '}
         · Emotional crisis:{' '}
         <a
           href="tel:988"
-          style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+          style={{
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
+          }}
         >
           Call or text 988
         </a>{' '}
         · Local help, including utilities:{' '}
         <a
           href="tel:211"
-          style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+          style={{
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
+          }}
         >
           NC 211 (dial 2-1-1)
         </a>{' '}
         or{' '}
         <a
           href="tel:+18888921162"
-          style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+          style={{
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
+          }}
         >
           1-888-892-1162
         </a>
@@ -607,10 +626,14 @@ function CrisisBar() {
 
 export default function CommunityResourcesFilter() {
   const [city, setCity] = useState<Area | 'all'>('all')
-  const [type, setType] = useState('All help')
+  const [type, setType] = useState<(typeof types)[number]>('All help')
+  const [showAll, setShowAll] = useState(false)
 
+  const internalType = chipType[type]
   const matchesType = (r: Resource) =>
-    type === 'All help' || r.type === type || (r.alsoTypes?.includes(type) ?? false)
+    internalType === null ||
+    r.type === internalType ||
+    (r.alsoTypes?.includes(internalType) ?? false)
   const local =
     city === 'all'
       ? resources.filter((r) => r.area !== 'statewide' && r.area !== 'triad' && matchesType(r))
@@ -619,24 +642,37 @@ export default function CommunityResourcesFilter() {
     (r) => (r.area === 'statewide' || r.area === 'triad') && matchesType(r)
   )
   const shown = [...local, ...everywhere]
+  const visible = showAll ? shown : shown.slice(0, 5)
   const cityLabel = cities.find((c) => c.id === city)?.label ?? 'All Triad'
   const showEmptyState = city !== 'all' && local.length === 0
 
-  const buttonStyle = (active: boolean): React.CSSProperties => ({
+  const cityButtonStyle = (active: boolean): React.CSSProperties => ({
+    minHeight: 72,
+    padding: '14px 12px',
+    borderRadius: 16,
+    border: active ? '2px solid #16233f' : '2px solid #bcd9ec',
+    background: active ? '#16233f' : '#FFFFFF',
+    color: active ? '#FFFFFF' : '#16233f',
+    fontWeight: 800,
+    fontSize: 19,
+    cursor: 'pointer',
+    textAlign: 'center',
+  })
+
+  const chipStyle = (active: boolean): React.CSSProperties => ({
     minHeight: 48,
-    padding: '10px 16px',
+    padding: '11px 18px',
     borderRadius: 999,
-    border: active ? '2px solid #EFE3AF' : '2px solid #3d5a73',
-    background: active ? '#EFE3AF' : 'transparent',
-    color: active ? '#071625' : '#EFF6FD',
-    fontWeight: 700,
+    border: '2px solid #0095D8',
+    background: active ? '#0095D8' : '#FFFFFF',
+    color: active ? '#FFFFFF' : '#16233f',
+    fontWeight: 800,
     fontSize: 16,
     cursor: 'pointer',
-    textAlign: 'left',
   })
 
   return (
-    <div style={{ background: '#071625' }}>
+    <div style={{ background: '#eef6fb' }}>
       <main
         id="main-content"
         style={{
@@ -644,28 +680,53 @@ export default function CommunityResourcesFilter() {
           margin: '0 auto',
           padding: '48px 20px 72px',
           lineHeight: 1.6,
-          color: '#EFF6FD',
+          color: '#16233f',
         }}
       >
-        <p
+        <p style={{ fontSize: 14, fontWeight: 700, margin: '0 0 14px' }}>
+          <Link href="/" style={{ color: '#006da8' }}>
+            Home
+          </Link>{' '}
+          &gt; Community Resources
+        </p>
+        <section
           style={{
-            letterSpacing: 2,
-            textTransform: 'uppercase',
-            fontSize: 13,
-            fontWeight: 700,
-            color: '#EFE3AF',
+            background: '#0095D8',
+            borderBottom: '4px solid #004A82',
+            borderRadius: 16,
+            padding: '20px',
+            marginBottom: 8,
           }}
         >
-          A New Beginning Triad Church of Faith
-        </p>
-        <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px', color: '#FFFFFF' }}>
-          Community Resources
-        </h1>
-        <p style={{ fontSize: 19 }}>
-          You don&rsquo;t have to carry it alone. Pick your city and the kind of help you need
-          &mdash; these are local organizations you can call directly. Availability changes, so
-          please call to confirm before you travel.
-        </p>
+          <p
+            style={{
+              display: 'inline-block',
+              background: '#16233f',
+              color: '#efe3af',
+              padding: '6px 12px',
+              borderRadius: 999,
+              fontSize: 12,
+              letterSpacing: 1,
+              fontWeight: 700,
+              margin: 0,
+            }}
+          >
+            FOOD &amp; LOCAL RESOURCES
+          </p>
+          <h1
+            style={{
+              fontSize: 42,
+              lineHeight: 1.05,
+              margin: '10px 0 6px',
+              color: '#FFFFFF',
+            }}
+          >
+            Find Help Near You
+          </h1>
+          <p style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>
+            You don&rsquo;t have to carry it alone. Pick your city, then pick what you need.
+          </p>
+        </section>
         <CrisisBar />
         <p>
           A New Beginning does not offer utility or bill-payment help &mdash; we cannot pay
@@ -674,23 +735,66 @@ export default function CommunityResourcesFilter() {
           within 2 business days and will help you find who can help.
         </p>
 
-        <h2 style={{ color: '#FFFFFF', marginTop: 36 }}>Step 1 &mdash; Pick your city</h2>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }} role="group" aria-label="City">
+        <p
+          style={{
+            fontSize: 13,
+            fontWeight: 800,
+            letterSpacing: 1,
+            color: '#0077b6',
+            margin: '18px 0 4px',
+          }}
+        >
+          STEP 1
+        </p>
+        <h2 style={{ margin: '0 0 12px' }}>Pick your city</h2>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+            gap: 10,
+          }}
+          role="group"
+          aria-label="City"
+        >
           {cities.map((c) => (
             <button
               key={c.id}
               type="button"
               aria-pressed={city === c.id}
-              onClick={() => setCity(c.id)}
-              style={buttonStyle(city === c.id)}
+              onClick={() => {
+                setCity(c.id)
+                setShowAll(false)
+              }}
+              style={cityButtonStyle(city === c.id)}
             >
-              {c.label} ({localCount(c.id)})
-              <span style={{ display: 'block', fontWeight: 400, fontSize: 13 }}>{c.county}</span>
+              {c.label}
+              <span
+                style={{
+                  display: 'block',
+                  marginTop: 5,
+                  fontWeight: 700,
+                  fontSize: 13,
+                  color: city === c.id ? '#efe3af' : '#52657d',
+                }}
+              >
+                {c.id === 'all' ? c.county : `${c.county} · ${localCount(c.id)}`}
+              </span>
             </button>
           ))}
         </div>
 
-        <h2 style={{ color: '#FFFFFF', marginTop: 32 }}>Step 2 &mdash; What kind of help?</h2>
+        <p
+          style={{
+            fontSize: 13,
+            fontWeight: 800,
+            letterSpacing: 1,
+            color: '#0077b6',
+            margin: '18px 0 4px',
+          }}
+        >
+          STEP 2
+        </p>
+        <h2 style={{ margin: '0 0 12px' }}>What do you need?</h2>
         <div
           style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}
           role="group"
@@ -701,15 +805,18 @@ export default function CommunityResourcesFilter() {
               key={t}
               type="button"
               aria-pressed={type === t}
-              onClick={() => setType(t)}
-              style={{ ...buttonStyle(type === t), minHeight: 44 }}
+              onClick={() => {
+                setType(t)
+                setShowAll(false)
+              }}
+              style={chipStyle(type === t)}
             >
               {t}
             </button>
           ))}
         </div>
 
-        <p aria-live="polite" style={{ marginTop: 24, color: '#DCE8F2' }}>
+        <p aria-live="polite" style={{ marginTop: 24, color: '#334155' }}>
           Showing {shown.length} {shown.length === 1 ? 'listing' : 'listings'} &mdash; {cityLabel}
           {type !== 'All help' ? ` · ${type}` : ''}. Statewide help is included under every city.{' '}
           {(city !== 'all' || type !== 'All help') && (
@@ -718,11 +825,12 @@ export default function CommunityResourcesFilter() {
               onClick={() => {
                 setCity('all')
                 setType('All help')
+                setShowAll(false)
               }}
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#EFE3AF',
+                color: '#006da8',
                 fontWeight: 700,
                 fontSize: 16,
                 cursor: 'pointer',
@@ -734,6 +842,22 @@ export default function CommunityResourcesFilter() {
             </button>
           )}
         </p>
+
+        {type === 'Bills' && (
+          <p
+            role="note"
+            style={{
+              background: '#FFFFFF',
+              borderLeft: '6px solid #0095D8',
+              borderRadius: 12,
+              padding: '13px 16px',
+              fontWeight: 600,
+            }}
+          >
+            &ldquo;Bills&rdquo; shows local organizations that may help &mdash; the church does not
+            pay bills, and aid is not guaranteed. Call to confirm before you travel.
+          </p>
+        )}
 
         {showEmptyState && (
           <section
@@ -748,9 +872,8 @@ export default function CommunityResourcesFilter() {
           >
             <h3 style={{ marginTop: 0, color: '#002f52' }}>No verified listings here yet.</h3>
             <p>
-              We have not verified a{type !== 'All help' ? ` ${type}` : ''} listing in{' '}
-              {cityLabel.replace(' & surrounding area', '').replace(' & nearby', '')} yet, and we
-              won&rsquo;t post one until we have checked it. Please call{' '}
+              We have not verified a{type !== 'All help' ? ` ${type}` : ''} listing in {cityLabel}{' '}
+              yet, and we won&rsquo;t post one until we have checked it. Please call{' '}
               <a href="tel:211" style={{ fontWeight: 700 }}>
                 NC 211 (dial 2-1-1)
               </a>{' '}
@@ -760,7 +883,14 @@ export default function CommunityResourcesFilter() {
                 ? ' Statewide help that serves your city is listed below.'
                 : ''}
             </p>
-            <p style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 20px', margin: 0 }}>
+            <p
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '4px 20px',
+                margin: 0,
+              }}
+            >
               <a
                 href="tel:211"
                 style={{
@@ -788,7 +918,7 @@ export default function CommunityResourcesFilter() {
         )}
 
         <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 16 }}>
-          {shown.map((r) => (
+          {visible.map((r) => (
             <li
               key={`${r.area}-${r.name}-${r.place}`}
               style={{
@@ -814,7 +944,14 @@ export default function CommunityResourcesFilter() {
               <h3 style={{ margin: '0 0 6px', color: '#002f52' }}>{r.name}</h3>
               <p style={{ margin: '0 0 8px', fontWeight: 700 }}>{r.place}</p>
               <p style={{ margin: '0 0 8px' }}>{r.detail}</p>
-              <p style={{ margin: 0, display: 'flex', flexWrap: 'wrap', gap: '4px 20px' }}>
+              <p
+                style={{
+                  margin: 0,
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '4px 20px',
+                }}
+              >
                 <a
                   href={r.phoneHref}
                   style={{
@@ -847,17 +984,40 @@ export default function CommunityResourcesFilter() {
           ))}
         </ul>
 
+        {shown.length > 5 && (
+          <p style={{ textAlign: 'center', margin: '20px 0 4px' }}>
+            <button
+              type="button"
+              aria-expanded={showAll}
+              onClick={() => setShowAll((v) => !v)}
+              style={{
+                minHeight: 52,
+                padding: '13px 26px',
+                borderRadius: 999,
+                border: '2px solid #0095D8',
+                background: showAll ? '#FFFFFF' : '#0095D8',
+                color: showAll ? '#16233f' : '#FFFFFF',
+                fontWeight: 800,
+                fontSize: 17,
+                cursor: 'pointer',
+              }}
+            >
+              {showAll ? 'Show less' : `Show all ${shown.length}`}
+            </button>
+          </p>
+        )}
+
         <CrisisBar />
         <p>
           Still not sure?{' '}
-          <Link href="/need-help/" style={{ color: '#EFE3AF', fontWeight: 700 }}>
+          <Link href="/need-help/" style={{ color: '#006da8', fontWeight: 700 }}>
             Tell us what you need
           </Link>{' '}
           &mdash; we reply within 2 business days, and we cannot guarantee aid. Or visit us Sunday
           10:45 a.m. in Stokesdale &mdash; come as you are.
         </p>
         <p style={{ marginTop: 36 }}>
-          <Link href="/" style={{ color: '#EFE3AF', fontWeight: 700 }}>
+          <Link href="/" style={{ color: '#006da8', fontWeight: 700 }}>
             Back to the home page
           </Link>
         </p>
