@@ -44,14 +44,14 @@ function wireDevotionalSections(root: ParentNode, todayIso: string) {
       .querySelectorAll('[data-devo-tab]')
       .forEach((tab) =>
         tab.addEventListener('click', () =>
-          selectDay((tab as HTMLElement).dataset.devoTab || 'sat'),
-        ),
+          selectDay((tab as HTMLElement).dataset.devoTab || 'sat')
+        )
       )
     const todayCard = section.querySelector(`[data-devo-date="${todayIso}"]`) as HTMLElement | null
     if (todayCard?.dataset.devoDay) {
       selectDay(todayCard.dataset.devoDay)
       const todayTab = section.querySelector(
-        `[data-devo-tab="${todayCard.dataset.devoDay}"]`,
+        `[data-devo-tab="${todayCard.dataset.devoDay}"]`
       ) as HTMLElement | null
       if (todayTab && !todayTab.querySelector('.anb-today-badge')) {
         const label = (todayTab.textContent || '').replace(/\s+/g, ' ').trim()
@@ -76,7 +76,7 @@ function buildPastWeekDropdown(root: ParentNode) {
   const archiveDayTabs = root.querySelector('#archiveDayTabs') as HTMLElement | null
   const panels = Array.from(root.querySelectorAll('[data-week-panel]')) as HTMLElement[]
   const recentPast = Array.from(root.querySelectorAll('.anb-devo')).find((section) =>
-    (section.querySelector('h2')?.textContent || '').includes('Dec 21'),
+    (section.querySelector('h2')?.textContent || '').includes('Dec 21')
   ) as HTMLElement | undefined
   if (!weekTabs || !archiveDayTabs || !panels.length || !recentPast?.parentNode) return
 
