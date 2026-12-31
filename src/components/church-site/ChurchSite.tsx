@@ -207,6 +207,17 @@ function withHomeUpdates(text: string) {
       '<a class="btn btn-blue" href="https://youtu.be/NVlE5Q57kzg" target="_blank" rel="noopener">▶ Watch on YouTube</a>' +
         `<a class="btn btn-cream" href="${basePath}/listen/" style="border-color:#8A6A2A">🎧 Listen Podcast</a>`
     )
+    // Justin (Dec 31, 2026): homepage Kids wording must match the 2-page
+    // Kids Faith book (story/verse/prayer + coloring), not coloring only,
+    // and must land on Kids Faith rather than the old coloring archive.
+    .replace(
+      '<b>For your kids</b><p>A free coloring page from this week\'s verse is ready in Kids &amp; Families. <a href="#/kids"><strong>Get this week\'s page →</strong></a></p>',
+      `<b>Kids Faith book</b><p>This week's free 2-page book for your kids — a Bible story, verse and simple prayer to read together, plus a coloring page — is ready in Kids &amp; Families. <a href="${basePath}/kids-faith/"><strong>Get this week's book →</strong></a></p>`
+    )
+    .replace(
+      '<a class="card explore-card" href="#/kids"><span class="xc-icon" aria-hidden="true">🖍️</span><h3>Kids &amp; Families</h3><p>This week\'s free coloring page, plus every past page in the archive — ready to download and print.</p></a>',
+      `<a class="card explore-card" href="${basePath}/kids-faith/"><span class="xc-icon" aria-hidden="true">📖</span><h3>Kids &amp; Families</h3><p>This week's free 2-page Kids Faith book — story, verse, prayer and coloring page — plus past coloring pages, ready to read, download and print.</p></a>`
+    )
   const heading = updated.indexOf('Stay in the Word All Week')
   if (heading >= 0) {
     const start = updated.lastIndexOf('<section', heading)
