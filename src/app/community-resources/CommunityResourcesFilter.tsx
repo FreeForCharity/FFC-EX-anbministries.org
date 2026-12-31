@@ -76,7 +76,7 @@ const resources: Resource[] = [
     name: 'Guilford County WIC',
     detail:
       'Nutrition support and healthy foods for pregnant and postpartum women, infants, and children under age 5.',
-    phoneLabel: 'Greensboro: 336-641-3214',
+    phoneLabel: '336-641-3214',
     phoneHref: 'tel:+13366413214',
     websiteLabel: 'guilfordcountync.gov',
     websiteHref:
@@ -818,7 +818,7 @@ export default function CommunityResourcesFilter() {
 
         <p aria-live="polite" style={{ marginTop: 24, color: '#334155' }}>
           Showing {shown.length} {shown.length === 1 ? 'listing' : 'listings'} &mdash; {cityLabel}
-          {type !== 'All help' ? ` · ${type}` : ''}. Statewide help is included under every city.{' '}
+          {type !== 'All help' ? ` · ${type}` : ''}. A few NC programs, like 211, show under every city.{' '}
           {(city !== 'all' || type !== 'All help') && (
             <button
               type="button"
@@ -880,7 +880,7 @@ export default function CommunityResourcesFilter() {
               for free, confidential local help today &mdash; or tell us what you need and we reply
               within 2 business days.
               {everywhere.length > 0
-                ? ' Statewide help that serves your city is listed below.'
+                ? ' A few NC programs, like 211, are listed below.'
                 : ''}
             </p>
             <p

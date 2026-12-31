@@ -52,7 +52,7 @@ const resources = [
     name: 'Guilford County WIC',
     detail:
       'Nutrition support and healthy foods for pregnant and postpartum women, infants, and children under age 5.',
-    phoneLabel: 'Greensboro: 336-641-3214',
+    phoneLabel: '336-641-3214',
     phoneHref: 'tel:+13366413214',
     websiteLabel: 'guilfordcountync.gov',
     websiteHref:

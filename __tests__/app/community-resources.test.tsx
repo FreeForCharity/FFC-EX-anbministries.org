@@ -111,6 +111,20 @@ describe('Community Resources page', () => {
     expect(container.querySelectorAll('a[href^="mailto:"]').length).toBe(0)
   })
 
+  it('labels Greensboro WIC as Call and explains NC programs plainly', () => {
+    const { container } = render(<CommunityResourcesPage />)
+    expect(container.textContent).toContain(
+      'A few NC programs, like 211, show under every city.'
+    )
+    expect(container.textContent).not.toContain('Statewide help is included')
+    fireEvent.click(screen.getByRole('button', { name: /Greensboro Guilford County/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Food' }))
+    const call = screen.getByRole('link', { name: 'Call 336-641-3214' })
+    expect(call).toHaveAttribute('href', 'tel:+13366413214')
+    expect(call).toHaveClass('anb-call-btn')
+    expect(screen.queryByRole('link', { name: /Greensboro: 336/ })).not.toBeInTheDocument()
+  })
+
   it('makes no utility or guaranteed-aid promise', () => {
     render(<CommunityResourcesPage />)
     expect(screen.getByText(/does not offer utility or bill-payment help/)).toBeInTheDocument()
