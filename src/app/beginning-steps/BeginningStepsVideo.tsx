@@ -26,6 +26,9 @@ export default function BeginningStepsVideo() {
     <button
       type="button"
       onClick={() => setPlaying(true)}
+      data-analytics-event="video_play"
+      data-video-id="vVSnNwK9XoQ"
+      data-video-title="How to receive Jesus — Romans 10:9"
       aria-label="Play video: How to receive Jesus — Romans 10:9"
       style={{
         position: 'relative',
