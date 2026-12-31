@@ -15,6 +15,7 @@ const navLinks = [
   { label: 'Watch', href: '/watch/' },
   { label: 'Listen', href: '/listen/' },
   { label: 'Devotionals', href: '/#/devotionals' },
+  { label: 'Help & Hope', href: '/help-and-hope/' },
   { label: 'About', href: '/#/our-story' },
 ]
 
