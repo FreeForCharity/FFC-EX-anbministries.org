@@ -217,6 +217,14 @@ function withHomeUpdates(text: string) {
       '<a href="#/devotionals" style="font-weight:700">Browse the archive →</a>',
       '<a href="#past-devotionals" style="font-weight:700">Browse the archive →</a>'
     )
+    // Giving-changed visitor line (restored Dec 30, 2026): only the two
+    // transcripts whose recording mentions the old giving address
+    // (Dec 13 + Dec 20 intros) get this separate line; PR #95 removed it
+    // with the internal notes. No other transcript page shows it.
+    .replace(
+      /(<p class="archive-note"[^>]*>Scroll inside the box[^<]*<\/p>)(\s*<div class="transcript-box"[^>]*aria-label="Full transcript of (?:A Touch From The Lord|He That Does The Will Of His Father)[^"]*")/g,
+      '$1<p class="archive-note" style="margin:0 0 10px">Giving options have changed since this recording. For current ways to give, visit <a href="https://anbministries.org/give">anbministries.org/give</a>.</p>$2'
+    )
   // Clickable-links audit (Dec 30, 2026): plain phone/email text in the
   // generated body must be tappable on a phone. Exact-context replaces only,
   // so already-linked instances are never double-wrapped. Transcript text
@@ -281,8 +289,11 @@ const accessibilityCss = `
 .anb-footer h2,.anb-footer h3{color:#fff;margin:0 0 .75rem}
 .anb-footer p,.anb-footer li{line-height:1.6}
 .anb-links{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
-.anb-links a,.anb-sticky a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1rem;border-radius:.5rem;font-weight:700}
-input,select,textarea{font-size:16px}body{padding-bottom:84px}.nav-links a,.mobile-links a{min-height:44px;display:inline-flex;align-items:center}.anb-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#111827;padding:.5rem max(.5rem,env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;box-shadow:0 -4px 20px rgba(0,0,0,.35)}
+.anb-links a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1rem;border-radius:.5rem;font-weight:700}
+/* Bottom quick-contact bar: smaller buttons, identical spec on every
+   page (ChurchSite hash pages + SiteHeader standalone routes). */
+.anb-sticky a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:.5rem .25rem;border-radius:.5rem;font-weight:700;font-size:.9rem;line-height:1.2}
+input,select,textarea{font-size:16px}body{padding-bottom:72px}.nav-links a,.mobile-links a{min-height:44px;display:inline-flex;align-items:center}.anb-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#111827;padding:.4rem max(.4rem,env(safe-area-inset-left)) calc(.4rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;box-shadow:0 -4px 20px rgba(0,0,0,.35);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .anb-sticky a{background:#fff;color:#111827;text-decoration:none;text-align:center}
 .anb-sticky a:first-child{background:#efe3af;color:#111827}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f7c948!important;outline-offset:3px}
@@ -313,6 +324,9 @@ img{max-width:100%;height:auto}
 .anb-devo-grid img{width:100%;height:auto;border-radius:12px}
 .anb-devo-img-link{display:block;line-height:0;border-radius:12px}
 .anb-devo-tap-hint{font-size:.95rem}
+/* Photo-then-heading cards (Visit entrance/parking): breathing room
+   between photo and heading, matching pastor cards (14-16px). */
+.card figcaption{margin-top:16px}
 .nav{font-family:"Public Sans",system-ui,sans-serif}.nav .wrap{max-width:1120px;padding-left:18px;padding-right:18px}.nav-in{display:flex;align-items:center;gap:14px;padding:10px 0}.nav .logo{display:flex;align-items:center;gap:11px;min-width:0}.nav .logo-mark-img{width:46px;height:46px;flex:0 0 auto}.nav .logo b{font-size:15px;line-height:1.1}.nav .logo small{font-size:11px;line-height:1.2}.nav .nav-links a{font-size:13.5px;padding:10px 9px;min-height:48px}.nav .btn-give,.nav .menu-btn{font-size:14px;min-height:48px}.nav .btn-give{padding:10px 16px}@media(max-width:860px){.nav .wrap{padding-left:16px;padding-right:16px}.nav-in{gap:8px}.nav .logo{gap:9px}.nav .logo-mark-img{width:40px;height:40px}.nav .menu-btn{padding:10px 13px}.nav .btn-give{padding:10px 16px}}@media(max-width:480px){.nav-in{gap:6px}.nav .logo-mark-img{width:36px;height:36px}.nav .logo b{font-size:13.5px}.nav .logo small{font-size:9.5px}.nav .logo .loc{display:none}.nav .menu-btn{padding:9px 11px}.nav .btn-give{padding:9px 13px}}.anb-devo-grid p{line-height:1.6}.anb-devo .day-tabs{max-width:72rem;margin:0 auto 1rem;display:flex;flex-wrap:wrap;gap:.5rem}.anb-devo .day-tab{min-height:48px;padding:.55rem .9rem;border:2px solid #0b4f71;border-radius:999px;background:#fff;color:#0b4f71;font:inherit;font-weight:700;cursor:pointer;flex-direction:column;gap:0}.anb-devo .day-tab span{display:block;font-size:.8rem;font-weight:400}.anb-devo .day-tab.active{background:#0b4f71;color:#fff}.anb-devo-single{grid-template-columns:minmax(0,42rem);justify-content:center}.anb-devo-grid article[hidden]{display:none}@media(max-width:560px){.anb-devo .day-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.anb-devo .day-tab{padding:.5rem .25rem}}
 /* Mobile layout tidy-ups. */
 /* .loc hide breakpoint is 480px in the header-consistency block above (issue #70). */
