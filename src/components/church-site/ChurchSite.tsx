@@ -164,11 +164,12 @@ function withHomeUpdates(text: string) {
     .replace(/<a class="btn btn-white" href="[^"]*need-help[^"]*"[^>]*>Need Help<\/a>/, '')
     .replace(/<a[^>]*href="[^"]*need-help[^"]*"[^>]*>Need Help<\/a>/, '')
     .replace('>Our Story<', '>About<')
-    // Justin approved Dec 31, 2026: Help & Hope in the top menu before About
-    // (Visit / Watch / Listen / Devotionals / Help & Hope / About / Give).
+    // Justin Dec 31, 2026: Kids & Families and Help & Hope in the top menu
+    // before About (Visit / Watch / Listen / Devotionals / Kids & Families /
+    // Help & Hope / About / Give). Kids & Families goes to Kids Faith.
     .replace(
       /(<a[^>]*href="[^"]*#\/our-story"[^>]*>About<\/a>)/,
-      `<a href="${basePath}/help-and-hope/">Help &amp; Hope</a>$1`
+      `<a href="${basePath}/kids-faith/">Kids &amp; Families</a><a href="${basePath}/help-and-hope/">Help &amp; Hope</a>$1`
     )
     .replace(
       /(<a[^>]*href="[^"]*#\/plan-your-visit"[^>]*>Visit<\/a>)/,
@@ -333,7 +334,7 @@ img{max-width:100%;height:auto}
 /* Photo-then-heading cards (Visit entrance/parking): breathing room
    between photo and heading, matching pastor cards (14-16px). */
 .card figcaption{margin-top:16px}
-.nav{font-family:"Public Sans",system-ui,sans-serif}.nav .wrap{max-width:1120px;padding-left:18px;padding-right:18px}.nav-in{display:flex;align-items:center;gap:14px;padding:10px 0}.nav .logo{display:flex;align-items:center;gap:11px;min-width:0}.nav .logo-mark-img{width:46px;height:46px;flex:0 0 auto}.nav .logo b{font-size:15px;line-height:1.1}.nav .logo small{font-size:11px;line-height:1.2}.nav .nav-links a{font-size:13.5px;padding:10px 9px;min-height:48px}.nav .btn-give,.nav .menu-btn{font-size:14px;min-height:48px}.nav .btn-give{padding:10px 16px}@media(max-width:860px){.nav .wrap{padding-left:16px;padding-right:16px}.nav-in{gap:8px}.nav .logo{gap:9px}.nav .logo-mark-img{width:40px;height:40px}.nav .menu-btn{padding:10px 13px}.nav .btn-give{padding:10px 16px}}@media(max-width:480px){.nav-in{gap:6px}.nav .logo-mark-img{width:36px;height:36px}.nav .logo b{font-size:13.5px}.nav .logo small{font-size:9.5px}.nav .logo .loc{display:none}.nav .menu-btn{padding:9px 11px}.nav .btn-give{padding:9px 13px}}.anb-devo-grid p{line-height:1.6}.anb-devo .day-tabs{max-width:72rem;margin:0 auto 1rem;display:flex;flex-wrap:wrap;gap:.5rem}.anb-devo .day-tab{min-height:48px;padding:.55rem .9rem;border:2px solid #0b4f71;border-radius:999px;background:#fff;color:#0b4f71;font:inherit;font-weight:700;cursor:pointer;flex-direction:column;gap:0}.anb-devo .day-tab span{display:block;font-size:.8rem;font-weight:400}.anb-devo .day-tab.active{background:#0b4f71;color:#fff}.anb-devo-single{grid-template-columns:minmax(0,42rem);justify-content:center}.anb-devo-grid article[hidden]{display:none}@media(max-width:560px){.anb-devo .day-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.anb-devo .day-tab{padding:.5rem .25rem}}
+.nav{font-family:"Public Sans",system-ui,sans-serif}.nav .wrap{max-width:1120px;padding-left:18px;padding-right:18px}.nav-in{display:flex;align-items:center;gap:14px;padding:10px 0}.nav .logo{display:flex;align-items:center;gap:11px;min-width:0}.nav .logo-mark-img{width:46px;height:46px;flex:0 0 auto}.nav .logo b{font-size:15px;line-height:1.1}.nav .logo small{font-size:11px;line-height:1.2}.nav .nav-links a{font-size:13px;padding:10px 7px;min-height:48px;white-space:nowrap}.nav .btn-give,.nav .menu-btn{font-size:14px;min-height:48px}.nav .btn-give{padding:10px 16px}@media(max-width:860px){.nav .wrap{padding-left:16px;padding-right:16px}.nav-in{gap:8px}.nav .logo{gap:9px}.nav .logo-mark-img{width:40px;height:40px}.nav .menu-btn{padding:10px 13px}.nav .btn-give{padding:10px 16px}}@media(max-width:480px){.nav-in{gap:6px}.nav .logo-mark-img{width:36px;height:36px}.nav .logo b{font-size:13.5px}.nav .logo small{font-size:9.5px}.nav .logo .loc{display:none}.nav .menu-btn{padding:9px 11px}.nav .btn-give{padding:9px 13px}}.anb-devo-grid p{line-height:1.6}.anb-devo .day-tabs{max-width:72rem;margin:0 auto 1rem;display:flex;flex-wrap:wrap;gap:.5rem}.anb-devo .day-tab{min-height:48px;padding:.55rem .9rem;border:2px solid #0b4f71;border-radius:999px;background:#fff;color:#0b4f71;font:inherit;font-weight:700;cursor:pointer;flex-direction:column;gap:0}.anb-devo .day-tab span{display:block;font-size:.8rem;font-weight:400}.anb-devo .day-tab.active{background:#0b4f71;color:#fff}.anb-devo-single{grid-template-columns:minmax(0,42rem);justify-content:center}.anb-devo-grid article[hidden]{display:none}@media(max-width:560px){.anb-devo .day-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.anb-devo .day-tab{padding:.5rem .25rem}}
 /* Mobile layout tidy-ups. */
 /* .loc hide breakpoint is 480px in the header-consistency block above (issue #70). */
 @media(max-width:759px){.quick-grid a:last-child:nth-child(odd){grid-column:1/-1}}
@@ -426,6 +427,9 @@ export default function ChurchSite() {
                 >
                   Email a Prayer Request
                 </a>
+              </li>
+              <li>
+                <a href={`${basePath}/kids-faith/`}>Kids &amp; Families</a>
               </li>
               <li>
                 <a href={`${basePath}/help-and-hope/`}>Help &amp; Hope</a>

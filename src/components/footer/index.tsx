@@ -155,6 +155,7 @@ const Footer: React.FC = () => {
               { name: 'Home', href: '/' },
               // Justin approved Dec 31, 2026 (visitor-path fix): footer Quick
               // Links carry the help trio sitewide, help before giving.
+              { name: 'Kids & Families', href: '/kids-faith/' },
               { name: 'Help & Hope', href: '/help-and-hope/' },
               { name: 'Community Resources', href: '/community-resources/' },
               { name: 'Need Help', href: '/need-help/' },
