@@ -178,6 +178,7 @@ function openDevotionalLightbox(src: string, alt: string) {
   overlay.append(close, img)
   document.body.appendChild(overlay)
   const prevOverflow = document.body.style.overflow
+  const prevFocus = document.activeElement as HTMLElement | null
   document.body.style.overflow = 'hidden'
   history.pushState({ anbDevoLightbox: true }, '')
   const cleanup = () => {
@@ -186,6 +187,7 @@ function openDevotionalLightbox(src: string, alt: string) {
     lightboxOpen = false
     window.removeEventListener('popstate', onPop)
     document.removeEventListener('keydown', onKey)
+    prevFocus?.focus?.()
   }
   const onPop = () => cleanup()
   const onKey = (e: KeyboardEvent) => {

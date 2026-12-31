@@ -1,7 +1,7 @@
 import { initDevotionalViewer } from '@/lib/devotionalViewer'
 
 describe('devotional image lightbox', () => {
-  it('opens in-page with Back button and phone back closes it', () => {
+  it('opens in-page with Back button and phone back closes it', async () => {
     document.body.innerHTML = `<section class="anb-devo"><article><a href="/devotionals/thu_page.png" target="_blank"><img src="/devotionals/thu_page.png" alt="Thursday devotional page"></a></article></section>`
     initDevotionalViewer(document, '2026-12-31')
     const link = document.querySelector('.anb-devo-img-link') as HTMLAnchorElement
@@ -14,7 +14,9 @@ describe('devotional image lightbox', () => {
     expect(document.querySelector('.anb-devo-lightbox-close')?.textContent).toContain(
       'Back to devotional'
     )
-    window.dispatchEvent(new PopStateEvent('popstate'))
+    expect(history.state?.anbDevoLightbox).toBe(true)
+    history.back()
+    await new Promise((r) => setTimeout(r, 50))
     expect(document.querySelector('.anb-devo-lightbox')).toBeNull()
   })
 })
