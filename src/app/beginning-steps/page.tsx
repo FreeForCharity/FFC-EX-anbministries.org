@@ -1,8 +1,12 @@
-// PROPOSED — preview only, not applied/published. A2 Beginning Steps.
-// Wording = parents-approved draft verbatim. Clip: Nov 29 salvation segment
-// (43:10-44:09) embedded from YouTube; no local video asset, no autoplay.
+// Beginning Steps readability (Justin approved exact preview Dec 31, 2026,
+// plus "Start with Step 1" line). Light-blue devotional landing matching
+// Kids book/devotionals, B-outline logo frame, Steps 1-5 as cards.
+// Wording = parents-approved draft. Clip: Nov 29 salvation segment
+// (43:10-44:09) behind tap-to-play facade; no autoplay.
 import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
+import BeginningStepsVideo from './BeginningStepsVideo'
+import { assetPath } from '@/lib/assetPath'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata = pageMetadata({
@@ -12,95 +16,229 @@ export const metadata = pageMetadata({
   path: '/beginning-steps',
 })
 
+const stepsCss = `
+.anb-steps{max-width:980px;margin:0 auto;padding:24px 18px 90px;color:#16233f;line-height:1.65}
+.anb-steps-hero{background:#0095d8;color:#fff;border:4px solid #004a82;border-radius:26px;padding:30px 28px 34px;text-align:center;box-shadow:0 10px 30px rgba(0,74,130,.2)}
+.anb-steps-logo{display:inline-block;max-width:100%;border:5px solid #fff;outline:2px solid #e8c594;border-radius:20px;padding:10px 18px;box-shadow:0 4px 14px rgba(0,40,80,.35)}
+.anb-steps-logo img{width:min(430px,66vw);height:auto;display:block}
+.anb-steps-eyebrow{letter-spacing:.18em;font-weight:800;font-size:13px;color:#fff;margin-top:20px;text-transform:uppercase}
+.anb-steps h1{font-size:46px;line-height:1.05;margin:8px 0 10px}
+.anb-steps-rule{width:120px;height:5px;background:#e8c594;border-radius:3px;margin:14px auto}
+.anb-steps-hero p{font-size:20px;max-width:700px;margin:0 auto 14px;color:#fff}
+.anb-steps-hero .pastors{font-weight:700;font-size:16px;letter-spacing:.04em}
+.anb-steps-btn{display:inline-block;background:#004a82;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 24px;border-radius:999px;margin:8px 6px 0;min-height:52px}
+.anb-steps-btn.cream{background:#fff7e6;color:#004a82;border:2px solid #e8c594}
+.anb-steps-btn.gold{background:#e8c594;color:#16233f}
+.anb-steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.anb-steps-card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 8px 28px rgba(0,74,130,.12);border-top:6px solid #0095d8}
+.anb-steps-card.gold{border-top-color:#e8c594}
+.anb-steps-card.wide{grid-column:1/-1}
+.anb-steps-label{font-size:12px;letter-spacing:.16em;font-weight:800;color:#0077b6;text-transform:uppercase}
+.anb-steps h2{font-size:30px;line-height:1.15;margin:6px 0 12px;color:#004a82}
+.anb-steps p{font-size:19px;margin:0 0 15px}
+.anb-steps .small{font-size:16px;color:#4b5872}
+.anb-steps-verse{background:#fff7e6;border:2px solid #e8c594;border-radius:16px;padding:18px 20px;font-size:21px;margin:14px 0}
+.anb-steps-prayer{background:#0095d8;color:#fff;border-radius:16px;padding:20px 22px;font-size:20px;font-style:italic;margin:14px 0}
+.anb-steps-callout{background:#e3f4fd;border-radius:16px;padding:16px 18px;font-size:18px}
+.anb-steps-video{border-radius:18px;overflow:hidden;border:3px solid #004a82}
+.anb-steps ul{font-size:19px;padding-left:22px;margin:0 0 8px}
+.anb-steps li{margin-bottom:12px}
+.anb-steps-times{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.anb-steps-time{flex:1;min-width:200px;background:#e3f4fd;border-radius:16px;padding:16px 18px;text-align:center}
+.anb-steps-time b{color:#004a82;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.anb-steps-time span{display:block;font-size:26px;font-weight:700;color:#16233f}
+.anb-steps-signoff{text-align:center;font-size:21px;margin-top:26px;color:#004a82}
+@media(max-width:700px){.anb-steps-grid{grid-template-columns:1fr}.anb-steps h1{font-size:36px}.anb-steps-hero{padding:24px 18px 28px}.anb-steps-card{padding:22px}.anb-steps p,.anb-steps ul{font-size:18px}.anb-steps-btn{display:block;text-align:center}}
+`
+
 export default function BeginningStepsPage() {
   return (
     <>
       <SiteHeader />
-      <main
-        id="main-content"
-        style={{ maxWidth: 820, margin: '0 auto', padding: '2rem 1rem 4rem' }}
-      >
-        <h1>Beginning Steps of Faith</h1>
-        <p>
-          <strong>Pastors James &amp; Lorraine Frazier</strong>
-        </p>
-        <p>
-          You don’t have to carry it alone. If you are just beginning to believe, or coming back to
-          God after a long time, you are in the right place. In other words, you don’t have to have
-          it all together to start. You just have to start.
-        </p>
-
-        <h2>Step 1: Believe and Receive</h2>
-        <p>
-          The Bible says, “That if thou shalt confess with thy mouth the Lord Jesus, and shalt
-          believe in thine heart that God hath raised him from the dead, thou shalt be saved.” —
-          Romans 10:9 (KJV)
-        </p>
-        <p>
-          In other words, believing in your heart and saying it with your mouth is where new life
-          begins. If you are ready, you can pray a simple prayer like this, right where you are:
-        </p>
-        <p>
-          <em>
-            “Lord Jesus, I believe You died for me and rose again. I ask You to forgive my sins and
-            come into my heart. I receive You as my Lord and Savior. Help me to walk by faith and
-            not by sight. Amen.”
-          </em>
-        </p>
-        <iframe
-          title="How to receive Jesus — Romans 10:9"
-          src="https://www.youtube-nocookie.com/embed/vVSnNwK9XoQ?start=2590&end=2649&rel=0"
-          loading="lazy"
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          style={{ width: '100%', aspectRatio: '16 / 9', border: 0 }}
-        />
-        <p>
-          <a href="https://www.youtube.com/watch?v=vVSnNwK9XoQ">
-            Watch the full teaching, “Bless The Lord”
+      <style>{stepsCss}</style>
+      <main id="main-content" className="anb-steps">
+        <section className="anb-steps-hero">
+          <div className="anb-steps-logo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={assetPath('/church-assets/anb-logo-transparent.svg')}
+              alt="A New Beginning Triad Church of Faith"
+              width={2006}
+              height={355}
+            />
+          </div>
+          <div className="anb-steps-eyebrow">Beginning Steps of Faith</div>
+          <h1>
+            New to faith?
+            <br />
+            You don’t have to carry it alone.
+          </h1>
+          <div className="anb-steps-rule" aria-hidden="true" />
+          <p>
+            If you are just beginning to believe, or coming back to God after a long time, you are
+            in the right place. In other words, you don’t have to have it all together to start. You
+            just have to start.
+          </p>
+          <p>
+            <strong>Start with Step 1. The rest is here when you are ready.</strong>
+          </p>
+          <p className="pastors">Pastors James &amp; Lorraine Frazier · Stokesdale, NC</p>
+          <a className="anb-steps-btn cream" href="#step1">
+            How to Receive Jesus ↓
           </a>
-        </p>
-        <p>
-          If you prayed that prayer, we would love to hear from you — not to pressure you, just to
-          rejoice with you and help you take the next step.
-        </p>
-        <p>
           <Link
+            className="anb-steps-btn gold"
             href="/need-help/"
             data-analytics-event="message_click"
-            style={{ display: 'inline-block', padding: '14px 22px', minHeight: 48 }}
           >
             Message Us
-          </Link>{' '}
-          or call <a href="tel:+13364023351">336-402-3351</a>
-        </p>
+          </Link>
+        </section>
 
-        <h2>Step 2: Talk to God Every Day</h2>
-        <p>
-          Prayer is simply talking to God and listening for His voice. We seek to rely on the Holy
-          Spirit to help us pray, even when we don’t have the words. Join us Tuesdays at 11 a.m.;
-          Monday–Saturday 8:30 a.m. prayer is by invitation — call or message us to join.
+        <div className="anb-steps-grid">
+          <section className="anb-steps-card wide" id="step1">
+            <div className="anb-steps-label">Step 1</div>
+            <h2>Believe and Receive</h2>
+            <div className="anb-steps-verse">
+              “That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine
+              heart that God hath raised him from the dead, thou shalt be saved.”
+              <br />
+              <strong>— Romans 10:9 (KJV)</strong>
+            </div>
+            <p>
+              In other words, believing in your heart and saying it with your mouth is where new
+              life begins. Watch Pastor Frazier explain it in plain words — about one minute:
+            </p>
+            <div className="anb-steps-video">
+              <BeginningStepsVideo />
+            </div>
+            <p className="small" style={{ marginTop: 10 }}>
+              Tap to play. Nothing plays until you tap.{' '}
+              <a href="https://www.youtube.com/watch?v=vVSnNwK9XoQ">
+                Watch the full teaching, “Bless The Lord”
+              </a>
+            </p>
+            <p>If you are ready, you can pray a simple prayer like this, right where you are:</p>
+            <div className="anb-steps-prayer">
+              “Lord Jesus, I believe You died for me and rose again. I ask You to forgive my sins
+              and come into my heart. I receive You as my Lord and Savior. Help me to walk by faith
+              and not by sight. Amen.”
+            </div>
+            <div className="anb-steps-callout">
+              If you prayed that prayer, we would love to hear from you — not to pressure you, just
+              to rejoice with you and help you take the next step.
+            </div>
+            <Link className="anb-steps-btn" href="/need-help/" data-analytics-event="message_click">
+              Message Us
+            </Link>
+            <a className="anb-steps-btn cream" href="tel:+13364023351">
+              Call 336-402-3351
+            </a>
+          </section>
+
+          <section className="anb-steps-card">
+            <div className="anb-steps-label">Step 2</div>
+            <h2>Talk to God Every Day</h2>
+            <p>
+              Prayer is simply talking to God and listening for His voice. Tell Him what you need.
+              Thank Him for what He has done. Ask Him for strength for today.
+            </p>
+            <p>
+              Pastor Frazier would tell you, don’t wait until you feel like praying — pray, and
+              watch what God does. We seek to rely on the Holy Spirit to help us pray, even when we
+              don’t have the words.
+            </p>
+            <div className="anb-steps-callout">
+              <strong>Tuesdays 11 a.m.</strong> — prayer and teaching. We also pray Mon–Sat 8:30
+              a.m., sometimes by phone — call or message us for that morning’s details.
+            </div>
+            <Link className="anb-steps-btn" href="/visit/">
+              Plan Your Visit
+            </Link>
+          </section>
+
+          <section className="anb-steps-card gold">
+            <div className="anb-steps-label">Step 3</div>
+            <h2>Feed Your Faith</h2>
+            <p>Faith grows when you feed it. A little every day goes a long way:</p>
+            <ul>
+              <li>
+                <strong>Daily devotionals, Mon–Sat</strong> — a short Scripture, a word from the
+                week’s teaching, and a prayer.
+              </li>
+              <li>
+                <strong>Watch the weekly teaching</strong> — new teaching every week.
+              </li>
+              <li>
+                <strong>Listen anytime</strong> — the teaching podcast, for your drive or quiet
+                time.
+              </li>
+            </ul>
+            <Link className="anb-steps-btn" href="/devotionals/">
+              Read Today’s Devotional
+            </Link>
+            <Link className="anb-steps-btn cream" href="/watch/">
+              Watch
+            </Link>
+            <Link className="anb-steps-btn cream" href="/listen/">
+              Listen
+            </Link>
+          </section>
+
+          <section className="anb-steps-card gold">
+            <div className="anb-steps-label">Step 4</div>
+            <h2>Walk by Faith, Not by Sight</h2>
+            <div className="anb-steps-verse">
+              “For we walk by faith, not by sight.”
+              <br />
+              <strong>— 2 Corinthians 5:7 (KJV)</strong>
+            </div>
+            <p>
+              In other words, we trust what God has said even when we cannot yet see how it will
+              work out. Some days that is easy. Some days it is a fight.
+            </p>
+            <p>
+              Pastor Lorraine reminds us: praise Him in the middle of it, before anything changes.
+              If you’re breathing, you have a reason to praise Him. Don’t give up.
+            </p>
+          </section>
+
+          <section className="anb-steps-card">
+            <div className="anb-steps-label">Step 5</div>
+            <h2>Don’t Walk Alone</h2>
+            <p>
+              God never meant for you to do this by yourself. Come and be part of a church family
+              that will pray with you and encourage you.
+            </p>
+            <div className="anb-steps-times">
+              <div className="anb-steps-time">
+                <b>Sunday Service</b>
+                <span>10:45 a.m.</span>
+              </div>
+              <div className="anb-steps-time">
+                <b>Tuesday Prayer &amp; Teaching</b>
+                <span>11:00 a.m.</span>
+              </div>
+            </div>
+            <p className="small">
+              A New Beginning Triad Church of Faith
+              <br />
+              9259 US-158, Stokesdale, NC 27357
+            </p>
+            <Link className="anb-steps-btn" href="/visit/">
+              Plan Your Visit
+            </Link>
+            <Link className="anb-steps-btn cream" href="/help-and-hope/">
+              Request Prayer
+            </Link>
+          </section>
+        </div>
+
+        <p className="anb-steps-signoff">
+          Whatever step you are on today, keep going. We are praying for you.
+          <br />
+          <strong>Be blessed, Pastors James &amp; Lorraine Frazier</strong>
         </p>
-        <h2>Step 3: Feed Your Faith</h2>
-        <p>
-          <Link href="/devotionals/">Daily devotionals, Monday–Saturday</Link> ·{' '}
-          <Link href="/watch/">Watch the weekly teaching</Link> ·{' '}
-          <Link href="/listen/">Listen anytime</Link>
-        </p>
-        <h2>Step 4: Walk by Faith, Not by Sight</h2>
-        <p>
-          “For we walk by faith, not by sight.” — 2 Corinthians 5:7 (KJV). When it gets hard, don’t
-          give up. You don’t have to carry it alone.
-        </p>
-        <h2>Step 5: Don’t Walk Alone</h2>
-        <p>
-          Sunday service 10:45 a.m. · Tuesday prayer and teaching 11 a.m.
-          <br /> A New Beginning Triad Church of Faith, 9259 US-158, Stokesdale, NC
-        </p>
-        <p>
-          <Link href="/visit/">Plan your visit</Link>
-        </p>
-        <p>Be blessed, Pastors James &amp; Lorraine Frazier</p>
       </main>
     </>
   )
