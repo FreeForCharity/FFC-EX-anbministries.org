@@ -1,4 +1,6 @@
-// In-page image viewer for devotional pages and coloring pages
+// In-page image viewer for devotional pages, coloring pages, and
+// Did You Know? images (.dyk-img, so each new monthly entry is wired
+// automatically)
 // (Justin, Dec 31, 2026): tapping an image must open it full size INSIDE
 // the site with a clear Close/Back button, and the phone back button must
 // close the viewer — not leave/minimize the website. Coloring images get
@@ -23,7 +25,7 @@ export const lightboxCss = `
 }
 `
 
-const SELECTOR = '.color-entry .thumb, .color-frame, .anb-lb-open'
+const SELECTOR = '.color-entry .thumb, .color-frame, .dyk-img, .anb-lb-open'
 
 let openState: { overlay: HTMLElement; pushed: boolean; opener: HTMLElement | null } | null = null
 

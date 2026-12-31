@@ -106,3 +106,24 @@ describe('image lightbox focus', () => {
     expect(document.activeElement).toBe(thumb)
   })
 })
+
+describe('image lightbox Did You Know images', () => {
+  it('tapping a .dyk-img opens it full size in-page and back closes', () => {
+    document.head.innerHTML = ''
+    document.body.innerHTML =
+      '<article class="dyk-card"><img class="dyk-img" src="/church-assets/did-you-know-anniversary.jpg" alt="33 Years of Faithful Pastoring"></article>'
+    window.history.pushState = jest.fn()
+    window.history.back = jest.fn()
+    initImageLightbox(document)
+    const img = document.querySelector('.dyk-img') as HTMLElement
+    expect(img.getAttribute('role')).toBe('button')
+    img.click()
+    const overlay = document.querySelector('.anb-lightbox') as HTMLElement
+    expect(overlay.hidden).toBe(false)
+    expect(overlay.querySelector('img')?.getAttribute('src')).toContain(
+      'did-you-know-anniversary.jpg'
+    )
+    window.dispatchEvent(new PopStateEvent('popstate'))
+    expect(overlay.hidden).toBe(true)
+  })
+})
