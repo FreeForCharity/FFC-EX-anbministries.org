@@ -100,10 +100,10 @@ function devotionalSection(
   // (link under the intro) and the bottom (button after the cards) of the
   // current-week section, which previously had neither.
   const pastTop = pastHref
-    ? `<p class="anb-devo-past-top"><a href="${pastHref}" style="font-weight:700">📖 Past Devotionals — browse past weeks →</a></p>`
+    ? `<p class="anb-devo-past-top"><a href="${pastHref}" style="font-weight:700">📖 Browse Past Devotionals</a></p>`
     : ''
   const pastBottom = pastHref
-    ? `<p style="text-align:center;margin:1.25rem auto 0"><a class="btn btn-blue" href="${pastHref}">📖 Past Devotionals — Browse Past Weeks →</a></p>`
+    ? `<p style="text-align:center;margin:1.25rem auto 0"><a class="btn btn-blue" href="${pastHref}">📖 Browse Past Devotionals</a></p>`
     : ''
   return (
     `<section class="anb-devo"${sectionId ? ` id="${sectionId}"` : ''}><h2>${heading}</h2><p>${intro}</p><p class="anb-devo-tap-hint">Tap any page image to see it full size.</p>${pastTop}${sectionId === 'devotionals' ? '<div id="dayTabs" hidden></div>' : ''}` +
