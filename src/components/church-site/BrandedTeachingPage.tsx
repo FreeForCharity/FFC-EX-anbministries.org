@@ -119,6 +119,9 @@ export function LatestTeachingVideo({
           <button
             type="button"
             className="anb-tp-play"
+            data-analytics-event="video_play"
+            data-video-id={videoId}
+            data-video-title={title}
             aria-label={`Play ${title}`}
             onClick={() => setPlaying(true)}
           >

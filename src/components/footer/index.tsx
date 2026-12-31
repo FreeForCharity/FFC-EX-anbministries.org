@@ -228,7 +228,10 @@ const Footer: React.FC = () => {
                     the cookie-consent banner registers on window. */}
                 <button
                   type="button"
-                  onClick={() => window.openCookiePreferences?.()}
+                  onClick={() => {
+                    if (window.openCookiePreferences) window.openCookiePreferences()
+                    else window.dispatchEvent(new Event('anb:open-cookie-preferences'))
+                  }}
                   className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[16px] font-[500]"
                 >
                   Cookie Preferences

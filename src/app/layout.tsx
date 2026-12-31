@@ -1,6 +1,7 @@
 import './globals.css'
 import Footer from './../components/footer'
 import CookieConsent from './../components/cookie-consent'
+import ConversionTracking from './../components/conversion-tracking'
 import GoogleTagManager from './../components/google-tag-manager'
 import { siteConfig } from '@/lib/site.config'
 import {
@@ -106,6 +107,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <CookieConsent />
+        <ConversionTracking />
         {/* <PopupsRootClient /> */}
         {/* </PopupProvider> */}
       </body>
