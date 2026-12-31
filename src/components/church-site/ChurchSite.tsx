@@ -43,6 +43,21 @@ const homeFollowRow =
     .join('') +
   '</div></div></section>'
 
+// Justin approved this exact Salvation homepage card Dec 31, 2026: calm navy
+// card after the welcome hero + follow row, directly above Latest Teaching.
+// Welcome first, not a pushy banner. Exact wording/link from the approved
+// preview; do not regenerate or reword without a new preview approval.
+const salvationHomeCard =
+  '<section aria-label="New to faith" style="background:var(--bg,#f4f8fb);padding:26px 0 6px">' +
+  '<div class="wrap"><div style="background:linear-gradient(135deg,#002F52,#004A82);border-radius:22px;padding:28px 26px;color:#fff;box-shadow:0 18px 40px rgba(0,47,82,.22);display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px">' +
+  '<div style="flex:1 1 320px;min-width:min(100%,280px)">' +
+  '<p style="margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#E8C594">Beginning Steps</p>' +
+  '<h2 style="margin:0 0 8px;color:#fff;font-size:clamp(28px,4vw,38px);line-height:1.15">New to faith?</h2>' +
+  '<p style="margin:0;font-size:17px;line-height:1.55;color:#DCEFFB">How to receive Jesus, in plain words from Romans 10:9.</p>' +
+  '</div>' +
+  `<a href="${basePath}/beginning-steps/" style="display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 24px;border-radius:999px;background:#F7E8D0;color:#002F52;font-weight:900;font-size:17px;text-decoration:none;white-space:nowrap">How to Receive Jesus →</a>` +
+  '</div></div></section>'
+
 // Past week (Dec 21–26): archive wording only. It must not read like the
 // current week ("This week… New devotionals post… Follow along…") — Justin
 // flagged that on Dec 30, 2026. Older archive weeks in content.ts already
@@ -119,7 +134,10 @@ function withHomeUpdates(text: string) {
       'Follow along on YouTube Community, Facebook, and YouTube each morning',
       'Follow along on YouTube Community, Facebook, and TikTok each morning'
     )
-    .replace(/(<section[^>]*class="[^"]*\bwatch-top\b[^"]*"[^>]*>)/, `${homeFollowRow}$1`)
+    .replace(
+      /(<section[^>]*class="[^"]*\bwatch-top\b[^"]*"[^>]*>)/,
+      `${homeFollowRow}${salvationHomeCard}$1`
+    )
     .replace(
       /(?:&nbsp;|\s)*•(?:&nbsp;|\s)*This page will live at[\s\S]*?redirect here too\)\./g,
       ''
