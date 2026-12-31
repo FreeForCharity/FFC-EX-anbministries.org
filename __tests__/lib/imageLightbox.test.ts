@@ -82,3 +82,27 @@ describe('image lightbox controls', () => {
     expect(overlay.querySelector('img')?.getAttribute('src')).toContain('coloring-luke-1-37')
   })
 })
+
+describe('image lightbox focus', () => {
+  it('Tab cycles within viewer and close restores focus to opener', () => {
+    document.head.innerHTML = ''
+    document.body.innerHTML =
+      '<article class="color-entry"><div class="thumb"><img src="/church-assets/coloring-matthew-11-28.png" alt="Coloring page"></div></article>'
+    window.history.pushState = jest.fn()
+    window.history.back = jest.fn()
+    initImageLightbox(document)
+    const thumb = document.querySelector('.color-entry .thumb') as HTMLElement
+    thumb.click()
+    const close = document.querySelector('.anb-lb-close') as HTMLElement
+    const print = document.querySelector('.anb-lb-print') as HTMLElement
+    print.focus()
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
+    expect(document.activeElement).toBe(close)
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true })
+    )
+    expect(document.activeElement).toBe(print)
+    close.click()
+    expect(document.activeElement).toBe(thumb)
+  })
+})
