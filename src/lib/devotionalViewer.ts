@@ -134,8 +134,8 @@ function wrapDevotionalImages(root: ParentNode) {
       const img = node as HTMLImageElement
       const existing = img.closest('a')
       if (existing) {
-        if (!existing.target) existing.target = '_blank'
-        if (!existing.rel) existing.rel = 'noopener noreferrer'
+        existing.removeAttribute('target')
+        existing.classList.add('anb-devo-img-link')
         return
       }
       const src = img.getAttribute('src')
@@ -143,16 +143,80 @@ function wrapDevotionalImages(root: ParentNode) {
       const link = document.createElement('a')
       link.className = 'anb-devo-img-link'
       link.href = src
-      link.target = '_blank'
-      link.rel = 'noopener noreferrer'
       link.setAttribute('aria-label', `View ${img.alt || 'devotional page'} full size`)
       img.parentNode?.insertBefore(link, img)
       link.appendChild(img)
     })
 }
 
+// In-page lightbox (Justin, Dec 31, 2026): tapping a devotional image
+// opened the raw image with no way back, and the phone back button
+// minimized the whole site. The image now opens over the page with a
+// clear Close button; opening pushes a history entry so the phone back
+// button closes the image and returns to the page instead.
+let lightboxOpen = false
+function openDevotionalLightbox(src: string, alt: string) {
+  if (lightboxOpen) return
+  lightboxOpen = true
+  const overlay = document.createElement('div')
+  overlay.className = 'anb-devo-lightbox'
+  overlay.setAttribute('role', 'dialog')
+  overlay.setAttribute('aria-modal', 'true')
+  overlay.setAttribute('aria-label', alt || 'Devotional page full size')
+  overlay.style.cssText =
+    'position:fixed;inset:0;z-index:9999;background:rgba(8,18,38,.96);display:flex;flex-direction:column;align-items:center;padding:12px;box-sizing:border-box'
+  const close = document.createElement('button')
+  close.type = 'button'
+  close.className = 'anb-devo-lightbox-close'
+  close.textContent = '\u2190 Back to devotional'
+  close.style.cssText =
+    'align-self:flex-start;min-height:48px;padding:12px 20px;margin-bottom:12px;border:0;border-radius:999px;background:#fff;color:#102a4c;font-size:17px;font-weight:800;cursor:pointer'
+  const img = document.createElement('img')
+  img.src = src
+  img.alt = alt
+  img.style.cssText = 'max-width:100%;max-height:calc(100dvh - 96px);object-fit:contain'
+  overlay.append(close, img)
+  document.body.appendChild(overlay)
+  const prevOverflow = document.body.style.overflow
+  const prevFocus = document.activeElement as HTMLElement | null
+  document.body.style.overflow = 'hidden'
+  history.pushState({ anbDevoLightbox: true }, '')
+  const cleanup = () => {
+    overlay.remove()
+    document.body.style.overflow = prevOverflow
+    lightboxOpen = false
+    window.removeEventListener('popstate', onPop)
+    document.removeEventListener('keydown', onKey)
+    prevFocus?.focus?.()
+  }
+  const onPop = () => cleanup()
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') history.back()
+  }
+  window.addEventListener('popstate', onPop)
+  document.addEventListener('keydown', onKey)
+  close.addEventListener('click', () => history.back())
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) history.back()
+  })
+  close.focus()
+}
+function wireDevotionalLightbox(root: ParentNode) {
+  root.querySelectorAll('.anb-devo-img-link').forEach((node) => {
+    const link = node as HTMLAnchorElement
+    if (link.dataset.lightboxWired) return
+    link.dataset.lightboxWired = '1'
+    link.addEventListener('click', (e) => {
+      e.preventDefault()
+      const img = link.querySelector('img')
+      openDevotionalLightbox(link.href, img?.alt || '')
+    })
+  })
+}
+
 export function initDevotionalViewer(root: ParentNode, todayIso: string = todayInEasternTime()) {
   wrapDevotionalImages(root)
+  wireDevotionalLightbox(root)
   stripLegacyTodayLabels(root)
   wireDevotionalSections(root, todayIso)
   buildPastWeekDropdown(root)
