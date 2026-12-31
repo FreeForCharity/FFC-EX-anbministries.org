@@ -257,6 +257,48 @@ export default function NeedHelpPage() {
             , listed in the community resources below.
           </p>
           <section
+            aria-label="Food and local resources by city"
+            style={{
+              border: '2px solid #f2c94c',
+              borderRadius: 16,
+              padding: 20,
+              margin: '28px 0',
+              background: '#FFFFFF',
+              color: '#334155',
+            }}
+          >
+            <h2 style={{ marginTop: 0, color: '#002f52' }}>
+              Looking for food or local help near you?
+            </h2>
+            <p>
+              Pick your city — Greensboro, Winston-Salem, High Point or Stokesdale — and the kind of
+              help you need. These are local organizations you can call directly.
+            </p>
+            <p>
+              <Link
+                href="/community-resources/"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  minHeight: 48,
+                  background: '#004a82',
+                  color: '#fff',
+                  padding: '12px 22px',
+                  borderRadius: 999,
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                Food &amp; Local Resources →
+              </Link>
+            </p>
+            <p style={{ fontSize: 14, marginBottom: 0 }}>
+              We cannot promise aid from any listing. For utility or bill help, call NC 211 (dial
+              2-1-1). If you tell us what you need, we reply within 2 business days.
+            </p>
+          </section>
+          <section
             aria-label="Emergency help"
             style={{
               border: '2px solid #b91c1c',

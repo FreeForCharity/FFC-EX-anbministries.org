@@ -164,6 +164,12 @@ function withHomeUpdates(text: string) {
     .replace(/<a class="btn btn-white" href="[^"]*need-help[^"]*"[^>]*>Need Help<\/a>/, '')
     .replace(/<a[^>]*href="[^"]*need-help[^"]*"[^>]*>Need Help<\/a>/, '')
     .replace('>Our Story<', '>About<')
+    // Justin approved Dec 31, 2026: Help & Hope in the top menu before About
+    // (Visit / Watch / Listen / Devotionals / Help & Hope / About / Give).
+    .replace(
+      /(<a[^>]*href="[^"]*#\/our-story"[^>]*>About<\/a>)/,
+      `<a href="${basePath}/help-and-hope/">Help &amp; Hope</a>$1`
+    )
     .replace(
       /(<a[^>]*href="[^"]*#\/plan-your-visit"[^>]*>Visit<\/a>)/,
       `$1<a href="${basePath}/watch/">Watch</a><a href="${basePath}/listen/">Listen</a>`
@@ -415,6 +421,12 @@ export default function ChurchSite() {
                 <a href="mailto:anbmins@gmail.com?subject=Prayer%20Request">
                   Email a Prayer Request
                 </a>
+              </li>
+              <li>
+                <a href={`${basePath}/help-and-hope/`}>Help &amp; Hope</a>
+              </li>
+              <li>
+                <a href={`${basePath}/community-resources/`}>Community Resources</a>
               </li>
               <li>
                 <a href={`${basePath}/need-help/`}>Need Help</a>

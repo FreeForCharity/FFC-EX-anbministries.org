@@ -17,6 +17,14 @@ describe('Need Help page', () => {
       'href',
       expect.stringContaining('docs.google.com/forms')
     )
+    expect(
+      screen.getByRole('heading', { name: 'Looking for food or local help near you?' })
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Food & Local Resources/ })).toHaveAttribute(
+      'href',
+      '/community-resources'
+    )
+    expect(screen.getByText(/We cannot promise aid from any listing/)).toBeInTheDocument()
     expect(screen.getByText('NC 211')).toBeInTheDocument()
     expect(screen.getByText('Weaver House')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'A New Beginning home' })).toHaveAttribute('href', '/')
@@ -76,7 +84,7 @@ describe('Need Help page', () => {
 })
 
 describe('Need Help site header', () => {
-  it('renders the standard menu with 6 links and opens it from the Menu button', () => {
+  it('renders the standard menu with 7 links and opens it from the Menu button', () => {
     render(<NeedHelpPage />)
     const menuButton = screen.getByRole('button', { hidden: true })
     expect(menuButton).toHaveAttribute('aria-label', 'Menu')
@@ -88,6 +96,7 @@ describe('Need Help site header', () => {
       ['Watch', '/watch/'],
       ['Listen', '/listen/'],
       ['Devotionals', '/#/devotionals'],
+      ['Help & Hope', '/help-and-hope/'],
       ['About', '/#/our-story'],
       ['Give', '/#/give'],
     ])
