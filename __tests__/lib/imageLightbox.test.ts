@@ -38,3 +38,47 @@ describe('image lightbox (devotional + coloring, Dec 31 2026)', () => {
     expect(lightboxCss).toContain('max-height:10.2in')
   })
 })
+
+describe('image lightbox controls', () => {
+  beforeEach(() => {
+    document.head.innerHTML = ''
+    document.body.innerHTML =
+      '<article class="color-entry"><div class="thumb"><img src="/church-assets/coloring-matthew-11-28.png" alt="Coloring page"></div></article>' +
+      '<a class="anb-lb-open" href="/church-assets/coloring-luke-1-37.jpg">Open Full Size</a>'
+    window.history.pushState = jest.fn()
+    window.history.back = jest.fn()
+    window.print = jest.fn()
+  })
+
+  it('Back button closes and returns history', () => {
+    initImageLightbox(document)
+    ;(document.querySelector('.color-entry .thumb') as HTMLElement).click()
+    ;(document.querySelector('.anb-lb-close') as HTMLElement).click()
+    expect((document.querySelector('.anb-lightbox') as HTMLElement).hidden).toBe(true)
+    expect(window.history.back).toHaveBeenCalled()
+  })
+
+  it('Escape and backdrop close; print button prints', () => {
+    initImageLightbox(document)
+    const thumb = document.querySelector('.color-entry .thumb') as HTMLElement
+    thumb.click()
+    ;(document.querySelector('.anb-lb-print') as HTMLElement).click()
+    expect(window.print).toHaveBeenCalled()
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect((document.querySelector('.anb-lightbox') as HTMLElement).hidden).toBe(true)
+    thumb.click()
+    const overlay = document.querySelector('.anb-lightbox') as HTMLElement
+    overlay.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    expect(overlay.hidden).toBe(true)
+  })
+
+  it('anchor without img and keyboard Enter open viewer; re-init is safe', () => {
+    initImageLightbox(document)
+    initImageLightbox(document)
+    const anchor = document.querySelector('a.anb-lb-open') as HTMLElement
+    anchor.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    const overlay = document.querySelector('.anb-lightbox') as HTMLElement
+    expect(overlay.hidden).toBe(false)
+    expect(overlay.querySelector('img')?.getAttribute('src')).toContain('coloring-luke-1-37')
+  })
+})
