@@ -1,10 +1,10 @@
 'use client'
 
 // Triad city + help-type filter (Justin approved Dec 30, 2026: city and
-// surrounding area, county labels, Greensboro launch, honest NC 211 empty
-// states for Winston-Salem / High Point / Stokesdale until Administrator
-// verifies local listings there). No invented listings: every card below is
-// a listing already published on Need Help, checked December 18, 2026.
+// surrounding area, county labels; Triad listings approved Dec 31, 2026:
+// Winston-Salem 8, High Point 7, Stokesdale county-wide Guilford 3,
+// Administrator-verified December 31, 2026; Greensboro 13 checked
+// December 18, 2026). No invented listings and no guarantee of aid.
 // Statewide and Triad-wide cards appear under every city, after local cards.
 import Link from 'next/link'
 import { useState } from 'react'
@@ -13,12 +13,13 @@ type Area = 'greensboro' | 'winston-salem' | 'high-point' | 'stokesdale' | 'stat
 
 type Resource = {
   category: string
+  displayType?: string
   name: string
   detail: string
   phoneLabel: string
   phoneHref: string
-  websiteLabel: string
-  websiteHref: string
+  websiteLabel?: string
+  websiteHref?: string
   area: Area
   place: string
   type: string
@@ -296,6 +297,237 @@ const resources: Resource[] = [
     type: 'Housing & shelter',
     verifiedOn: 'December 18, 2026',
   },
+  {
+    category: 'BENEFITS / ECONOMIC HELP',
+    displayType: 'BENEFITS / ECONOMIC HELP',
+    name: 'Forsyth DSS',
+    detail: 'Medicaid and economic help. Call to confirm what you qualify for before you travel.',
+    phoneLabel: '336-703-3800',
+    phoneHref: 'tel:+13367033800',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Health & benefits',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'WIC / FAMILIES',
+    displayType: 'WIC / FAMILIES',
+    name: 'WIC',
+    detail:
+      'WIC help for families. Please call to confirm current details. Note: state directory entry dated February 14, 2025 — call to confirm.',
+    phoneLabel: '336-703-3336',
+    phoneHref: 'tel:+13367033336',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Food',
+    alsoTypes: ['Health & benefits'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'HOUSING / COORDINATED INTAKE',
+    displayType: 'HOUSING / COORDINATED INTAKE',
+    name: 'Coordinated Intake',
+    detail:
+      'Start here for coordinated housing intake in Winston-Salem. Please call to confirm. Publish note: city webpage number shown; call to confirm.',
+    phoneLabel: '336-721-9327',
+    phoneHref: 'tel:+13367219327',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Housing & shelter',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'RENT / UTILITIES / FOOD / MEDICINE',
+    displayType: 'RENT / UTILITIES / FOOD / MEDICINE',
+    name: 'Crisis Control',
+    detail:
+      'Rent, utilities, food, and prescription help may be available. Call to confirm eligibility — aid is not guaranteed.',
+    phoneLabel: '(336)724-7453',
+    phoneHref: 'tel:+13367247453',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth + Stokes counties',
+    type: 'Utilities & bills',
+    alsoTypes: ['Food', 'Housing & shelter', 'Health & benefits'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'FAMILY SHELTER',
+    displayType: 'FAMILY SHELTER',
+    name: 'Salvation Center Hope',
+    detail: 'Family shelter. This listing is not rent or utility funding.',
+    phoneLabel: '336-777-8611',
+    phoneHref: 'tel:+13367778611',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Housing & shelter',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'JOBS',
+    displayType: 'JOBS',
+    name: 'NCWorks Forsyth',
+    detail: 'Job search and career help in Forsyth County.',
+    phoneLabel: '336-464-0520',
+    phoneHref: 'tel:+13364640520',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Jobs, childcare & transport',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'SUPPORT',
+    displayType: 'SUPPORT',
+    name: 'Bridges Hope',
+    detail: 'Open Monday–Friday, 8:30 a.m.–4:30 p.m. If you are in danger, call 911.',
+    phoneLabel: '(336)776-3255',
+    phoneHref: 'tel:+13367763255',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Crisis & safety',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'SENIORS',
+    displayType: 'SENIORS',
+    name: 'Senior Services',
+    detail: 'Help and services for older adults in Forsyth County.',
+    phoneLabel: '336-724-2040',
+    phoneHref: 'tel:+13367242040',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Seniors & veterans',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'FOOD / POSSIBLE RENT + UTILITIES',
+    displayType: 'FOOD / POSSIBLE RENT + UTILITIES',
+    name: 'Open Door',
+    detail:
+      'Monthly food box and meals. Rent or utility help may be possible — please call to confirm; aid is not guaranteed.',
+    phoneLabel: '(336)885-0191',
+    phoneHref: 'tel:+13368850191',
+    area: 'high-point',
+    place: 'High Point · Guilford County area — ask about your home county',
+    type: 'Food',
+    alsoTypes: ['Utilities & bills', 'Housing & shelter'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'HOUSING / COORDINATED ENTRY',
+    displayType: 'HOUSING / COORDINATED ENTRY',
+    name: 'Guilford Coordinated Entry',
+    detail:
+      'Start here for coordinated housing entry. Some Tuesdays at the High Point library — call to confirm.',
+    phoneLabel: '336-641-6672',
+    phoneHref: 'tel:+13366416672',
+    area: 'high-point',
+    place: 'High Point · Guilford County',
+    type: 'Housing & shelter',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'BENEFITS / ENERGY / FOOD',
+    displayType: 'BENEFITS / ENERGY / FOOD',
+    name: 'Guilford DSS — High Point',
+    detail: 'LIEAP/CIP energy help, food help, and Medicaid. Call to confirm eligibility.',
+    phoneLabel: '336-641-3000',
+    phoneHref: 'tel:+13366413000',
+    area: 'high-point',
+    place: 'High Point · Guilford County · 325 E Russell',
+    type: 'Health & benefits',
+    alsoTypes: ['Food', 'Utilities & bills'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'JOBS',
+    displayType: 'JOBS',
+    name: 'NCWorks High Point',
+    detail: 'Job search and career help in High Point.',
+    phoneLabel: '(336)804-6451',
+    phoneHref: 'tel:+13368046451',
+    area: 'high-point',
+    place: 'High Point · Guilford County area',
+    type: 'Jobs, childcare & transport',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'CRISIS / FAMILY SERVICE',
+    displayType: 'CRISIS / FAMILY SERVICE',
+    name: 'Family Service',
+    detail:
+      'Crisis line (336)273-7273. Slane location: (336)889-6161. If you are in danger, call 911.',
+    phoneLabel: '(336)273-7273',
+    phoneHref: 'tel:+13362737273',
+    area: 'high-point',
+    place: 'High Point · Guilford County area',
+    type: 'Crisis & safety',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'WIC / FAMILIES',
+    displayType: 'WIC / FAMILIES',
+    name: 'WIC — High Point',
+    detail: 'WIC help for families in High Point. Please call to confirm current details.',
+    phoneLabel: '336-641-7571',
+    phoneHref: 'tel:+13366417571',
+    area: 'high-point',
+    place: 'High Point · Guilford County · 501 E Green',
+    type: 'Food',
+    alsoTypes: ['Health & benefits'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'SENIORS / MEALS',
+    displayType: 'SENIORS / MEALS',
+    name: 'Senior Resources — High Point',
+    detail: 'Meals and senior help for adults 60+. Call to confirm.',
+    phoneLabel: '336-884-6981',
+    phoneHref: 'tel:+13368846981',
+    area: 'high-point',
+    place: 'High Point · Guilford County area',
+    type: 'Seniors & veterans',
+    alsoTypes: ['Food'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'COUNTY BENEFITS',
+    displayType: 'COUNTY BENEFITS',
+    name: 'Guilford DSS',
+    detail:
+      'No verified Stokesdale-only listing yet. Stokesdale residents use Guilford County services — call to confirm.',
+    phoneLabel: '336-641-3000',
+    phoneHref: 'tel:+13366413000',
+    area: 'stokesdale',
+    place: 'Stokesdale · Guilford County (Stokesdale)',
+    type: 'Health & benefits',
+    alsoTypes: ['Food'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'WIC / FAMILIES',
+    displayType: 'WIC / FAMILIES',
+    name: 'WIC — Greensboro',
+    detail: 'WIC help for Stokesdale families through Guilford County. Please call to confirm.',
+    phoneLabel: '336-641-3214',
+    phoneHref: 'tel:+13366413214',
+    area: 'stokesdale',
+    place: 'Stokesdale · Guilford County (Stokesdale)',
+    type: 'Food',
+    alsoTypes: ['Health & benefits'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'HOUSING / COORDINATED ENTRY',
+    displayType: 'HOUSING / COORDINATED ENTRY',
+    name: 'Guilford Coordinated Entry',
+    detail: 'Start here for coordinated housing entry in Guilford County. Please call to confirm.',
+    phoneLabel: '336-641-6672',
+    phoneHref: 'tel:+13366416672',
+    area: 'stokesdale',
+    place: 'Stokesdale · Guilford County (Stokesdale)',
+    type: 'Housing & shelter',
+    verifiedOn: 'December 31, 2026',
+  },
 ]
 
 const cities: Array<{ id: Area | 'all'; label: string; county: string }> = [
@@ -558,7 +790,7 @@ export default function CommunityResourcesFilter() {
         <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 16 }}>
           {shown.map((r) => (
             <li
-              key={r.name}
+              key={`${r.area}-${r.name}-${r.place}`}
               style={{
                 background: '#FFFFFF',
                 color: '#334155',
@@ -577,7 +809,7 @@ export default function CommunityResourcesFilter() {
                   textTransform: 'uppercase',
                 }}
               >
-                {[r.type, ...(r.alsoTypes ?? [])].join(' · ')}
+                {r.displayType ?? [r.type, ...(r.alsoTypes ?? [])].join(' · ')}
               </p>
               <h3 style={{ margin: '0 0 6px', color: '#002f52' }}>{r.name}</h3>
               <p style={{ margin: '0 0 8px', fontWeight: 700 }}>{r.place}</p>
@@ -594,19 +826,21 @@ export default function CommunityResourcesFilter() {
                 >
                   {r.phoneLabel}
                 </a>
-                <a
-                  href={r.websiteHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontWeight: 700,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    minHeight: 44,
-                  }}
-                >
-                  {r.websiteLabel}
-                </a>
+                {r.websiteHref && r.websiteLabel && (
+                  <a
+                    href={r.websiteHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      fontWeight: 700,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      minHeight: 44,
+                    }}
+                  >
+                    {r.websiteLabel}
+                  </a>
+                )}
               </p>
               <p style={{ margin: '8px 0 0', fontSize: 14 }}>Verified on: {r.verifiedOn}</p>
             </li>

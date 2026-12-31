@@ -14,13 +14,13 @@ describe('Community Resources page', () => {
     ).toBeInTheDocument()
     expect(screen.getAllByText('Guilford County').length).toBeGreaterThan(0)
     expect(
-      screen.getByRole('button', { name: /Winston-Salem & surrounding area \(0\)/ })
+      screen.getByRole('button', { name: /Winston-Salem & surrounding area \(8\)/ })
     ).toBeInTheDocument()
     expect(screen.getByText('Forsyth County')).toBeInTheDocument()
     expect(
-      screen.getByRole('button', { name: /High Point & surrounding area \(0\)/ })
+      screen.getByRole('button', { name: /High Point & surrounding area \(7\)/ })
     ).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Stokesdale & nearby \(0\)/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Stokesdale & nearby \(3\)/ })).toBeInTheDocument()
   })
 
   it('shows Greensboro listings with county and Verified on date, plus crisis bar', () => {
@@ -42,21 +42,29 @@ describe('Community Resources page', () => {
     expect(screen.queryByText('Weaver House')).not.toBeInTheDocument()
   })
 
-  it('shows NC 211 empty state for Winston-Salem and High Point, with statewide help', () => {
+  it('shows approved Winston-Salem, High Point, and Stokesdale listings', () => {
     render(<CommunityResourcesPage />)
     fireEvent.click(screen.getByRole('button', { name: /Winston-Salem & surrounding area/ }))
-    expect(screen.getByText('No verified listings here yet.')).toBeInTheDocument()
-    expect(screen.getByText(/in Winston-Salem yet/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Call NC 211' })).toHaveAttribute('href', 'tel:211')
+    expect(screen.getByText('Forsyth DSS')).toBeInTheDocument()
+    expect(screen.getByText('Crisis Control')).toBeInTheDocument()
+    expect(screen.getAllByText('Verified on: December 31, 2026').length).toBeGreaterThan(0)
     expect(screen.queryByText('Weaver House')).not.toBeInTheDocument()
     expect(screen.getByText('NC 211')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /High Point & surrounding area/ }))
-    expect(screen.getByText(/in High Point yet/)).toBeInTheDocument()
+    expect(screen.getByText('Open Door')).toBeInTheDocument()
+    expect(screen.getByText('Guilford DSS — High Point')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Stokesdale & nearby/ }))
+    expect(screen.getByText('WIC — Greensboro')).toBeInTheDocument()
+    expect(screen.getAllByText(/Guilford County \(Stokesdale\)/).length).toBeGreaterThan(0)
+  })
+
+  it('shows NC 211 empty state for an unfilled help type in a city', () => {
+    render(<CommunityResourcesPage />)
+    fireEvent.click(screen.getByRole('button', { name: /Stokesdale & nearby/ }))
     fireEvent.click(screen.getByRole('button', { name: 'Seniors & veterans' }))
-    expect(screen.getByText(/in High Point yet/)).toBeInTheDocument()
-    expect(
-      screen.queryByText(/Statewide help that serves your city is listed below/)
-    ).not.toBeInTheDocument()
+    expect(screen.getByText('No verified listings here yet.')).toBeInTheDocument()
+    expect(screen.getByText(/in Stokesdale yet/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Call NC 211' })).toHaveAttribute('href', 'tel:211')
   })
 
   it('makes no utility or guaranteed-aid promise', () => {
