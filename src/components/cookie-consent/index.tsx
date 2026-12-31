@@ -543,11 +543,18 @@ export default function CookieConsent() {
         window.dataLayer.push({ marketing_consent: 'denied' })
       }
     }
+    const onOpenPreferences = () => {
+      setShowBanner(true)
+      setShowPreferences(true)
+      loadPreferencesFromLocalStorage(false)
+    }
+    window.addEventListener('anb:open-cookie-preferences', onOpenPreferences)
     const unsubscribe = subscribeSaleShareOptOut(onSaleShareOptOut)
 
     // Cleanup function to remove the window method
     return () => {
       delete window.openCookiePreferences
+      window.removeEventListener('anb:open-cookie-preferences', onOpenPreferences)
       unsubscribe()
     }
   }, [loadPreferencesFromLocalStorage, expireAdvertisingCookies])
@@ -649,7 +656,7 @@ export default function CookieConsent() {
   if (showPreferences) {
     return (
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+        className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4"
         role="dialog"
         aria-modal="true"
         aria-labelledby="cookie-preferences-title"
@@ -790,7 +797,7 @@ export default function CookieConsent() {
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-50 max-h-[85vh] overflow-y-auto bg-white border-t-2 border-gray-200 shadow-2xl"
+      className="fixed bottom-0 left-0 right-0 z-[60] max-h-[85vh] overflow-y-auto bg-white border-t-2 border-gray-200 shadow-2xl"
       role="region"
       aria-label="Cookie consent notice"
     >

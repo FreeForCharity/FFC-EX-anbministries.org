@@ -286,7 +286,7 @@ function withCurrentColoringPage(text: string) {
 }
 
 const directionsUrl =
-  'https://www.google.com/maps/search/?api=1&query=9259+US-158,+Stokesdale,+NC+27357'
+  'https://www.google.com/maps/dir/?api=1&destination=9259+US-158%2C+Stokesdale%2C+NC+27357'
 const accessibilityCss = `
 .anb-footer{background:#111827;color:#fff;padding:2rem 1rem;font-family:inherit}
 .anb-footer .anb-links a{justify-content:flex-start;padding:.5rem 0}

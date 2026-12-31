@@ -67,6 +67,7 @@ export default function BeginningStepsPage() {
         <p>
           <Link
             href="/need-help/"
+            data-analytics-event="message_click"
             style={{ display: 'inline-block', padding: '14px 22px', minHeight: 48 }}
           >
             Message Us

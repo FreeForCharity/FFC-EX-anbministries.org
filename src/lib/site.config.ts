@@ -237,7 +237,7 @@ export const siteConfig: SiteConfig = {
       label: 'Main Address',
       lines: ['9259 US-158, Stokesdale, NC 27357'],
       mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=9259%20US-158%2C%20Stokesdale%2C%20NC%2027357',
+        'https://www.google.com/maps/dir/?api=1&destination=9259+US-158%2C+Stokesdale%2C+NC+27357',
     },
   ],
   taxStatusLabel: 'a US 501c3 Non Profit',
