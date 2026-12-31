@@ -16,7 +16,7 @@ export const lightboxCss = `
 .color-entry .thumb img,.color-img{width:100%;max-width:100%;height:auto;display:block;box-sizing:border-box}
 @media print{
   @page{size:letter portrait;margin:.4in}
-  body.anb-printing-image>*{display:none!important}
+  body.anb-printing-image{padding:0!important;margin:0!important}body.anb-printing-image>*{display:none!important}
   body.anb-printing-image .anb-lightbox{display:block!important;position:static;background:#fff;padding:0}
   body.anb-printing-image .anb-lightbox-bar{display:none!important}
   body.anb-printing-image .anb-lightbox img{width:7.7in;max-width:7.7in;height:auto;max-height:10.2in;object-fit:contain;margin:0 auto;display:block;border-radius:0}
@@ -24,7 +24,7 @@ export const lightboxCss = `
 `
 
 const SELECTOR =
-  'a.anb-devo-img-link, [data-week-panel] .day-card a, .color-entry .thumb, .color-frame, a.anb-lb-open'
+  'a.anb-devo-img-link, [data-week-panel] .day-card a, .color-entry .thumb, .color-frame, .anb-lb-open'
 
 let openState: { overlay: HTMLElement; pushed: boolean } | null = null
 
