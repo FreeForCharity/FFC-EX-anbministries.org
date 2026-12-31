@@ -68,8 +68,12 @@ describe('website ideas preview pages', () => {
   it('renders Community Resources with NC 211 and no invented listings', () => {
     render(<CommunityResourcesPage />)
     expect(screen.getByRole('heading', { name: 'Community Resources' })).toBeInTheDocument()
-    expect(screen.getByText(/Verified listings are being prepared/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: '1-888-892-1162' })).toHaveAttribute(
+    expect(
+      screen.getByRole('button', { name: /Greensboro & surrounding area/ })
+    ).toBeInTheDocument()
+    expect(screen.getAllByText(/Verified on: December 18, 2026/).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: '1-888-892-1162' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: '1-888-892-1162' })[0]).toHaveAttribute(
       'href',
       'tel:+18888921162'
     )
