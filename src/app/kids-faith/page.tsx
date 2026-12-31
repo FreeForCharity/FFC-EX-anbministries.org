@@ -24,7 +24,7 @@ const PAGE2 = '/church-assets/kids-book-psalm-150-6-page2.svg'
 const kidsCss = `
 .anb-kids{max-width:980px;margin:0 auto;padding:28px 18px 90px;color:#16233f;line-height:1.65}
 .anb-kids-hero{background:linear-gradient(135deg,#00679c,#0077b6);color:#fff;border-radius:24px;padding:34px 28px;border-bottom:6px solid #e8c594}
-.anb-kids-eyebrow{letter-spacing:.16em;color:#e8c594;font-weight:700;font-size:13px;text-transform:uppercase}
+.anb-kids-eyebrow{letter-spacing:.16em;color:#ffffff;font-weight:700;font-size:13px;text-transform:uppercase}
 .anb-kids h1{font-size:44px;line-height:1.05;margin:8px 0}
 .anb-kids h2{font-size:32px;line-height:1.15;margin:0 0 10px;color:#0d1b3e}
 .anb-kids h3{font-size:24px;margin:0 0 8px;color:#0d1b3e}
