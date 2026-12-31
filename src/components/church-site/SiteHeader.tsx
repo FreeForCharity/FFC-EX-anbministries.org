@@ -38,8 +38,8 @@ const headerCss = `
 .anb-site-nav-links a.anb-site-mobile-give-link{display:none !important}
 .anb-site-btn-give{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 16px;min-height:48px;border:1px solid transparent;cursor:pointer;font-size:14px;text-align:center;background:linear-gradient(135deg,#0077B6,#004A82);color:#FFFFFF;box-shadow:0 8px 20px rgba(0,119,182,.28);flex:0 0 auto}
 .anb-site-nav a:focus-visible,.anb-site-nav button:focus-visible,.anb-site-quick-bar a:focus-visible{outline:3px solid #00A3E8;outline-offset:2px}
-.anb-site-quick-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;padding:.5rem max(.5rem,env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.35);background:#111827}
-.anb-site-quick-bar a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1rem;border-radius:.5rem;font-weight:700;text-decoration:none;background:#FFFFFF;color:#111827;text-align:center}
+.anb-site-quick-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;padding:.4rem max(.4rem,env(safe-area-inset-left)) calc(.4rem + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.35);background:#111827}
+.anb-site-quick-bar a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:.5rem .25rem;border-radius:.5rem;font-weight:700;font-size:.9rem;line-height:1.2;text-decoration:none;background:#FFFFFF;color:#111827;text-align:center}
 .anb-site-quick-bar a:first-child{background:#EFE3AF}
 @media (prefers-color-scheme:dark){
 .anb-site-nav{background:rgba(11,30,51,.96);border-bottom-color:#1E3D5A;color:#EFF6FD}
@@ -72,7 +72,6 @@ const headerCss = `
 .anb-site-logo-loc{display:none}
 .anb-site-menu-btn{padding:9px 11px !important}
 .anb-site-btn-give{padding:9px 13px !important}
-.anb-site-quick-bar a{padding:.75rem .25rem;font-size:.9rem}
 }
 `
 
@@ -83,7 +82,7 @@ export default function SiteHeader() {
     // Keep page content (including the footer) clear of the fixed
     // quick-contact bar, matching ChurchSite.tsx.
     const previousPaddingBottom = document.body.style.paddingBottom
-    document.body.style.paddingBottom = '84px'
+    document.body.style.paddingBottom = '72px'
     return () => {
       document.body.style.paddingBottom = previousPaddingBottom
     }

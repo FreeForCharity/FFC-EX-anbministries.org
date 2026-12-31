@@ -16,11 +16,11 @@ const sectionHtml = `
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
     <figure class="card" style="margin:0">
       <img src="${assetPath('/church-assets/entrance-preview.jpg')}" alt="The covered entrance of A New Beginning Triad Church of Faith, with white double doors and a brick walkway." loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block" />
-      <figcaption><h3>Come in here</h3><p>The covered entrance with the white double doors is where to come in. We will be glad to see you.</p></figcaption>
+      <figcaption style="margin-top:16px"><h3>Come in here</h3><p>The covered entrance with the white double doors is where to come in. We will be glad to see you.</p></figcaption>
     </figure>
     <figure class="card" style="margin:0">
       <img src="${assetPath('/church-assets/parking-preview.jpg')}" alt="Parking on the grass and gravel beside the church building." loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block" />
-      <figcaption><h3>Parking by the building</h3><p>Parking is on the grass and gravel beside the building, close to the entrance. Photo taken at our Christmas party, December 2026 — a Sunday morning is usually quieter than this.</p></figcaption>
+      <figcaption style="margin-top:16px"><h3>Parking by the building</h3><p>Parking is on the grass and gravel beside the building, close to the entrance. Photo taken at our Christmas party, December 2026 — a Sunday morning is usually quieter than this.</p></figcaption>
     </figure>
   </div>
   <p style="margin-top:20px">Pastors James &amp; Lorraine Frazier invite you to join us. Come as you are — there is a place for you here. We walk by faith, not by sight (2 Corinthians 5:7).</p>
