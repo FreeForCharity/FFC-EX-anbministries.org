@@ -151,7 +151,8 @@ describe('devotional TODAY logic', () => {
     ])
     document.querySelectorAll('img').forEach((img) => {
       expect(img.closest('a')).not.toBeNull()
-      expect(img.closest('a')?.getAttribute('target')).toBe('_blank')
+      // Dec 31, 2026: in-page viewer, no new-tab trap
+      expect(img.closest('a')?.getAttribute('target')).toBeNull()
     })
   })
 })
