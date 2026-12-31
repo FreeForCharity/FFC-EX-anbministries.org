@@ -1,100 +1,192 @@
-// PROPOSED — preview only, parents approve wording before live. A3 Kids Faith.
-// Social matching story page: story/verse match this week's coloring page
-// (Psalm 150:6, Jonah — Dec 27, 2026 teaching "Time to Praise God").
-// Parent-facing only. NO forms, NO chat, NO child data collected.
+// Kids Faith 2-page book (Justin approved live Dec 31, 2026).
+// Exact B template: lighter devotional blue, purposeful white outline frame
+// with thin gold edge around the logo on page 1 — same outline every Sunday
+// (standard: kids-book-standard/TEMPLATE-SPEC.md). Story, tie line, and
+// coloring image match: Praise the Lord, Psalm 150:6 (Dec 27, 2026 teaching
+// "Time to Praise God"). Parent-facing only. NO forms, NO chat, NO child data.
 import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
 import ImageLightboxInit from '@/components/ImageLightboxInit'
+import KidsPastWeeks from '@/components/KidsPastWeeks'
 import { assetPath } from '@/lib/assetPath'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata = pageMetadata({
   title: 'Kids Faith Corner',
   description:
-    'For parents and grandparents to share: a weekly coloring page, Bible story, verse and simple prayer from A New Beginning Triad Church of Faith.',
+    'For parents and grandparents to share: a weekly 2-page Kids Book with a Bible story, verse, simple prayer, and coloring page from A New Beginning Triad Church of Faith.',
   path: '/kids-faith',
 })
+
+const PAGE1 = '/church-assets/kids-book-psalm-150-6-page1.svg'
+const PAGE2 = '/church-assets/kids-book-psalm-150-6-page2.svg'
+
+const kidsCss = `
+.anb-kids{max-width:980px;margin:0 auto;padding:28px 18px 90px;color:#16233f;line-height:1.65}
+.anb-kids-hero{background:linear-gradient(135deg,#00679c,#0077b6);color:#fff;border-radius:24px;padding:34px 28px;border-bottom:6px solid #e8c594}
+.anb-kids-eyebrow{letter-spacing:.16em;color:#ffffff;font-weight:700;font-size:13px;text-transform:uppercase}
+.anb-kids h1{font-size:44px;line-height:1.05;margin:8px 0}
+.anb-kids h2{font-size:32px;line-height:1.15;margin:0 0 10px;color:#0d1b3e}
+.anb-kids h3{font-size:24px;margin:0 0 8px;color:#0d1b3e}
+.anb-kids p{font-size:19px;margin:0 0 16px}
+.anb-kids-hero p{color:#ffffff;max-width:720px}
+.anb-kids-card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 8px 28px rgba(13,27,62,.09);border-top:6px solid #e8c594;margin-top:22px}
+.anb-kids-card.blue{border-top-color:#0095d8}
+.anb-kids-label{font-size:12px;letter-spacing:.15em;font-weight:800;color:#8a5f14;text-transform:uppercase}
+.anb-kids-book{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.anb-kids-book figure{margin:0}
+.anb-kids-book img{width:100%;height:auto;display:block;border:1px solid #e5dcc8;border-radius:14px;background:#fff}
+.anb-kids-book figcaption{font-weight:700;font-size:14px;text-align:center;padding:8px;color:#00679c}
+.anb-kids-btn{display:inline-block;background:#004a82;color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:999px;margin:6px 6px 0 0;min-height:48px}
+.anb-kids-btn.gold{background:#e8c594;color:#0d1b3e}
+.anb-kids-btn.blue{background:#0077b6}
+.anb-kids-verse{background:#fff7e6;border-left:6px solid #e8c594;border-radius:14px;padding:18px 20px;font-size:22px}
+.anb-kids-question{background:#eaf3ff;border-radius:14px;padding:16px 18px;font-size:19px}
+.anb-kids-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.anb-kids-small{font-size:16px;color:#4b5872}
+@media(max-width:700px){.anb-kids-book,.anb-kids-grid{grid-template-columns:1fr}.anb-kids h1{font-size:36px}.anb-kids-card{padding:22px}.anb-kids p{font-size:18px}.anb-kids-btn{display:block;text-align:center;margin:10px 0 0}}
+`
 
 export default function KidsFaithPage() {
   return (
     <>
       <SiteHeader />
       <ImageLightboxInit />
-      <main
-        id="main-content"
-        style={{ maxWidth: 820, margin: '0 auto', padding: '2rem 1rem 4rem' }}
-      >
-        <h1>Kids Faith Corner</h1>
-        <p>
-          <strong>Pastors James &amp; Lorraine Frazier</strong>
-        </p>
-        <p>
-          Welcome, families! This page is for parents, grandparents, and caregivers to share with
-          the children in their lives — a coloring page, a Bible story, and a simple prayer each
-          week. Sit together, read together, and talk about what God is saying.
-        </p>
-        <h2>This Week’s Coloring Page</h2>
-        {/* Verify image renders inline phone + desktop at build. */}
-        <img
-          src={assetPath('/coloring_psalm-150-6.jpg')}
-          alt="Coloring page: Let every thing that hath breath praise the LORD — Psalm 150:6"
-          className="anb-lb-open"
-          style={{ width: '100%', maxWidth: 640, height: 'auto', display: 'block' }}
-        />
-        <p style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          <a href={assetPath('/coloring_psalm-150-6.jpg')} download="coloring-psalm-150-6.jpg">
-            ⬇ Download &amp; Print
-          </a>
-          <a href={assetPath('/coloring_psalm-150-6.jpg')} className="anb-lb-open">
-            Open Full Size →
-          </a>
-        </p>
-        <p>
-          Tap the picture to see it full size. Print it, color it, and put it where your family can
-          see it all week. Ask your child: “What is one reason we can praise God today?”
-        </p>
-        <h2>Bible Story of the Week: Jonah and the Big Fish</h2>
-        <p>
-          God asked Jonah to go and tell people about Him, but Jonah ran the other way. A big storm
-          came, and a big fish swallowed Jonah. Inside the fish, Jonah prayed and thanked God — even
-          before he was out. Then God had the fish spit Jonah out on dry land, and Jonah obeyed God.
-        </p>
-        <p>
-          The lesson: God hears us when we pray, even in hard places. We can thank Him before
-          everything looks right.
-        </p>
-        <p>
-          <strong>Verse to remember:</strong> “Let every thing that hath breath praise the LORD.
-          Praise ye the LORD.” — Psalm 150:6
-        </p>
-        <p>
-          Ask your child: “When can we praise God — only when things are good, or also when things
-          are hard?”
-        </p>
-        <h2>God Loves You</h2>
-        <p>
-          God made you, God loves you, and God hears you when you pray. You don’t have to carry hard
-          things alone — you can talk to God, and you can talk to the grown-ups who love you.
-        </p>
-        <h2>How to Pray</h2>
-        <p>
-          <em>
-            “Dear God, thank You for loving me. Thank You for my family. Help me to be kind, to
-            listen, and to trust You every day. In Jesus’ name, Amen.”
-          </em>
-        </p>
-        <p>
-          Parents: there is no perfect way to pray with your child. Short and honest is wonderful.
-        </p>
-        <h2>Visit With Your Family</h2>
-        <p>
-          Sunday service 10:45 a.m. · Tuesday prayer and teaching 11 a.m.
-          <br /> A New Beginning Triad Church of Faith, 9259 US-158, Stokesdale, NC
-        </p>
-        <p>
-          <Link href="/visit/">Plan your visit</Link>
-        </p>
-        <p>Be blessed, Pastors James &amp; Lorraine Frazier</p>
+      <style>{kidsCss}</style>
+      <main id="main-content" className="anb-kids">
+        <section className="anb-kids-hero">
+          <div className="anb-kids-eyebrow">Welcome, families!</div>
+          <h1>Kids Faith Corner</h1>
+          <p>
+            <strong>Pastors James &amp; Lorraine Frazier</strong>
+          </p>
+          <p>
+            A Bible story, a verse, a simple prayer, and a coloring page each week — for parents,
+            grandparents, and caregivers to share together.
+          </p>
+        </section>
+
+        <section className="anb-kids-card">
+          <div className="anb-kids-label">This week</div>
+          <h2>This Week’s Kids Book — Story and Coloring Page</h2>
+          <p>
+            <strong>Praise the Lord! — Psalm 150:6</strong>
+            <br />
+            Page 1 is the story to read together. Page 2 is the coloring page to print.
+          </p>
+          <div className="anb-kids-book">
+            <figure>
+              <img
+                src={assetPath(PAGE1)}
+                alt="Page 1: Praise the Lord story, verse, and prayer — Psalm 150:6"
+                className="anb-lb-open"
+                width={1275}
+                height={1650}
+              />
+              <figcaption>PAGE 1 • READ TOGETHER</figcaption>
+            </figure>
+            <figure>
+              <img
+                src={assetPath(PAGE2)}
+                alt="Page 2: Praise the Lord coloring page, Psalm 150:6"
+                className="anb-lb-open"
+                width={1275}
+                height={1650}
+              />
+              <figcaption>PAGE 2 • COLORING</figcaption>
+            </figure>
+          </div>
+          <p>
+            <a className="anb-kids-btn anb-lb-open" href={assetPath(PAGE1)}>
+              Read Page 1
+            </a>
+            <a className="anb-kids-btn blue anb-lb-open" href={assetPath(PAGE2)}>
+              Coloring Page
+            </a>
+            <Link className="anb-kids-btn gold" href="/kids-faith/print-book/">
+              ⬇ Download / Print Book
+            </Link>
+          </p>
+          <p className="anb-kids-small">
+            Tap either page to view it full-size, with Download and Print in the viewer. Download /
+            Print Book gives both pages together, letter size. Now let’s color the children praising
+            the Lord together on the next page.
+          </p>
+          <div className="anb-kids-question">
+            <strong>Ask your child:</strong> “What is one reason we can praise God today?”
+          </div>
+        </section>
+
+        <div className="anb-kids-grid">
+          <section className="anb-kids-card">
+            <div className="anb-kids-label">Read it here too</div>
+            <h3>Praise the Lord!</h3>
+            <p>Psalm 150 tells us to praise God with music and glad hearts.</p>
+            <p>
+              We can praise Him with a trumpet, with a tambourine, and with our voices. We can lift
+              our hands and thank Him.
+            </p>
+            <p>Everything that breathes can praise the Lord — children can praise Him too!</p>
+            <div className="anb-kids-question">
+              <strong>The lesson:</strong> God loves to hear His children praise Him.
+            </div>
+          </section>
+
+          <section className="anb-kids-card blue">
+            <div className="anb-kids-label">Verse to remember</div>
+            <h3>Psalm 150:6</h3>
+            <div className="anb-kids-verse">
+              “Let every thing that hath breath praise the LORD. Praise ye the LORD.”
+            </div>
+            <p style={{ marginTop: 16 }}>
+              <strong>Ask your child:</strong> “What is one way you can praise God today?”
+            </p>
+          </section>
+
+          <section className="anb-kids-card">
+            <div className="anb-kids-label">God loves you</div>
+            <h3>You are not alone</h3>
+            <p>God made you, God loves you, and God hears you when you pray.</p>
+            <p>
+              You don’t have to carry hard things alone — you can talk to God, and you can talk to
+              the grown-ups who love you.
+            </p>
+          </section>
+
+          <section className="anb-kids-card blue">
+            <div className="anb-kids-label">How to pray</div>
+            <h3>A simple prayer together</h3>
+            <div className="anb-kids-verse">
+              “Dear God, thank You for loving me. I praise You with my voice and my whole heart.
+              Help me to thank You every day. In Jesus’ name, Amen.”
+            </div>
+            <p className="anb-kids-small" style={{ marginTop: 14 }}>
+              Parents: short and honest is wonderful. Let them hear you thank God, and let them add
+              their own words.
+            </p>
+          </section>
+        </div>
+
+        <KidsPastWeeks />
+
+        <section className="anb-kids-card">
+          <div className="anb-kids-label">Visit with your family</div>
+          <h2>Sundays 10:45 a.m.</h2>
+          <p>
+            Tuesday prayer and teaching: 11 a.m.
+            <br />A New Beginning Triad Church of Faith, 9259 US-158, Stokesdale, NC
+          </p>
+          <p>
+            <Link className="anb-kids-btn" href="/visit/">
+              Plan your visit
+            </Link>
+          </p>
+          <p style={{ marginTop: 18 }}>
+            Be blessed,
+            <br />
+            <strong>Pastors James &amp; Lorraine Frazier</strong>
+          </p>
+        </section>
       </main>
     </>
   )
