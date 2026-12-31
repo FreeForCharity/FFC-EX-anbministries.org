@@ -58,9 +58,9 @@ body {
  */
 :where(p, td, dd, figcaption, blockquote, address)
   a:not([class*='btn']):not(.explore-card):not(.anb-devo-img-link),
-a[href^='tel:']:not([class*='btn']),
-a[href^='sms:']:not([class*='btn']),
-a[href^='mailto:']:not([class*='btn']) {
+a[href^='tel:']:not([class*='btn']):not(.anb-sticky a):not(.anb-site-quick-bar a),
+a[href^='sms:']:not([class*='btn']):not(.anb-sticky a):not(.anb-site-quick-bar a),
+a[href^='mailto:']:not([class*='btn']):not(.anb-sticky a):not(.anb-site-quick-bar a) {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;

@@ -20,7 +20,8 @@ const churchSite = fs.readFileSync(
 describe('obvious-clickable link standard', () => {
   it('underlines prose links and contact links sitewide', () => {
     expect(globalsCss).toContain(':where(p, td, dd, figcaption, blockquote, address)')
-    expect(globalsCss).toContain("a[href^='tel:']:not([class*='btn'])")
+    expect(globalsCss).toContain("a[href^='tel:']:not([class*='btn']):not(.anb-sticky a)")
+    expect(globalsCss).toContain(':not(.anb-site-quick-bar a)')
     expect(globalsCss).toContain("a[href^='sms:']:not([class*='btn'])")
     expect(globalsCss).toContain("a[href^='mailto:']:not([class*='btn'])")
     expect(globalsCss).toContain('text-decoration: underline')
