@@ -4,6 +4,7 @@
 // Parent-facing only. NO forms, NO chat, NO child data collected.
 import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
+import ImageLightboxInit from '@/components/ImageLightboxInit'
 import { assetPath } from '@/lib/assetPath'
 import { pageMetadata } from '@/lib/pageMetadata'
 
@@ -18,6 +19,7 @@ export default function KidsFaithPage() {
   return (
     <>
       <SiteHeader />
+      <ImageLightboxInit />
       <main
         id="main-content"
         style={{ maxWidth: 820, margin: '0 auto', padding: '2rem 1rem 4rem' }}
@@ -36,11 +38,20 @@ export default function KidsFaithPage() {
         <img
           src={assetPath('/coloring_psalm-150-6.jpg')}
           alt="Coloring page: Let every thing that hath breath praise the LORD — Psalm 150:6"
-          style={{ width: '100%', maxWidth: 640 }}
+          className="anb-lb-open"
+          style={{ width: '100%', maxWidth: 640, height: 'auto', display: 'block' }}
         />
+        <p style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <a href={assetPath('/coloring_psalm-150-6.jpg')} download="coloring-psalm-150-6.jpg">
+            ⬇ Download &amp; Print
+          </a>
+          <a href={assetPath('/coloring_psalm-150-6.jpg')} className="anb-lb-open">
+            Open Full Size →
+          </a>
+        </p>
         <p>
-          Print it, color it, and put it where your family can see it all week. Ask your child:
-          “What is one reason we can praise God today?”
+          Tap the picture to see it full size. Print it, color it, and put it where your family can
+          see it all week. Ask your child: “What is one reason we can praise God today?”
         </p>
         <h2>Bible Story of the Week: Jonah and the Big Fish</h2>
         <p>
