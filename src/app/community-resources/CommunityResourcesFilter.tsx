@@ -313,7 +313,8 @@ const resources: Resource[] = [
     category: 'WIC / FAMILIES',
     displayType: 'WIC / FAMILIES',
     name: 'WIC',
-    detail: 'WIC help for families. Please call to confirm current details. Note: state directory entry dated February 14, 2025 — call to confirm.',
+    detail:
+      'WIC help for families. Please call to confirm current details. Note: state directory entry dated February 14, 2025 — call to confirm.',
     phoneLabel: '336-703-3336',
     phoneHref: 'tel:+13367033336',
     area: 'winston-salem',
@@ -326,7 +327,8 @@ const resources: Resource[] = [
     category: 'HOUSING / COORDINATED INTAKE',
     displayType: 'HOUSING / COORDINATED INTAKE',
     name: 'Coordinated Intake',
-    detail: 'Start here for coordinated housing intake in Winston-Salem. Please call to confirm. Publish note: city webpage number shown; call to confirm.',
+    detail:
+      'Start here for coordinated housing intake in Winston-Salem. Please call to confirm. Publish note: city webpage number shown; call to confirm.',
     phoneLabel: '336-721-9327',
     phoneHref: 'tel:+13367219327',
     area: 'winston-salem',
@@ -338,7 +340,8 @@ const resources: Resource[] = [
     category: 'RENT / UTILITIES / FOOD / MEDICINE',
     displayType: 'RENT / UTILITIES / FOOD / MEDICINE',
     name: 'Crisis Control',
-    detail: 'Rent, utilities, food, and prescription help may be available. Call to confirm eligibility — aid is not guaranteed.',
+    detail:
+      'Rent, utilities, food, and prescription help may be available. Call to confirm eligibility — aid is not guaranteed.',
     phoneLabel: '(336)724-7453',
     phoneHref: 'tel:+13367247453',
     area: 'winston-salem',
@@ -399,7 +402,8 @@ const resources: Resource[] = [
     category: 'FOOD / POSSIBLE RENT + UTILITIES',
     displayType: 'FOOD / POSSIBLE RENT + UTILITIES',
     name: 'Open Door',
-    detail: 'Monthly food box and meals. Rent or utility help may be possible — please call to confirm; aid is not guaranteed.',
+    detail:
+      'Monthly food box and meals. Rent or utility help may be possible — please call to confirm; aid is not guaranteed.',
     phoneLabel: '(336)885-0191',
     phoneHref: 'tel:+13368850191',
     area: 'high-point',
@@ -412,7 +416,8 @@ const resources: Resource[] = [
     category: 'HOUSING / COORDINATED ENTRY',
     displayType: 'HOUSING / COORDINATED ENTRY',
     name: 'Guilford Coordinated Entry',
-    detail: 'Start here for coordinated housing entry. Some Tuesdays at the High Point library — call to confirm.',
+    detail:
+      'Start here for coordinated housing entry. Some Tuesdays at the High Point library — call to confirm.',
     phoneLabel: '336-641-6672',
     phoneHref: 'tel:+13366416672',
     area: 'high-point',
@@ -449,7 +454,8 @@ const resources: Resource[] = [
     category: 'CRISIS / FAMILY SERVICE',
     displayType: 'CRISIS / FAMILY SERVICE',
     name: 'Family Service',
-    detail: 'Crisis line (336)273-7273. Slane location: (336)889-6161. If you are in danger, call 911.',
+    detail:
+      'Crisis line (336)273-7273. Slane location: (336)889-6161. If you are in danger, call 911.',
     phoneLabel: '(336)273-7273',
     phoneHref: 'tel:+13362737273',
     area: 'high-point',
@@ -487,7 +493,8 @@ const resources: Resource[] = [
     category: 'COUNTY BENEFITS',
     displayType: 'COUNTY BENEFITS',
     name: 'Guilford DSS',
-    detail: 'No verified Stokesdale-only listing yet. Stokesdale residents use Guilford County services — call to confirm.',
+    detail:
+      'No verified Stokesdale-only listing yet. Stokesdale residents use Guilford County services — call to confirm.',
     phoneLabel: '336-641-3000',
     phoneHref: 'tel:+13366413000',
     area: 'stokesdale',
