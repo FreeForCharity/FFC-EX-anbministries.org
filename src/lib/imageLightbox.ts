@@ -25,15 +25,16 @@ export const lightboxCss = `
 
 const SELECTOR = '.color-entry .thumb, .color-frame, .anb-lb-open'
 
-let openState: { overlay: HTMLElement; pushed: boolean } | null = null
+let openState: { overlay: HTMLElement; pushed: boolean; opener: HTMLElement | null } | null = null
 
 function closeLightbox(fromPopState = false) {
   if (!openState) return
-  const { overlay, pushed } = openState
+  const { overlay, pushed, opener } = openState
   openState = null
   overlay.hidden = true
   document.body.style.overflow = ''
   document.body.classList.remove('anb-printing-image')
+  opener?.focus?.()
   if (pushed && !fromPopState) window.history.back()
 }
 
@@ -65,12 +66,32 @@ function ensureOverlay(doc: Document): HTMLElement {
   })
   doc.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeLightbox()
+    if (event.key === 'Tab' && openState) {
+      const controls = Array.from(overlay.querySelectorAll<HTMLElement>('button, a[href]')).filter(
+        (el) => !el.hasAttribute('disabled')
+      )
+      if (!controls.length) return
+      const first = controls[0]
+      const last = controls[controls.length - 1]
+      if (event.shiftKey && doc.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && doc.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
   })
   window.addEventListener('popstate', () => closeLightbox(true))
   return overlay
 }
 
-export function openLightbox(src: string, alt: string, doc: Document = document) {
+export function openLightbox(
+  src: string,
+  alt: string,
+  doc: Document = document,
+  opener: HTMLElement | null = null
+) {
   const overlay = ensureOverlay(doc)
   const img = overlay.querySelector('img') as HTMLImageElement
   img.src = src
@@ -83,7 +104,7 @@ export function openLightbox(src: string, alt: string, doc: Document = document)
   // A history entry makes the phone/browser back button close the viewer
   // instead of leaving the site.
   window.history.pushState({ anbLightbox: true }, '')
-  openState = { overlay, pushed: true }
+  openState = { overlay, pushed: true, opener }
   ;(overlay.querySelector('.anb-lb-close') as HTMLButtonElement)?.focus()
 }
 
@@ -110,7 +131,7 @@ export function initImageLightbox(root: ParentNode = document) {
     }
     const open = (event: Event) => {
       event.preventDefault()
-      openLightbox(img ? img.currentSrc || img.src : anchorHref, img?.alt || 'Image', doc)
+      openLightbox(img ? img.currentSrc || img.src : anchorHref, img?.alt || 'Image', doc, el)
     }
     el.addEventListener('click', open)
     el.addEventListener('keydown', (event) => {
