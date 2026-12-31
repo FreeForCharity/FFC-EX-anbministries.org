@@ -84,7 +84,7 @@ describe('Need Help page', () => {
 })
 
 describe('Need Help site header', () => {
-  it('renders the standard menu with 7 links and opens it from the Menu button', () => {
+  it('renders the standard menu with 8 links and opens it from the Menu button', () => {
     render(<NeedHelpPage />)
     const menuButton = screen.getByRole('button', { hidden: true })
     expect(menuButton).toHaveAttribute('aria-label', 'Menu')
@@ -96,6 +96,7 @@ describe('Need Help site header', () => {
       ['Watch', '/watch/'],
       ['Listen', '/listen/'],
       ['Devotionals', '/#/devotionals'],
+      ['Kids & Families', '/kids-faith/'],
       ['Help & Hope', '/help-and-hope/'],
       ['About', '/#/our-story'],
       ['Give', '/#/give'],
