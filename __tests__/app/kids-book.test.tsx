@@ -1,6 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import KidsFaithPage from '@/app/kids-faith/page'
 import KidsPrintBookPage from '@/app/kids-faith/print-book/page'
+import { openLightbox } from '@/lib/imageLightbox'
+
+jest.mock('@/lib/imageLightbox', () => ({
+  initImageLightbox: jest.fn(),
+  openLightbox: jest.fn(),
+}))
 
 describe('Kids 2-page book', () => {
   it('lists this week’s book with matching praise story and coloring', () => {
@@ -33,13 +39,18 @@ describe('Kids 2-page book', () => {
     })
     expect(screen.getByAltText(/A Touch From The Lord/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Download & Print/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByAltText(/A Touch From The Lord/))
+    fireEvent.click(screen.getByRole('button', { name: /Open Full Size \/ Print/ }))
+    expect(openLightbox).toHaveBeenCalledTimes(2)
     fireEvent.change(screen.getByLabelText('Choose a past week'), { target: { value: '' } })
     expect(screen.getByText(/Pick a week/)).toBeInTheDocument()
   })
 
   it('print book page has both pages', () => {
     render(<KidsPrintBookPage />)
-    expect(screen.getByRole('button', { name: /Print Both Pages/ })).toBeInTheDocument()
+    window.print = jest.fn()
+    fireEvent.click(screen.getByRole('button', { name: /Print Both Pages/ }))
+    expect(window.print).toHaveBeenCalled()
     expect(screen.getByAltText(/Page 1:/)).toBeInTheDocument()
     expect(screen.getByAltText(/Page 2:/)).toBeInTheDocument()
   })
