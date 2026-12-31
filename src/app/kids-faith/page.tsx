@@ -109,8 +109,8 @@ export default function KidsFaithPage() {
           </p>
           <p className="anb-kids-small">
             Tap either page to view it full-size, with Download and Print in the viewer. Download /
-            Print Book gives both pages together, letter size. Now let’s color the children
-            praising the Lord together on the next page.
+            Print Book gives both pages together, letter size. Now let’s color the children praising
+            the Lord together on the next page.
           </p>
           <div className="anb-kids-question">
             <strong>Ask your child:</strong> “What is one reason we can praise God today?”

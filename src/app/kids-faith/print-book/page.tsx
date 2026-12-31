@@ -35,12 +35,11 @@ export default function KidsPrintBookPage() {
         <h1>Print This Week’s Kids Book</h1>
         <p>
           <strong>Praise the Lord! — Psalm 150:6.</strong> Page 1 is the story to read together.
-          Page 2 is the coloring page. Tap Print Both Pages, or save as PDF from your print
-          screen to download the book.
+          Page 2 is the coloring page. Tap Print Both Pages, or save as PDF from your print screen
+          to download the book.
         </p>
         <p>
-          <PrintBookButton />{' '}
-          <Link href="/kids-faith/">← Back to Kids &amp; Families</Link>
+          <PrintBookButton /> <Link href="/kids-faith/">← Back to Kids &amp; Families</Link>
         </p>
       </div>
       <img
