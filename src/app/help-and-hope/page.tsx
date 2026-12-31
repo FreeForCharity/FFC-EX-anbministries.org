@@ -16,11 +16,13 @@ const routes = [
     title: 'I Need Help',
     text: 'Tell us what you need. We reply within 2 business days.',
     href: '/need-help/',
+    event: 'need_help_form',
   },
   {
     title: 'I Need Prayer',
     text: 'Send a prayer request — you don’t have to carry it alone.',
     href: '/#prayer',
+    event: 'prayer_click',
   },
   {
     title: 'New to Faith?',
@@ -71,6 +73,7 @@ export default function HelpAndHopePage() {
             <Link
               key={r.href}
               href={r.href}
+              data-analytics-event={'event' in r ? r.event : undefined}
               style={{
                 display: 'block',
                 padding: '16px',

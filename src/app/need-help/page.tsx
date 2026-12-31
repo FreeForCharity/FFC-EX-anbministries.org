@@ -336,6 +336,7 @@ export default function NeedHelpPage() {
             <p>
               <a
                 href={FORM_URL}
+                data-analytics-event="need_help_form"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
