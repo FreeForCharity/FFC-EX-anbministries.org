@@ -275,7 +275,7 @@ export default function NeedHelpPage() {
               help you need. These are local organizations you can call directly.
             </p>
             <p>
-              <a
+              <Link
                 href="/community-resources/"
                 style={{
                   display: 'inline-flex',
@@ -291,7 +291,7 @@ export default function NeedHelpPage() {
                 }}
               >
                 Food &amp; Local Resources →
-              </a>
+              </Link>
             </p>
             <p style={{ fontSize: 14, marginBottom: 0 }}>
               We cannot promise aid from any listing. For utility or bill help, call NC 211 (dial
