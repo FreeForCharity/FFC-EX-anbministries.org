@@ -72,18 +72,26 @@ describe('Community Resources page', () => {
   })
 
   it('shows first 5, Show all / Show less, and Bills guardrail only on Bills', () => {
-    render(<CommunityResourcesPage />)
+    const { container } = render(<CommunityResourcesPage />)
+    const cardCount = () => container.querySelectorAll('ul li').length
+    expect(cardCount()).toBe(5)
     expect(screen.getByRole('button', { name: 'Shelter' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Jobs' })).toBeInTheDocument()
     expect(screen.queryByText(/shows local organizations that may help/)).not.toBeInTheDocument()
     const showAll = screen.getByRole('button', { name: /Show all \d+/ })
     expect(showAll).toHaveAttribute('aria-expanded', 'false')
+    const total = Number(showAll.textContent?.replace(/\D/g, ''))
     fireEvent.click(showAll)
+    expect(cardCount()).toBe(total)
     expect(screen.getByRole('button', { name: 'Show less' })).toHaveAttribute(
       'aria-expanded',
       'true'
     )
     fireEvent.click(screen.getByRole('button', { name: 'Show less' }))
+    expect(cardCount()).toBe(5)
+    fireEvent.click(screen.getByRole('button', { name: /Show all/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Greensboro Guilford County/ }))
+    expect(cardCount()).toBe(5)
     fireEvent.click(screen.getByRole('button', { name: 'Bills' }))
     expect(screen.getByText(/shows local organizations that may help/)).toBeInTheDocument()
     expect(screen.getAllByText(/does not pay bills/).length).toBeGreaterThan(0)
