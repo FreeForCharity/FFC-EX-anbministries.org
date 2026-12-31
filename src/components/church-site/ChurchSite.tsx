@@ -429,6 +429,9 @@ export default function ChurchSite() {
                 </a>
               </li>
               <li>
+                <a href={`${basePath}/kids-faith/`}>Kids &amp; Families</a>
+              </li>
+              <li>
                 <a href={`${basePath}/help-and-hope/`}>Help &amp; Hope</a>
               </li>
               <li>
