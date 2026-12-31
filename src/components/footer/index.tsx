@@ -153,6 +153,11 @@ const Footer: React.FC = () => {
               // the ids the home page really renders, so a dead link added here
               // fails the suite instead of shipping.
               { name: 'Home', href: '/' },
+              // Justin approved Dec 31, 2026 (visitor-path fix): footer Quick
+              // Links carry the help trio sitewide, help before giving.
+              { name: 'Help & Hope', href: '/help-and-hope/' },
+              { name: 'Community Resources', href: '/community-resources/' },
+              { name: 'Need Help', href: '/need-help/' },
               // Giving and volunteering pathways. Each is a single link, not a
               // page section: the configured URL, or an email to the charity
               // when none is set (see donateHref / volunteerHref).
