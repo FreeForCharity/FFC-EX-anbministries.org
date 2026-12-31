@@ -97,6 +97,20 @@ describe('Community Resources page', () => {
     expect(screen.getAllByText(/does not pay bills/).length).toBeGreaterThan(0)
   })
 
+  it('shows listing phone as a Call button with the number, website underlined, no email', () => {
+    const { container } = render(<CommunityResourcesPage />)
+    fireEvent.click(screen.getByRole('button', { name: /Winston-Salem Forsyth County/ }))
+    const call = screen.getByRole('link', { name: 'Call 336-703-3800' })
+    expect(call).toHaveAttribute('href', 'tel:+13367033800')
+    expect(call).toHaveClass('anb-call-btn')
+    // Website links stay plain underlined links, not buttons.
+    fireEvent.click(screen.getByRole('button', { name: /Greensboro Guilford County/ }))
+    const site = screen.getAllByRole('link', { name: 'guilfordcountync.gov' })[0]
+    expect(site).toHaveStyle({ textDecoration: 'underline' })
+    // No per-listing email links.
+    expect(container.querySelectorAll('a[href^="mailto:"]').length).toBe(0)
+  })
+
   it('makes no utility or guaranteed-aid promise', () => {
     render(<CommunityResourcesPage />)
     expect(screen.getByText(/does not offer utility or bill-payment help/)).toBeInTheDocument()
