@@ -949,19 +949,31 @@ export default function CommunityResourcesFilter() {
                   margin: 0,
                   display: 'flex',
                   flexWrap: 'wrap',
-                  gap: '4px 20px',
+                  alignItems: 'center',
+                  gap: '10px 20px',
                 }}
               >
+                {/* Call button with the number still listed (Justin,
+                    Dec 31, 2026); website stays an underlined link.
+                    No per-listing email unless an organization needs it. */}
                 <a
                   href={r.phoneHref}
+                  className="anb-call-btn"
                   style={{
-                    fontWeight: 700,
                     display: 'inline-flex',
                     alignItems: 'center',
-                    minHeight: 44,
+                    minHeight: 48,
+                    padding: '12px 20px',
+                    borderRadius: 999,
+                    background: '#0077b6',
+                    color: '#FFFFFF',
+                    fontWeight: 800,
+                    fontSize: 17,
+                    lineHeight: 1.25,
+                    textDecoration: 'none',
                   }}
                 >
-                  {r.phoneLabel}
+                  {/^[\d(]/.test(r.phoneLabel) ? `Call ${r.phoneLabel}` : r.phoneLabel}
                 </a>
                 {r.websiteHref && r.websiteLabel && (
                   <a
@@ -970,9 +982,13 @@ export default function CommunityResourcesFilter() {
                     rel="noopener noreferrer"
                     style={{
                       fontWeight: 700,
+                      color: '#006da8',
                       display: 'inline-flex',
                       alignItems: 'center',
                       minHeight: 44,
+                      textDecoration: 'underline',
+                      textDecorationThickness: 2,
+                      textUnderlineOffset: 3,
                     }}
                   >
                     {r.websiteLabel}
