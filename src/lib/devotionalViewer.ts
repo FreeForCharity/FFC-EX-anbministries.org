@@ -134,7 +134,7 @@ function wrapDevotionalImages(root: ParentNode) {
       const img = node as HTMLImageElement
       const existing = img.closest('a')
       if (existing) {
-        if (!existing.target) existing.target = '_blank'
+        existing.removeAttribute('target')
         if (!existing.rel) existing.rel = 'noopener noreferrer'
         return
       }
@@ -143,7 +143,6 @@ function wrapDevotionalImages(root: ParentNode) {
       const link = document.createElement('a')
       link.className = 'anb-devo-img-link'
       link.href = src
-      link.target = '_blank'
       link.rel = 'noopener noreferrer'
       link.setAttribute('aria-label', `View ${img.alt || 'devotional page'} full size`)
       img.parentNode?.insertBefore(link, img)

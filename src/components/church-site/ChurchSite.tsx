@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { churchBody, churchScript, churchStyle } from './content'
 import VisitPhotos from './VisitPhotos'
 import { initDevotionalViewer } from '@/lib/devotionalViewer'
+import { initImageLightbox } from '@/lib/imageLightbox'
 import {
   currentDevotionalCards,
   currentDevotionalDays,
@@ -83,7 +84,7 @@ function devotionalSection(
   // Older archive weeks in content.ts already link their images this way.
   const linkedCardsHtml = cardsHtml.replace(
     /<img src="([^"]+)" alt="([^"]*)"\s*\/?>/g,
-    '<a class="anb-devo-img-link" href="$1" target="_blank" rel="noopener noreferrer" ' +
+    '<a class="anb-devo-img-link" href="$1" ' +
       'aria-label="View $2 full size"><img src="$1" alt="$2"></a>'
   )
   const cards = linkedCardsHtml.replace(/<article>/g, () => {
@@ -253,6 +254,12 @@ function withHomeUpdates(text: string) {
       '<span style="color:#F7FCFF;font-size:13.5px">anbmins@gmail.com',
       '<span style="color:#F7FCFF;font-size:13.5px"><a href="mailto:anbmins@gmail.com" style="color:inherit;font-weight:700">anbmins@gmail.com</a>'
     )
+  // Coloring "Open Full Size" opens the same in-page viewer (Dec 31, 2026);
+  // Download & Print buttons stay as direct downloads.
+  updated = updated.replace(
+    /class="btn btn-ghost btn-sm" href="(assets\/coloring-[^"]+)" target="_blank" rel="noopener">Open Full Size/g,
+    'class="btn btn-ghost btn-sm anb-lb-open" href="$1">Open Full Size'
+  )
   return withCurrentColoringPage(updated)
 }
 
@@ -361,6 +368,9 @@ export default function ChurchSite() {
     // dropdown. Runs after the legacy script above so its weekday-only
     // archive "Today" label can be stripped — past weeks never show TODAY.
     initDevotionalViewer(document)
+    // Devotional + coloring images open in-page (Close/Back, phone back
+    // closes viewer) — Justin, Dec 31, 2026.
+    initImageLightbox(document)
   }, [])
 
   return (
