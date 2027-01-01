@@ -35,11 +35,28 @@ describe('hero gradient standard', () => {
       'app/community-resources/CommunityResourcesFilter.tsx',
       "background: 'var(--anb-hero-gradient)'",
     ],
+    ['app/visit/page.tsx', '.anb-visit-hero{background:var(--anb-hero-gradient)'],
+    ['app/help-and-hope/page.tsx', '.anb-std-hero{background:var(--anb-hero-gradient)'],
+    ['app/why-we-give/page.tsx', '.anb-std-hero{background:var(--anb-hero-gradient)'],
   ])('%s hero uses the standard gradient, not flat blue', (rel, heroRule) => {
     const source = read(rel)
     expect(source).toContain(heroRule)
     expect(source).not.toContain('-hero{background:#0095d8')
     expect(source).not.toContain("background: '#0095D8',\n            borderBottom")
+  })
+
+  it('hash pages (About/Give/Transcripts) use the exact gradient hero', () => {
+    const content = read('components/church-site/content.ts')
+    expect(content).toContain(
+      '.std-hero{background:linear-gradient(135deg,#00A3E8 0%,#0077B6 30%,#004A82 72%,#00365E 100%)'
+    )
+    expect(content).toContain(
+      '.give-hero{background:linear-gradient(135deg,#00A3E8 0%,#0077B6 30%,#004A82 72%,#00365E 100%)'
+    )
+    expect(content).not.toContain('.give-hero{background:linear-gradient(135deg,var(--blue-deep)')
+    expect(content).toContain('class="give-hero std-hero"')
+    expect(content).toContain('Read the Teaching')
+    expect(content).toContain('Meet Our Pastors')
   })
 
   it('small hero text is light on the gradient, never dark navy', () => {

@@ -7,7 +7,7 @@
 // December 18, 2026). No invented listings and no guarantee of aid.
 // Statewide and Triad-wide cards appear under every city, after local cards.
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 type Area = 'greensboro' | 'winston-salem' | 'high-point' | 'stokesdale' | 'statewide' | 'triad'
 
@@ -633,6 +633,11 @@ function CrisisBar() {
 
 export default function CommunityResourcesFilter() {
   const [city, setCity] = useState<Area | 'all'>('all')
+  // Help & Hope city links land here pre-filtered (?city=greensboro etc.).
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get('city')
+    if (param && cities.some((c) => c.id === param)) setCity(param as Area | 'all')
+  }, [])
   const [type, setType] = useState<(typeof types)[number]>('All help')
   const [showAll, setShowAll] = useState(false)
 
