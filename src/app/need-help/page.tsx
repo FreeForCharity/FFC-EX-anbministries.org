@@ -108,15 +108,15 @@ export default function NeedHelpPage() {
               <div className="anb-nh-label">Food &amp; Local Resources</div>
               <h2>Looking for food or local help near you?</h2>
               <p>
-                Pick your city — Greensboro, Winston-Salem, High Point or Stokesdale — and the
-                kind of help you need. These are local organizations you can call directly.
+                Pick your city — Greensboro, Winston-Salem, High Point or Stokesdale — and the kind
+                of help you need. These are local organizations you can call directly.
               </p>
               <Link className="anb-nh-btn" href="/community-resources/">
                 Food &amp; Local Resources →
               </Link>
               <p className="small">
-                We cannot promise aid from any listing. For utility or bill help, call NC 211
-                (dial 2-1-1). If you tell us what you need, we reply within 2 business days.
+                We cannot promise aid from any listing. For utility or bill help, call NC 211 (dial
+                2-1-1). If you tell us what you need, we reply within 2 business days.
               </p>
             </section>
             <section aria-label="Request help from the church" className="anb-nh-card">
