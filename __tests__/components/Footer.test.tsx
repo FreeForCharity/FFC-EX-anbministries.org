@@ -296,6 +296,22 @@ describe('Footer component', () => {
     }
   })
 
+  // Justin approved Dec 31, 2026 (visitor-path fix): the generic footer
+  // Quick Links carry the help trio on every page, not only the homepage.
+  it('carries the approved help trio in Quick Links', () => {
+    render(<Footer />)
+    const quickLinksList = screen.getByText('Quick Links').parentElement!.querySelector('ul')!
+    for (const [name, href] of [
+      ['Help & Hope', '/help-and-hope/'],
+      ['Community Resources', '/community-resources/'],
+      ['Need Help', '/need-help/'],
+    ] as const) {
+      expect(within(quickLinksList).getByRole('link', { name }).getAttribute('href')).toMatch(
+        new RegExp(`^${href.replace(/\/$/, '')}/?$`)
+      )
+    }
+  })
+
   it('states the charity name and one-sentence mission on every page', () => {
     render(<Footer />)
     const footer = screen.getByRole('contentinfo')

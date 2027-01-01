@@ -777,12 +777,20 @@ jobs:
               complianceFailures.push('No donation capability detected (no Zeffy, PayPal, or other donation provider found). Wire a Zeffy campaign, or declare {"donationScope": "none"} in .github/smoke.config.json (or set SMOKE_DONATION_SCOPE=none) only if this site intentionally takes no donations.');
             }
             // Every surface must be reachable, whatever the provider.
+            // Exception: HTTP 403. Donation providers (Zeffy among them) put
+            // bot protection in front of their forms, so a scripted fetch
+            // from a GitHub runner gets 403 while the same link loads for a
+            // real visitor. A 403 is logged as a warning, not a failure;
+            // every other 4xx/5xx and any fetch error still fails the run.
+            const escAnno = (v) => String(v ?? '').replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
             for (const s of donationSurfaces) {
               if (s.kind === 'page') { donationChecks.push({ ...s, status: 200 }); continue; }
               try {
                 const r = await fetch(s.url.startsWith('http') ? s.url : 'https:' + s.url, { method: 'GET', redirect: 'follow' });
                 donationChecks.push({ ...s, status: r.status });
-                if (r.status >= 400) {
+                if (r.status === 403) {
+                  console.log(`::warning::${escAnno(s.provider)} donation ${escAnno(s.kind)} returned 403 to the automated check (likely bot protection); open it in a browser to confirm it loads: ${escAnno(s.url)}`);
+                } else if (r.status >= 400) {
                   complianceFailures.push(`${s.provider} donation ${s.kind} unreachable (${r.status}): ${s.url}`);
                 }
               } catch (e) {
