@@ -11,8 +11,11 @@ describe('Need Help page', () => {
     const { container } = render(<NeedHelpPage />)
     expect(container.querySelector('main#main-content')).not.toBeNull()
     expect(screen.getByRole('heading', { name: /need help/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: '911' })).toHaveAttribute('href', 'tel:911')
-    expect(screen.getByRole('link', { name: '988' })).toHaveAttribute('href', 'tel:988')
+    expect(screen.getByRole('link', { name: 'Call 911' })).toHaveAttribute('href', 'tel:911')
+    expect(screen.getByRole('link', { name: 'Call or text 988' })).toHaveAttribute(
+      'href',
+      'tel:988'
+    )
     expect(screen.getByRole('link', { name: /open the request help form/i })).toHaveAttribute(
       'href',
       expect.stringContaining('docs.google.com/forms')

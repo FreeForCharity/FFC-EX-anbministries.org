@@ -36,6 +36,32 @@ describe('Community Resources page', () => {
     expect(screen.getAllByRole('link', { name: /NC 211 \(dial 2-1-1\)/ }).length).toBeGreaterThan(0)
   })
 
+  it('shows the crisis card on separate scannable lines', () => {
+    const { container } = render(<CommunityResourcesPage />)
+    const crisis = container.querySelector('section[aria-label="Need help right now"]')
+    expect(crisis).not.toBeNull()
+    const lines = Array.from(crisis?.querySelectorAll('p') ?? []).map((el) =>
+      el.textContent?.replace(/\s+/g, ' ').trim()
+    )
+    expect(lines).toEqual([
+      'Need help right now?',
+      'Emergency: Call 911',
+      'Emotional crisis: Call or text 988',
+      'Local help, including utilities: NC 211 (dial 2-1-1) or 1-888-892-1162',
+    ])
+    // CrisisBar renders at the top and bottom of the page, so each link appears twice.
+    expect(screen.getAllByRole('link', { name: 'Call 911' })).toHaveLength(2)
+    expect(screen.getAllByRole('link', { name: 'Call 911' })[0]).toHaveAttribute('href', 'tel:911')
+    expect(screen.getAllByRole('link', { name: 'Call or text 988' })[0]).toHaveAttribute(
+      'href',
+      'tel:988'
+    )
+    expect(screen.getAllByRole('link', { name: '1-888-892-1162' })[0]).toHaveAttribute(
+      'href',
+      'tel:+18888921162'
+    )
+  })
+
   it('filters by help type within a city', () => {
     render(<CommunityResourcesPage />)
     fireEvent.click(screen.getByRole('button', { name: /Greensboro Guilford County/ }))

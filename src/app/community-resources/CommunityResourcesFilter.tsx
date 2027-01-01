@@ -570,8 +570,11 @@ function CrisisBar() {
         color: '#334155',
       }}
     >
-      <p style={{ margin: '8px 0' }}>
-        <strong>Need help right now?</strong> Emergency:{' '}
+      <p style={{ margin: '12px 0 4px' }}>
+        <strong>Need help right now?</strong>
+      </p>
+      <p style={{ margin: '4px 0' }}>
+        Emergency:{' '}
         <a
           href="tel:911"
           style={{
@@ -582,8 +585,10 @@ function CrisisBar() {
           }}
         >
           Call 911
-        </a>{' '}
-        · Emotional crisis:{' '}
+        </a>
+      </p>
+      <p style={{ margin: '4px 0' }}>
+        Emotional crisis:{' '}
         <a
           href="tel:988"
           style={{
@@ -594,8 +599,10 @@ function CrisisBar() {
           }}
         >
           Call or text 988
-        </a>{' '}
-        · Local help, including utilities:{' '}
+        </a>
+      </p>
+      <p style={{ margin: '4px 0 12px' }}>
+        Local help, including utilities:{' '}
         <a
           href="tel:211"
           style={{
