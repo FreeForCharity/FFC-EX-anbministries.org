@@ -348,7 +348,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Header consistency (issue #70): mirror SiteHeader.tsx exactly so Home matches Need Help, Watch and Listen at every width. */ .nav-in>.btn,.nav .btn-give{flex:0 0 auto;padding:10px 16px;min-height:48px;font-size:14px} @media (max-width:860px){.nav .wrap{padding:0 16px}.nav-in{gap:8px}.nav .logo{flex:1 1 auto;gap:9px}.nav .logo>span{min-width:0}.nav .logo-mark-img{width:40px;height:40px;flex:0 0 auto}.nav .menu-btn{display:inline-flex;flex:0 0 auto;margin:0;padding:10px 13px;min-height:48px;font-size:14px}.nav-in>.btn,.nav .btn-give{flex:0 0 auto;padding:10px 16px;min-height:48px;font-size:14px}} @media (max-width:480px){.nav-in{gap:6px}.nav .logo-mark-img{width:36px;height:36px}.nav .logo b{font-size:13.5px}.nav .logo small{font-size:9.5px;letter-spacing:.05em}.nav .logo .loc{display:none}.nav .menu-btn{padding:9px 11px!important}.nav-in>.btn,.nav .btn-give{padding:9px 13px!important}}
 img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.anb-follow{background:#f6f9fc;padding:1.5rem 1rem;text-align:center}
+.anb-follow{background:#fff;padding:1.5rem 1rem;text-align:center}
 .anb-follow-inner{max-width:72rem;margin:0 auto}
 .anb-follow p{margin:0 auto 1rem;max-width:44rem;line-height:1.6;color:#102a43;font-size:1.05rem}
 .anb-follow-pills{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center}

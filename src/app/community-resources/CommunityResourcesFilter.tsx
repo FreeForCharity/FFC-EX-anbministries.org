@@ -684,7 +684,7 @@ export default function CommunityResourcesFilter() {
   })
 
   return (
-    <div style={{ background: '#eef6fb' }}>
+    <div style={{ background: 'var(--anb-page-bg)' }}>
       <main
         id="main-content"
         style={{

@@ -10,7 +10,7 @@ import { assetPath } from '@/lib/assetPath'
 // --blue #00A3E8, --blue-mid #0077B6, --blue-deep #004A82,
 // --blue-dark #002F52, --cream #EFE3AF, --ink #102A43, --line #DCE8F2.
 const teachingPageCss = `
-.anb-tp{font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#F6F9FC;color:#102A43;line-height:1.6}
+.anb-tp{font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--anb-page-bg,#fff);color:#102A43;line-height:1.6}
 .anb-tp *{box-sizing:border-box}
 .anb-tp-hero{background:linear-gradient(135deg,#00A3E8 0%,#0077B6 30%,#004A82 72%,#00365E 100%);color:#FFFFFF;position:relative}
 .anb-tp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#EFE3AF,#F5C045,#EFE3AF)}
