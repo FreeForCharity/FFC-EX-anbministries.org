@@ -730,7 +730,15 @@ export default function CommunityResourcesFilter() {
           >
             Find Help Near You
           </h1>
-          <p style={{ fontSize: 18, fontWeight: 600, margin: 0, color: '#DCEEFF' }}>
+          <p
+            style={{
+              fontSize: 18,
+              fontWeight: 600,
+              margin: 0,
+              color: '#DCEEFF',
+              textShadow: '0 1px 10px rgba(0,47,82,.65)',
+            }}
+          >
             You don&rsquo;t have to carry it alone. Pick your city, then pick what you need.
           </p>
         </section>

@@ -21,10 +21,10 @@ const stepsCss = `
 .anb-steps-hero{background:var(--anb-hero-gradient);color:#fff;border:4px solid #004a82;border-radius:26px;padding:30px 28px 34px;text-align:center;box-shadow:0 10px 30px rgba(0,74,130,.2)}
 .anb-steps-logo{display:inline-block;max-width:100%;border:5px solid #fff;outline:2px solid #e8c594;border-radius:20px;padding:10px 18px;box-shadow:0 4px 14px rgba(0,40,80,.35)}
 .anb-steps-logo img{width:min(430px,66vw);height:auto;display:block}
-.anb-steps-eyebrow{letter-spacing:.18em;font-weight:800;font-size:13px;color:#efe3af;margin-top:20px;text-transform:uppercase}
+.anb-steps-eyebrow{letter-spacing:.18em;font-weight:800;font-size:13px;color:#efe3af;margin-top:20px;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-steps h1{font-size:46px;line-height:1.05;margin:8px 0 10px}
 .anb-steps-rule{width:120px;height:5px;background:#e8c594;border-radius:3px;margin:14px auto}
-.anb-steps-hero p{font-size:20px;max-width:700px;margin:0 auto 14px;color:#dceeff}
+.anb-steps-hero p{font-size:20px;max-width:700px;margin:0 auto 14px;color:#dceeff;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-steps-hero .pastors{font-weight:700;font-size:16px;letter-spacing:.04em}
 .anb-steps-btn{display:inline-block;background:#004a82;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 24px;border-radius:999px;margin:8px 6px 0;min-height:52px}
 .anb-steps-btn.cream{background:#fff7e6;color:#004a82;border:2px solid #e8c594}
