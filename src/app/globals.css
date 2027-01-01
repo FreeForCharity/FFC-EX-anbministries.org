@@ -11,6 +11,22 @@
   --ffc-black: #000000;
   --ffc-white: #ffffff;
 
+  /* Hero standard (Justin, Dec 31, 2026): every page hero uses the exact
+     fading blue gradient of the Watch/Listen hero (.anb-tp-hero) and the
+     home/Visit hero (.hero-main in content.ts) — bright logo blue at the
+     top-left fading to deep navy at the bottom-right, with the gold rule
+     along the bottom edge. Flat #0095D8 is the devotional / Kids-book
+     header blue only; it is NOT the website hero standard. Small text on
+     the gradient is white / #DCEEFF (Listen lead), never dark navy. */
+  --anb-hero-gradient: linear-gradient(
+    135deg,
+    #00a3e8 0%,
+    #0077b6 30%,
+    #004a82 72%,
+    #00365e 100%
+  );
+  --anb-hero-gold-rule: linear-gradient(90deg, #efe3af, #f5c045, #efe3af);
+
   /* Layout */
   --ffc-container: 1248px;
   --ffc-radius-xl: 20px;
