@@ -23,10 +23,9 @@ describe('Beginning Steps and Community Resources standard frame', () => {
     const page = read('app/community-resources/CommunityResourcesFilter.tsx')
     expect(page).toContain("background: 'var(--anb-page-bg)'")
     expect(page).toContain("background: 'var(--anb-hero-gradient)'")
-    expect(page).toContain("borderBottom: '6px solid var(--anb-hero-gold-rule)'")
+    expect(page).toContain("borderBottom: '6px solid #E8C594'")
     expect(page).toContain("padding: '20px 0 26px'")
     expect(page).toContain('<span aria-current="page">Community Resources</span>')
-    expect(page).not.toContain('borderRadius: 16,
-            padding: \'20px\'')
+    expect(page).not.toContain("borderRadius: 16, padding: '20px'")
   })
 })

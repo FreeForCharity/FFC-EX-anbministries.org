@@ -689,7 +689,7 @@ export default function CommunityResourcesFilter() {
         <section
           style={{
             background: 'var(--anb-hero-gradient)',
-            borderBottom: '6px solid var(--anb-hero-gold-rule)',
+            borderBottom: '6px solid #E8C594',
             padding: '20px 0 26px',
           }}
         >
