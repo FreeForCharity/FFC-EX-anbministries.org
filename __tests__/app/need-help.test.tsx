@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import NeedHelpPage, { metadata } from '@/app/need-help/page'
 
 describe('Need Help page', () => {
@@ -47,7 +47,8 @@ describe('Need Help page', () => {
   })
 
   it('keeps the request form, contact links, and no-bill guardrail', () => {
-    render(<NeedHelpPage />)
+    const { container } = render(<NeedHelpPage />)
+    const main = within(container.querySelector('main#main-content') as HTMLElement)
     expect(screen.getByRole('heading', { name: 'Tell us what you need' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /open the request help form/i })).toHaveAttribute(
       'href',
@@ -63,7 +64,7 @@ describe('Need Help page', () => {
     )
     expect(screen.getByText(/does not offer utility or bill-payment help/)).toBeInTheDocument()
     expect(screen.getByText(/cannot promise to pay bills/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Help & Hope' })).toHaveAttribute(
+    expect(main.getByRole('link', { name: 'Help & Hope' })).toHaveAttribute(
       'href',
       '/help-and-hope'
     )

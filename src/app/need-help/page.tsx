@@ -59,7 +59,7 @@ export default function NeedHelpPage() {
       <SiteHeader />
       <style>{needHelpCss}</style>
       <div className="anb-nh">
-        <header className="anb-nh-hero">
+        <div className="anb-nh-hero">
           <div className="anb-nh-wrap">
             <nav aria-label="Breadcrumb" className="anb-nh-crumb">
               <Link href="/">Home</Link> &gt; <span aria-current="page">Need Help</span>
@@ -76,7 +76,7 @@ export default function NeedHelpPage() {
               <span className="anb-nh-chip">NC 211 for utilities</span>
             </div>
           </div>
-        </header>
+        </div>
         <main id="main-content" className="anb-nh-wrap anb-nh-main">
           <section aria-label="Emergency help" className="anb-nh-crisis">
             <h2>Need help right now?</h2>
