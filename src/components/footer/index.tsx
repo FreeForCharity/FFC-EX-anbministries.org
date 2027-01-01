@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Mail, Phone, MapPin, ArrowRight, Link2 } from 'lucide-react'
 
 import { FaFacebookF, FaLinkedinIn, FaGithub } from 'react-icons/fa'
-import { FaXTwitter } from 'react-icons/fa6'
+import { FaTiktok, FaXTwitter, FaYoutube } from 'react-icons/fa6'
 import type { IconType } from 'react-icons'
 import type { LucideIcon } from 'lucide-react'
 import {
@@ -38,6 +38,8 @@ const socialIconByLabel: Record<string, IconType | LucideIcon> = {
   X: FaXTwitter,
   LinkedIn: FaLinkedinIn,
   GitHub: FaGithub,
+  YouTube: FaYoutube,
+  TikTok: FaTiktok,
 }
 
 const Footer: React.FC = () => {
@@ -151,7 +153,12 @@ const Footer: React.FC = () => {
               // the ids the home page really renders, so a dead link added here
               // fails the suite instead of shipping.
               { name: 'Home', href: '/' },
-              { name: 'Team', href: '/#team' },
+              // Justin approved Dec 31, 2026 (visitor-path fix): footer Quick
+              // Links carry the help trio sitewide, help before giving.
+              { name: 'Kids & Families', href: '/kids-faith/' },
+              { name: 'Help & Hope', href: '/help-and-hope/' },
+              { name: 'Community Resources', href: '/community-resources/' },
+              { name: 'Need Help', href: '/need-help/' },
               // Giving and volunteering pathways. Each is a single link, not a
               // page section: the configured URL, or an email to the charity
               // when none is set (see donateHref / volunteerHref).
@@ -227,7 +234,10 @@ const Footer: React.FC = () => {
                     the cookie-consent banner registers on window. */}
                 <button
                   type="button"
-                  onClick={() => window.openCookiePreferences?.()}
+                  onClick={() => {
+                    if (window.openCookiePreferences) window.openCookiePreferences()
+                    else window.dispatchEvent(new Event('anb:open-cookie-preferences'))
+                  }}
                   className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[16px] font-[500]"
                 >
                   Cookie Preferences
@@ -382,6 +392,14 @@ const Footer: React.FC = () => {
           >
             {siteConfig.supportedBy.name}
           </Link>
+          {' | '}
+          <a
+            href="https://github.com/FreeForCharity/FFC-EX-anbministries.org#manage-this-site"
+            rel="noopener"
+            className="underline text-[#2EA3F2] hover:text-[#2EA3F2] transition-colors"
+          >
+            Manage this site
+          </a>
           {siteConfig.parentOrg && (
             <>
               {' | A project of '}

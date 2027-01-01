@@ -177,7 +177,7 @@ export default function CookiePolicy() {
           <div className="bg-gray-50 p-4 rounded-lg mb-4">
             <h4 className="font-semibold mb-2 text-[#333]">Zeffy Donation Platform</h4>
             <p className="text-sm mb-2 text-[#666]">
-              Zero-fee donation processing platform embedded on our website to accept donations.
+              Zero-fee donation processing platform linked from our website to accept donations.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -192,7 +192,7 @@ export default function CookiePolicy() {
                   <tr>
                     <td className="py-2 pr-4 font-mono text-[#666]">Zeffy</td>
                     <td className="py-2 pr-4 text-[#666]">Donation form and payment processing</td>
-                    <td className="py-2 text-[#666]">Embedded on donation section</td>
+                    <td className="py-2 text-[#666]">When you follow the donation link</td>
                   </tr>
                 </tbody>
               </table>

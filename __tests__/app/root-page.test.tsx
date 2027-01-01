@@ -13,6 +13,21 @@ describe('Root page (app/page.tsx)', () => {
     expect(container).toBeTruthy()
   })
 
+  it('matches homepage Kids wording to the Kids Faith book, not coloring only', () => {
+    const { container } = render(<RootPage />)
+    expect(screen.getByText('Kids Faith book')).toBeInTheDocument()
+    expect(screen.getByText(/free 2-page book for your kids/i)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /get this week's book/i })).toHaveAttribute(
+      'href',
+      '/kids-faith/'
+    )
+    expect(screen.getByText(/free 2-page Kids Faith book/i)).toBeInTheDocument()
+    expect(container.textContent).not.toContain("A free coloring page from this week's verse")
+    expect(container.textContent).not.toContain(
+      "This week's free coloring page, plus every past page"
+    )
+  })
+
   it('should own the main landmark targeted by the skip link', () => {
     render(<RootPage />)
     const mains = screen.getAllByRole('main')

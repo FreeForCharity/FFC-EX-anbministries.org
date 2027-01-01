@@ -543,11 +543,18 @@ export default function CookieConsent() {
         window.dataLayer.push({ marketing_consent: 'denied' })
       }
     }
+    const onOpenPreferences = () => {
+      setShowBanner(true)
+      setShowPreferences(true)
+      loadPreferencesFromLocalStorage(false)
+    }
+    window.addEventListener('anb:open-cookie-preferences', onOpenPreferences)
     const unsubscribe = subscribeSaleShareOptOut(onSaleShareOptOut)
 
     // Cleanup function to remove the window method
     return () => {
       delete window.openCookiePreferences
+      window.removeEventListener('anb:open-cookie-preferences', onOpenPreferences)
       unsubscribe()
     }
   }, [loadPreferencesFromLocalStorage, expireAdvertisingCookies])
@@ -649,7 +656,7 @@ export default function CookieConsent() {
   if (showPreferences) {
     return (
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4"
+        className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4"
         role="dialog"
         aria-modal="true"
         aria-labelledby="cookie-preferences-title"
@@ -790,15 +797,17 @@ export default function CookieConsent() {
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t-2 border-gray-200 shadow-2xl"
+      className="fixed bottom-0 left-0 right-0 z-[60] max-h-[85vh] overflow-y-auto bg-white border-t-2 border-gray-200 shadow-2xl"
       role="region"
       aria-label="Cookie consent notice"
     >
-      <div className="max-w-7xl mx-auto p-4 sm:p-6">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto p-3 sm:p-6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-2 sm:gap-4">
           <div className="flex-1">
-            <h3 className="text-lg font-bold text-gray-900 mb-2">We Value Your Privacy</h3>
-            <p className="text-sm text-gray-600 mb-3">
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1 sm:mb-2">
+              We Value Your Privacy
+            </h3>
+            <p className="text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3">
               We use cookies to improve your experience on our site, analyze traffic, and enable
               certain features. By clicking &quot;Accept All&quot;, you consent to our use of
               cookies for analytics and marketing purposes. You can manage your preferences or
@@ -813,22 +822,22 @@ export default function CookieConsent() {
               </Link>
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+          <div className="flex flex-row gap-2 w-full md:w-auto">
             <button
               onClick={handleDeclineAll}
-              className="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-sm whitespace-nowrap"
+              className="flex-1 sm:flex-none px-2 sm:px-6 py-2 sm:py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-xs sm:text-sm whitespace-nowrap"
             >
               Decline All
             </button>
             <button
               onClick={handleShowPreferences}
-              className="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-sm whitespace-nowrap"
+              className="flex-1 sm:flex-none px-2 sm:px-6 py-2 sm:py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-xs sm:text-sm whitespace-nowrap"
             >
               Customize
             </button>
             <button
               onClick={handleAcceptAll}
-              className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm whitespace-nowrap"
+              className="flex-1 sm:flex-none px-2 sm:px-6 py-2 sm:py-2.5 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-xs sm:text-sm whitespace-nowrap"
             >
               Accept All
             </button>

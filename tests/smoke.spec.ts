@@ -27,6 +27,7 @@ import { testConfig } from './test.config'
  */
 const allPages = [
   { path: './', name: 'Home' },
+  { path: 'need-help', name: 'Need Help' },
   { path: 'privacy-policy', name: 'Privacy Policy' },
   { path: 'cookie-policy', name: 'Cookie Policy' },
   { path: 'terms-of-service', name: 'Terms of Service' },

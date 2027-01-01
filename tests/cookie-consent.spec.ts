@@ -52,6 +52,50 @@ test.describe('Cookie Consent Banner', () => {
     await expect(banner.getByRole('link', { name: 'Cookie Policy' })).toBeVisible()
   })
 
+  test('stays compact on a 390px phone so it does not block page taps', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const banner = page.locator('[role="region"][aria-label="Cookie consent notice"]')
+    await expect(banner).toBeVisible()
+
+    // The banner used to be ~353px tall at this width and covered the
+    // Latest Teaching play button; compact layout must stay well under that.
+    const bannerBox = await banner.boundingBox()
+    expect(bannerBox).not.toBeNull()
+    expect(bannerBox!.height).toBeLessThan(240)
+
+    // All three actions fit on one row.
+    const boxes = []
+    for (const name of [
+      testConfig.cookieConsent.buttons.declineAll,
+      testConfig.cookieConsent.buttons.customize,
+      testConfig.cookieConsent.buttons.acceptAll,
+    ]) {
+      const box = await banner.getByRole('button', { name }).boundingBox()
+      expect(box).not.toBeNull()
+      boxes.push(box!)
+    }
+    expect(Math.abs(boxes[0].y - boxes[1].y)).toBeLessThan(2)
+    expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThan(2)
+
+    // The real Latest Teaching play target must be tappable on first visit,
+    // with the banner still showing: center it, confirm nothing covers its
+    // center, tap it, and verify the privacy-enhanced embed loads.
+    const play = page.locator('#playLatestVideo')
+    await play.scrollIntoViewIfNeeded()
+    const covered = await play.evaluate((el) => {
+      el.scrollIntoView({ block: 'center' })
+      const r = el.getBoundingClientRect()
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+      return !(top === el || el.contains(top))
+    })
+    expect(covered).toBe(false)
+    await play.click()
+    await expect(page.locator('#latestVideoThumb iframe')).toHaveAttribute(
+      'src',
+      /youtube-nocookie\.com\/embed\//
+    )
+  })
+
   test('should hide banner after clicking Accept All', async ({ page }) => {
     const banner = page.locator('[role="region"][aria-label="Cookie consent notice"]')
     await expect(banner).toBeVisible()

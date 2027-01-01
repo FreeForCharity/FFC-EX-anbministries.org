@@ -42,7 +42,7 @@ const warnings = []
 const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const APP_RESERVED = new Set(['api', '_components', '_lib'])
 const PLACEHOLDER_HOST = 'ffcworkingsite1.org'
-const GITHUB_PAGES_PROJECT_PATH = '/FFC-IN-Footer_Only_Template'
+const GITHUB_PAGES_PROJECT_PATH = '/FFC-EX-anbministries.org'
 const SECURITY_TXT_RFC3339 =
   /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(Z|[+-]\d{2}:\d{2})$/
 
@@ -1003,9 +1003,9 @@ async function checkSocialCard() {
     return
   }
 
-  if (!/assetPath\(\s*'\/og-card\.png'\s*\)/.test(metadataSource)) {
+  if (!/assetPath\(\s*'\/og-card\.png\?v=\d+'\s*\)/.test(metadataSource)) {
     errors.push(
-      "src/lib/siteMetadata.ts does not reference assetPath('/og-card.png'). A social card URL " +
+      "src/lib/siteMetadata.ts does not reference assetPath('/og-card.png?v=<version>'). A social card URL " +
         'written without assetPath() loses the GitHub Pages base path and 404s.'
     )
   }

@@ -2,12 +2,41 @@
 @import 'tailwindcss';
 
 :root {
-  /* Brand tokens */
-  --ffc-primary: #2a6682;
+  /* Brand tokens — primary is the deepened logo blue #0077B6 so white text on it
+     passes contrast (4.87:1); exact logo blue #00A3E8 and cream #EFE3AF are the
+     church-site accent tokens in src/components/church-site/content.ts. */
+  --ffc-primary: #0077b6;
   --ffc-accent: #f58629;
   --ffc-yellow: #f5c045;
   --ffc-black: #000000;
   --ffc-white: #ffffff;
+
+  /* Hero standard (Justin, Dec 31, 2026): every page hero uses the exact
+     fading blue gradient of the Watch/Listen hero (.anb-tp-hero) and the
+     home/Visit hero (.hero-main in content.ts) — bright logo blue at the
+     top-left fading to deep navy at the bottom-right, with the gold rule
+     along the bottom edge. Flat #0095D8 is the devotional / Kids-book
+     header blue only; it is NOT the website hero standard. Small text on
+     the gradient is white / #DCEEFF (Listen lead), never dark navy. */
+  --anb-hero-gradient: linear-gradient(135deg, #00a3e8 0%, #0077b6 30%, #004a82 72%, #00365e 100%);
+  --anb-hero-gold-rule: linear-gradient(90deg, #efe3af, #f5c045, #efe3af);
+
+  /* Page background standard (Justin, Jan 1, 2027): below the hero every
+     inner page sits on white, light or dark phone setting alike —
+     Devotionals showed dark navy under the gold rule while Kids Faith
+     showed white. Cards keep borders/shadows; intentional navy bands
+     (footer, Quick Links, vision) and light note insets stay as designed. */
+  --anb-page-bg: #ffffff;
+
+  /* Header height standard (Justin, Jan 1, 2027): the top bar (logo,
+     church name, Menu, Give) is the Watch-page height on every page,
+     homepage included — 68px: 10px top/bottom padding around the 48px
+     Menu/Give buttons. Hash pages (Home/About/Give/Devotionals) showed
+     a tight ~48px bar with the buttons crowding the edges because the
+     .wrap padding shorthand in content.ts wiped the nav's vertical
+     padding; SiteHeader standalone routes (Watch/Listen/Visit...) kept
+     the roomy bar. Both headers lock to this token. */
+  --anb-header-height: 68px;
 
   /* Layout */
   --ffc-container: 1248px;
@@ -40,6 +69,29 @@ body {
   font-family: var(--font-faustina), serif !important;
   background: var(--color-paper);
   color: var(--color-ink);
+}
+
+/*
+ * Obvious-clickable standard (Justin + Auditor, Dec 31, 2026): a link inside
+ * ordinary text must look tappable on a phone, not like plain words. The
+ * church-site stylesheet sets `a { color: inherit }` with no underline, and
+ * Tailwind preflight does the same, so inline phone / email / website /
+ * prose links read as plain text (Auditor FAIL: Visit phone number).
+ * Underline + bold is the signal; color is inherited on purpose so links on
+ * dark sections (footer, connect band) stay readable in both color schemes.
+ * Buttons, cards, nav, and the sticky quick-contact bar already look
+ * tappable by shape and keep their own `text-decoration: none` rules, which
+ * is why button classes are excluded here.
+ */
+:where(p, td, dd, figcaption, blockquote, address)
+  a:not([class*='btn']):not(.explore-card):not(.anb-devo-img-link),
+a[href^='tel:']:not([class*='btn']):not(.anb-sticky a):not(.anb-site-quick-bar a),
+a[href^='sms:']:not([class*='btn']):not(.anb-sticky a):not(.anb-site-quick-bar a),
+a[href^='mailto:']:not([class*='btn']):not(.anb-sticky a):not(.anb-site-quick-bar a) {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
 }
 #header {
   font-family: var(--font-open-sans), sans-serif !important;
@@ -188,7 +240,7 @@ body {
   color: #000000;
   border-radius: 0.375rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  outline: 2px solid #2a6682;
+  outline: 2px solid #0077b6;
   outline-offset: 2px;
   text-decoration: underline;
 }

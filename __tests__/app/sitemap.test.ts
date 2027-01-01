@@ -3,6 +3,11 @@ import nextConfig from '../../next.config'
 import sitemap, { routes } from '../../src/app/sitemap'
 import { canonicalPath, siteConfig, siteUrl, trailingSlash } from '../../src/lib/site.config'
 import { siteMetadata } from '../../src/lib/siteMetadata'
+import { metadata as needHelpMetadata } from '../../src/app/need-help/page'
+import { metadata as visitMetadata } from '../../src/app/visit/page'
+import { metadata as kidsFaithMetadata } from '../../src/app/kids-faith/page'
+import { metadata as helpAndHopeMetadata } from '../../src/app/help-and-hope/page'
+import { metadata as communityResourcesMetadata } from '../../src/app/community-resources/page'
 import { metadata as cookiePolicyMetadata } from '../../src/app/cookie-policy/page'
 import { metadata as donationPolicyMetadata } from '../../src/app/donation-policy/page'
 import { metadata as privacyPolicyMetadata } from '../../src/app/privacy-policy/page'
@@ -16,6 +21,11 @@ const TEST_BASE_PATH = '/Example-Project-Path'
 
 /** Metadata that owns the canonical tag for each sitemap route. */
 const metadataByRoute: Record<string, Metadata> = {
+  '/visit': visitMetadata,
+  '/need-help': needHelpMetadata,
+  '/kids-faith': kidsFaithMetadata,
+  '/help-and-hope': helpAndHopeMetadata,
+  '/community-resources': communityResourcesMetadata,
   '/': siteMetadata,
   '/privacy-policy': privacyPolicyMetadata,
   '/cookie-policy': cookiePolicyMetadata,

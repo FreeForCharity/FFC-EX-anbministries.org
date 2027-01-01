@@ -102,7 +102,7 @@ function makeFixture(
     wellKnown: payload(),
     rootSecurity: payload(),
     siteMetadata:
-      "const socialCard = { url: assetPath('/og-card.png'), width: 1200, height: 630 }\n",
+      "const socialCard = { url: assetPath('/og-card.png?v=1'), width: 1200, height: 630 }\n",
     // No public/CNAME by default: that is the state a freshly provisioned
     // charity repo is in, and the state the deploy reads as "project path".
     cname: null,
@@ -517,7 +517,7 @@ describe('social card guard', () => {
     const { status, output } = runDrift(
       fixture({
         siteMetadata:
-          "const socialCard = { url: assetPath('/og-card.png'), width: 512, height: 512 }\n",
+          "const socialCard = { url: assetPath('/og-card.png?v=1'), width: 512, height: 512 }\n",
       })
     )
 
@@ -535,12 +535,12 @@ describe('social card guard', () => {
     )
 
     expect(status).toBe(1)
-    expect(output).toContain("does not reference assetPath('/og-card.png')")
+    expect(output).toContain("does not reference assetPath('/og-card.png?v=<version>')")
   })
 
   it('fails when the dimensions are not declared at all', () => {
     const { status, output } = runDrift(
-      fixture({ siteMetadata: "const socialCard = { url: assetPath('/og-card.png') }\n" })
+      fixture({ siteMetadata: "const socialCard = { url: assetPath('/og-card.png?v=1') }\n" })
     )
 
     expect(status).toBe(1)
@@ -553,7 +553,7 @@ describe('social card guard', () => {
     const dir = makeFixture(
       {
         siteMetadata:
-          "const socialCard = { url: assetPath('/og-card.png'), width: 600, height: 315 }\n",
+          "const socialCard = { url: assetPath('/og-card.png?v=1'), width: 600, height: 315 }\n",
       },
       cardResizedTo(600, 315)
     )
