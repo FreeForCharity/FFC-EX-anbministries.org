@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { assetPath } from '@/lib/assetPath'
 
-// Tap-to-play facade for the Nov 29, 2026 salvation segment (43:10-44:09).
+// Tap-to-play facade for the exact faded salvation clip (Nov 29, 2026 segment).
 // Nothing loads from YouTube until the visitor taps; then the
 // youtube-nocookie embed replaces the facade. No autoplay on page load.
 export default function BeginningStepsVideo() {
@@ -13,7 +13,7 @@ export default function BeginningStepsVideo() {
     return (
       <iframe
         title="How to receive Jesus — Romans 10:9"
-        src="https://www.youtube-nocookie.com/embed/vVSnNwK9XoQ?start=2590&end=2649&rel=0&autoplay=1"
+        src="https://www.youtube-nocookie.com/embed/MwMpS_XvNiU?rel=0&autoplay=1"
         loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
@@ -27,7 +27,7 @@ export default function BeginningStepsVideo() {
       type="button"
       onClick={() => setPlaying(true)}
       data-analytics-event="video_play"
-      data-video-id="vVSnNwK9XoQ"
+      data-video-id="MwMpS_XvNiU"
       data-video-title="How to receive Jesus — Romans 10:9"
       aria-label="Play video: How to receive Jesus — Romans 10:9"
       style={{
