@@ -103,11 +103,11 @@ export default function HelpAndHopePage() {
                   Start the Need Help Form →
                 </Link>
                 <p>
-                  Call
+                  Call{' '}
                   <a className="under" href="tel:+13364023351" data-analytics-event="call_click">
                     336-402-3351
-                  </a>
-                  or email
+                  </a>{' '}
+                  or email{' '}
                   <a className="under" href="mailto:anbmins@gmail.com">
                     anbmins@gmail.com
                   </a>
@@ -144,7 +144,7 @@ export default function HelpAndHopePage() {
                 <div className="anb-std-label">Pick Your City</div>
                 <h2>Food &amp; Local Resources</h2>
                 <p>
-                  Verified help across the Triad — pick your city:
+                  Verified help across the Triad — pick your city:{' '}
                   <Link className="under" href="/community-resources/?city=greensboro">
                     Greensboro
                   </Link>
@@ -230,7 +230,7 @@ export default function HelpAndHopePage() {
             {/* Give stays below the welcome, never first. */}
             <section aria-label="Want to help someone else" className="anb-std-card">
               <p>
-                Want to help someone else?
+                Want to help someone else?{' '}
                 <Link className="under" href="/why-we-give/">
                   Why we give
                 </Link>
@@ -248,7 +248,7 @@ export default function HelpAndHopePage() {
                 Call{' '}
                 <a href="tel:+13364023351" data-analytics-event="call_click">
                   336-402-3351
-                </a>
+                </a>{' '}
                 or email <a href="mailto:anbmins@gmail.com">anbmins@gmail.com</a>
               </p>
               <p>

@@ -86,14 +86,14 @@ export default function WhyWeGivePage() {
                 Ways to give
               </Link>
               <p>
-                Questions about giving? Email
+                Questions about giving? Email{' '}
                 <a className="under" href="mailto:anbmins@gmail.com">
                   anbmins@gmail.com
-                </a>
-                or call
+                </a>{' '}
+                or call{' '}
                 <a className="under" href="tel:+13364023351" data-analytics-event="call_click">
                   336-402-3351
-                </a>
+                </a>{' '}
                 .
               </p>
             </section>
