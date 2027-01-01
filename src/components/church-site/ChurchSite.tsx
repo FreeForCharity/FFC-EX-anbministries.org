@@ -345,6 +345,14 @@ input,select,textarea{font-size:16px}body{padding-bottom:72px}.nav-links a,.mobi
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f7c948!important;outline-offset:3px}
 .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
 @media (min-width:861px){.menu-btn{display:none!important}}
+/* Header height standard (Justin, Jan 1, 2027): Watch-page top bar on
+   every page, homepage included — 68px (10px padding around 48px
+   Menu/Give). The .wrap padding shorthand in content.ts (0 18px, phone
+   gutters 0 24px) has the same specificity as .nav-in and comes later,
+   so it wiped the nav's vertical padding and Home showed a tight 48px
+   bar. .nav .nav-in outranks it; accessibilityCss is injected after
+   churchStyle. SiteHeader.tsx locks the same token. */
+.nav .nav-in{min-height:var(--anb-header-height,68px);padding-top:10px;padding-bottom:10px;box-sizing:border-box}
 /* Header consistency (issue #70): mirror SiteHeader.tsx exactly so Home matches Need Help, Watch and Listen at every width. */ .nav-in>.btn,.nav .btn-give{flex:0 0 auto;padding:10px 16px;min-height:48px;font-size:14px} @media (max-width:860px){.nav .wrap{padding:0 16px}.nav-in{gap:8px}.nav .logo{flex:1 1 auto;gap:9px}.nav .logo>span{min-width:0}.nav .logo-mark-img{width:40px;height:40px;flex:0 0 auto}.nav .menu-btn{display:inline-flex;flex:0 0 auto;margin:0;padding:10px 13px;min-height:48px;font-size:14px}.nav-in>.btn,.nav .btn-give{flex:0 0 auto;padding:10px 16px;min-height:48px;font-size:14px}} @media (max-width:480px){.nav-in{gap:6px}.nav .logo-mark-img{width:36px;height:36px}.nav .logo b{font-size:13.5px}.nav .logo small{font-size:9.5px;letter-spacing:.05em}.nav .logo .loc{display:none}.nav .menu-btn{padding:9px 11px!important}.nav-in>.btn,.nav .btn-give{padding:9px 13px!important}}
 img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

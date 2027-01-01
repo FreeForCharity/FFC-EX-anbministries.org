@@ -28,7 +28,7 @@ const headerCss = `
 .anb-site-nav *,.anb-site-quick-bar *{box-sizing:border-box}
 .anb-site-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #DCE8F2;color:#102A43}
 .anb-site-wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-.anb-site-nav-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.anb-site-nav-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;min-height:var(--anb-header-height,68px)}
 .anb-site-logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-width:0}
 .anb-site-logo-mark{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:0 0 auto;box-shadow:0 6px 16px rgba(0,163,232,.35);border:1px solid #DCE8F2}
 .anb-site-logo b{font-size:15px;line-height:1.1;display:block}

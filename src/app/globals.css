@@ -28,6 +28,16 @@
      (footer, Quick Links, vision) and light note insets stay as designed. */
   --anb-page-bg: #ffffff;
 
+  /* Header height standard (Justin, Jan 1, 2027): the top bar (logo,
+     church name, Menu, Give) is the Watch-page height on every page,
+     homepage included — 68px: 10px top/bottom padding around the 48px
+     Menu/Give buttons. Hash pages (Home/About/Give/Devotionals) showed
+     a tight ~48px bar with the buttons crowding the edges because the
+     .wrap padding shorthand in content.ts wiped the nav's vertical
+     padding; SiteHeader standalone routes (Watch/Listen/Visit...) kept
+     the roomy bar. Both headers lock to this token. */
+  --anb-header-height: 68px;
+
   /* Layout */
   --ffc-container: 1248px;
   --ffc-radius-xl: 20px;
