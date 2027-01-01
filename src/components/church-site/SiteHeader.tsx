@@ -44,8 +44,9 @@ const headerCss = `
 .anb-site-quick-bar a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:.5rem .25rem;border-radius:.5rem;font-weight:700;font-size:.9rem;line-height:1.2;text-decoration:none;background:#FFFFFF;color:#111827;text-align:center}
 .anb-site-quick-bar a:first-child{background:#EFE3AF}
 @media (prefers-color-scheme:dark){
-.anb-site-nav{background:rgba(11,30,51,.96);border-bottom-color:#1E3D5A;color:#EFF6FD}
-.anb-site-logo small{color:#A8BED3}
+.anb-site-nav{background:rgba(11,30,51,.96);border-bottom-color:#1E3D5A;color:#FFFFFF}
+.anb-site-logo,.anb-site-logo b{color:#FFFFFF}
+.anb-site-logo small{color:#DCEEFF}
 .anb-site-logo-mark{border-color:#1E3D5A}
 .anb-site-nav-links a:hover{background:#14365E;color:#FFFFFF}
 .anb-site-menu-btn{background:#0F2A47;border-color:#1E3D5A}

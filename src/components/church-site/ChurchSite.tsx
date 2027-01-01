@@ -353,6 +353,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
    bar. .nav .nav-in outranks it; accessibilityCss is injected after
    churchStyle. SiteHeader.tsx locks the same token. */
 .nav .nav-in{min-height:var(--anb-header-height,68px);padding-top:10px;padding-bottom:10px;box-sizing:border-box}
+/* Header church-name color (Justin, Jan 1, 2027 screenshot): in dark mode
+   content.ts flips the hash-page bar to dark navy rgba(11,30,51,.96) but
+   never flipped the name color, so "A New Beginning" stayed dark navy on
+   dark navy — missing/unreadable, "Triad Church of Faith" gray. White name
+   + pale-blue sub-line on the dark bar, matching SiteHeader standalone
+   routes. Light mode keeps dark navy name on the white bar. Name only;
+   68px height, logo, Menu and Give unchanged. */
+@media (prefers-color-scheme:dark){.nav .logo,.nav .logo b{color:#FFFFFF}.nav .logo small{color:#DCEEFF}}
 /* Header consistency (issue #70): mirror SiteHeader.tsx exactly so Home matches Need Help, Watch and Listen at every width. */ .nav-in>.btn,.nav .btn-give{flex:0 0 auto;padding:10px 16px;min-height:48px;font-size:14px} @media (max-width:860px){.nav .wrap{padding:0 16px}.nav-in{gap:8px}.nav .logo{flex:1 1 auto;gap:9px}.nav .logo>span{min-width:0}.nav .logo-mark-img{width:40px;height:40px;flex:0 0 auto}.nav .menu-btn{display:inline-flex;flex:0 0 auto;margin:0;padding:10px 13px;min-height:48px;font-size:14px}.nav-in>.btn,.nav .btn-give{flex:0 0 auto;padding:10px 16px;min-height:48px;font-size:14px}} @media (max-width:480px){.nav-in{gap:6px}.nav .logo-mark-img{width:36px;height:36px}.nav .logo b{font-size:13.5px}.nav .logo small{font-size:9.5px;letter-spacing:.05em}.nav .logo .loc{display:none}.nav .menu-btn{padding:9px 11px!important}.nav-in>.btn,.nav .btn-give{padding:9px 13px!important}}
 img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
