@@ -698,8 +698,8 @@ export default function CommunityResourcesFilter() {
         </p>
         <section
           style={{
-            background: '#0095D8',
-            borderBottom: '4px solid #004A82',
+            background: 'var(--anb-hero-gradient)',
+            borderBottom: '6px solid #E8C594',
             borderRadius: 16,
             padding: '20px',
             marginBottom: 8,
@@ -730,7 +730,15 @@ export default function CommunityResourcesFilter() {
           >
             Find Help Near You
           </h1>
-          <p style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>
+          <p
+            style={{
+              fontSize: 18,
+              fontWeight: 600,
+              margin: 0,
+              color: '#DCEEFF',
+              textShadow: '0 1px 10px rgba(0,47,82,.65)',
+            }}
+          >
             You don&rsquo;t have to carry it alone. Pick your city, then pick what you need.
           </p>
         </section>

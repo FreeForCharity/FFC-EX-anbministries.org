@@ -78,7 +78,7 @@ describe('Need Help page', () => {
     const styleText = Array.from(container.querySelectorAll('style'))
       .map((style) => style.textContent ?? '')
       .join(' ')
-    expect(styleText).toContain('.anb-nh-hero{background:#0095d8')
+    expect(styleText).toContain('.anb-nh-hero{background:var(--anb-hero-gradient)')
     expect(styleText).toContain('.anb-site-menu-btn')
   })
 })
