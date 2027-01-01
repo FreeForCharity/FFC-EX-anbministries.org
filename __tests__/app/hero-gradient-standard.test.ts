@@ -73,10 +73,15 @@ describe('hero gradient standard', () => {
     expect(content).not.toContain(
       '.give-hero{background:linear-gradient(135deg,#00A3E8 0%,#0077B6 30%,#004A82 72%,#00365E 100%);color:#fff;border-radius:22px'
     )
-    // Devotionals and Kids hash pages have the standard hero too.
-    expect(content).toContain('Past Devotionals, Week by Week')
+    // Kids hash page has the standard hero too. The Devotionals hero is
+    // built by the ChurchSite transform (only the intro inside .std-hero;
+    // Sunday banner and devotional viewers outside it).
     expect(content).toContain('A Free Coloring Page Every Week')
-    expect(content.match(/class="std-hero"/g)?.length).toBeGreaterThanOrEqual(4)
+    expect(content.match(/class="std-hero"/g)?.length).toBeGreaterThanOrEqual(3)
+    const churchSite = read('components/church-site/ChurchSite.tsx')
+    expect(churchSite).toContain('<div class="std-hero">$2<p class="kicker">Daily Devotionals')
+    expect(churchSite).toContain('Stay in the Word All Week</h2><p class="lead">A short devotional')
+    expect(churchSite).toContain('</p></div>$1<p class="kicker">Daily Devotionals • This Week</p>')
     // Kids Faith hero is a full-width band with an inner wrap, like Visit.
     const kids = read('app/kids-faith/page.tsx')
     expect(kids).toContain(
