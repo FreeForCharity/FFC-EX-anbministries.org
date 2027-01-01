@@ -92,7 +92,7 @@ describe('Need Help site header', () => {
     const nav = screen.getByRole('navigation', { name: 'Main', hidden: true })
     const links = Array.from(nav.querySelectorAll('a'))
     expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
-      ['Visit', '/#/plan-your-visit'],
+      ['Visit', '/visit/'],
       ['Watch', '/watch/'],
       ['Listen', '/listen/'],
       ['Devotionals', '/#/devotionals'],
