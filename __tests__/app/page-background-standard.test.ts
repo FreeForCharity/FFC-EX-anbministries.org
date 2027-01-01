@@ -21,10 +21,7 @@ describe('page background standard', () => {
     ['app/help-and-hope/page.tsx', '.anb-std{background:var(--anb-page-bg);'],
     ['app/why-we-give/page.tsx', '.anb-std{background:var(--anb-page-bg);'],
     ['app/kids-faith/page.tsx', '.anb-kids{background:var(--anb-page-bg);'],
-    [
-      'app/community-resources/CommunityResourcesFilter.tsx',
-      "background: 'var(--anb-page-bg)'",
-    ],
+    ['app/community-resources/CommunityResourcesFilter.tsx', "background: 'var(--anb-page-bg)'"],
     [
       'components/church-site/BrandedTeachingPage.tsx',
       'background:var(--anb-page-bg,#fff);color:#102A43',
