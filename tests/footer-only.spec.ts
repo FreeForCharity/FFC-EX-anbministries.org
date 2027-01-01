@@ -28,6 +28,11 @@ test.describe('Church Leadership', () => {
       { name: 'Annette Scales', role: 'Secretary' },
       { name: 'Justin Frazier', role: 'Ministry Team' },
     ]
+    await expect(leadership.locator('img[alt="Pastor James A. Frazier"]')).toBeVisible()
+    await expect(leadership.locator('img[alt="Co-Pastor Lorraine Frazier"]')).toBeVisible()
+    await expect(leadership.locator('img[alt="Justin Frazier"]')).toBeVisible()
+    await expect(leadership.locator('img[alt*="Annette"]')).toHaveCount(0)
+    await expect(leadership.locator('img[alt*="Kay"]')).toHaveCount(0)
     for (const member of roster) {
       await expect(leadership.getByRole('heading', { name: member.name })).toBeVisible()
       await expect(leadership.getByText(member.role, { exact: false }).first()).toBeVisible()
