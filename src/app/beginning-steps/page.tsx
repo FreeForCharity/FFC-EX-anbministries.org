@@ -1,6 +1,7 @@
 // Beginning Steps standard frame (Justin Jan 1, 2027: inset card/logo
 // plaque was not the standard). Full-width Watch/Listen fading-gradient
-// hero, breadcrumb, chips/buttons, white below gold rule, Steps 1-5 cards.
+// hero, breadcrumb, action buttons, white below gold rule, Steps 1-5 cards.
+// Jan 1, 2027: repeated informational white oval chips removed (Justin).
 // Approved wording unchanged. Exact clip MwMpS_XvNiU tap-to-play; no autoplay.
 import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
@@ -21,8 +22,6 @@ const stepsCss = `
 .anb-steps-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--anb-hero-gold-rule)}
 .anb-steps-crumb{font-size:15px;font-weight:700;color:#dceeff;margin:0;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-steps-crumb a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.anb-steps-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.anb-steps-chip{background:#fff;color:#16233f;border:2px solid #004a82;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:800}
 .anb-steps-hero{background:var(--anb-hero-gradient);color:#fff;position:relative;padding:20px 0 26px}
 .anb-steps-hero .anb-steps-eyebrow{display:inline-block;background:#16233f;color:#efe3af;padding:7px 13px;border-radius:999px;letter-spacing:.08em;font-weight:800;font-size:12px;margin:16px 0 0;text-transform:uppercase}
 .anb-steps h1{font-size:46px;line-height:1.05;margin:8px 0 10px}
@@ -80,11 +79,6 @@ export default function BeginningStepsPage() {
             <p>
               <strong>Start with Step 1. The rest is here when you are ready.</strong>
             </p>
-            <div className="anb-steps-chips">
-              <span className="anb-steps-chip">Start with Step 1</span>
-              <span className="anb-steps-chip">Pastors James &amp; Lorraine Frazier</span>
-              <span className="anb-steps-chip">Stokesdale, NC</span>
-            </div>
             <a className="anb-steps-btn cream" href="#step1">
               How to Receive Jesus ↓
             </a>
