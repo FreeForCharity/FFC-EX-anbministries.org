@@ -712,354 +712,354 @@ export default function CommunityResourcesFilter() {
               </Link>{' '}
               &gt; <span aria-current="page">Community Resources</span>
             </nav>
-          <p
-            style={{
-              display: 'inline-block',
-              background: '#16233f',
-              color: '#efe3af',
-              padding: '6px 12px',
-              borderRadius: 999,
-              fontSize: 12,
-              letterSpacing: 1,
-              fontWeight: 700,
-              margin: 0,
-            }}
-          >
-            FOOD &amp; LOCAL RESOURCES
-          </p>
-          <h1
-            style={{
-              fontSize: 42,
-              lineHeight: 1.05,
-              margin: '10px 0 6px',
-              color: '#FFFFFF',
-            }}
-          >
-            Find Help Near You
-          </h1>
-          <p
-            style={{
-              fontSize: 18,
-              fontWeight: 600,
-              margin: 0,
-              color: '#DCEEFF',
-              textShadow: '0 1px 10px rgba(0,47,82,.65)',
-            }}
-          >
-            You don&rsquo;t have to carry it alone. Pick your city, then pick what you need.
-          </p>
-          </div>
-        </section>
-        <div style={{ maxWidth: 880, margin: '0 auto', padding: '22px 20px 72px' }}>
-        <CrisisBar />
-        <p>
-          A New Beginning does not offer utility or bill-payment help &mdash; we cannot pay
-          electric, gas, water, rent or other bills. For bill help, call NC 211 or the organizations
-          below. We cannot guarantee aid from any listing; if you tell us what you need, we reply
-          within 2 business days and will help you find who can help.
-        </p>
-
-        <p
-          style={{
-            fontSize: 13,
-            fontWeight: 800,
-            letterSpacing: 1,
-            color: '#0077b6',
-            margin: '18px 0 4px',
-          }}
-        >
-          STEP 1
-        </p>
-        <h2 style={{ margin: '0 0 12px' }}>Pick your city</h2>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-            gap: 10,
-          }}
-          role="group"
-          aria-label="City"
-        >
-          {cities.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              aria-pressed={city === c.id}
-              onClick={() => {
-                setCity(c.id)
-                setShowAll(false)
-              }}
-              style={cityButtonStyle(city === c.id)}
-            >
-              {c.label}
-              <span
-                style={{
-                  display: 'block',
-                  marginTop: 5,
-                  fontWeight: 700,
-                  fontSize: 13,
-                  color: city === c.id ? '#efe3af' : '#52657d',
-                }}
-              >
-                {c.id === 'all' ? c.county : `${c.county} · ${localCount(c.id)}`}
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <p
-          style={{
-            fontSize: 13,
-            fontWeight: 800,
-            letterSpacing: 1,
-            color: '#0077b6',
-            margin: '18px 0 4px',
-          }}
-        >
-          STEP 2
-        </p>
-        <h2 style={{ margin: '0 0 12px' }}>What do you need?</h2>
-        <div
-          style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}
-          role="group"
-          aria-label="Kind of help"
-        >
-          {types.map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={type === t}
-              onClick={() => {
-                setType(t)
-                setShowAll(false)
-              }}
-              style={chipStyle(type === t)}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-
-        <p aria-live="polite" style={{ marginTop: 24, color: '#334155' }}>
-          Showing {shown.length} {shown.length === 1 ? 'listing' : 'listings'} &mdash; {cityLabel}
-          {type !== 'All help' ? ` · ${type}` : ''}. A few NC programs, like 211, show under every
-          city.{' '}
-          {(city !== 'all' || type !== 'All help') && (
-            <button
-              type="button"
-              onClick={() => {
-                setCity('all')
-                setType('All help')
-                setShowAll(false)
-              }}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: '#006da8',
-                fontWeight: 700,
-                fontSize: 16,
-                cursor: 'pointer',
-                textDecoration: 'underline',
-                minHeight: 44,
-              }}
-            >
-              Clear filters
-            </button>
-          )}
-        </p>
-
-        {type === 'Bills' && (
-          <p
-            role="note"
-            style={{
-              background: '#FFFFFF',
-              borderLeft: '6px solid #0095D8',
-              borderRadius: 12,
-              padding: '13px 16px',
-              fontWeight: 600,
-            }}
-          >
-            &ldquo;Bills&rdquo; shows local organizations that may help &mdash; the church does not
-            pay bills, and aid is not guaranteed. Call to confirm before you travel.
-          </p>
-        )}
-
-        {showEmptyState && (
-          <section
-            aria-label="No verified local listings yet"
-            style={{
-              background: '#FFFFFF',
-              color: '#334155',
-              borderRadius: 16,
-              padding: 20,
-              marginBottom: 16,
-            }}
-          >
-            <h3 style={{ marginTop: 0, color: '#002f52' }}>No verified listings here yet.</h3>
-            <p>
-              We have not verified a{type !== 'All help' ? ` ${type}` : ''} listing in {cityLabel}{' '}
-              yet, and we won&rsquo;t post one until we have checked it. Please call{' '}
-              <a href="tel:211" style={{ fontWeight: 700 }}>
-                NC 211 (dial 2-1-1)
-              </a>{' '}
-              for free, confidential local help today &mdash; or tell us what you need and we reply
-              within 2 business days.
-              {everywhere.length > 0 ? ' A few NC programs, like 211, are listed below.' : ''}
-            </p>
             <p
               style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '4px 20px',
+                display: 'inline-block',
+                background: '#16233f',
+                color: '#efe3af',
+                padding: '6px 12px',
+                borderRadius: 999,
+                fontSize: 12,
+                letterSpacing: 1,
+                fontWeight: 700,
                 margin: 0,
               }}
             >
-              <a
-                href="tel:211"
-                style={{
-                  fontWeight: 700,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  minHeight: 44,
-                }}
-              >
-                Call NC 211
-              </a>
-              <Link
-                href="/need-help/"
-                style={{
-                  fontWeight: 700,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  minHeight: 44,
-                }}
-              >
-                Tell us what you need
-              </Link>
+              FOOD &amp; LOCAL RESOURCES
             </p>
-          </section>
-        )}
+            <h1
+              style={{
+                fontSize: 42,
+                lineHeight: 1.05,
+                margin: '10px 0 6px',
+                color: '#FFFFFF',
+              }}
+            >
+              Find Help Near You
+            </h1>
+            <p
+              style={{
+                fontSize: 18,
+                fontWeight: 600,
+                margin: 0,
+                color: '#DCEEFF',
+                textShadow: '0 1px 10px rgba(0,47,82,.65)',
+              }}
+            >
+              You don&rsquo;t have to carry it alone. Pick your city, then pick what you need.
+            </p>
+          </div>
+        </section>
+        <div style={{ maxWidth: 880, margin: '0 auto', padding: '22px 20px 72px' }}>
+          <CrisisBar />
+          <p>
+            A New Beginning does not offer utility or bill-payment help &mdash; we cannot pay
+            electric, gas, water, rent or other bills. For bill help, call NC 211 or the organizations
+            below. We cannot guarantee aid from any listing; if you tell us what you need, we reply
+            within 2 business days and will help you find who can help.
+          </p>
 
-        <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 16 }}>
-          {visible.map((r) => (
-            <li
-              key={`${r.area}-${r.name}-${r.place}`}
+          <p
+            style={{
+              fontSize: 13,
+              fontWeight: 800,
+              letterSpacing: 1,
+              color: '#0077b6',
+              margin: '18px 0 4px',
+            }}
+          >
+            STEP 1
+          </p>
+          <h2 style={{ margin: '0 0 12px' }}>Pick your city</h2>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gap: 10,
+            }}
+            role="group"
+            aria-label="City"
+          >
+            {cities.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={city === c.id}
+                onClick={() => {
+                  setCity(c.id)
+                  setShowAll(false)
+                }}
+                style={cityButtonStyle(city === c.id)}
+              >
+                {c.label}
+                <span
+                  style={{
+                    display: 'block',
+                    marginTop: 5,
+                    fontWeight: 700,
+                    fontSize: 13,
+                    color: city === c.id ? '#efe3af' : '#52657d',
+                  }}
+                >
+                  {c.id === 'all' ? c.county : `${c.county} · ${localCount(c.id)}`}
+                </span>
+              </button>
+            ))}
+        </div>
+
+          <p
+            style={{
+              fontSize: 13,
+              fontWeight: 800,
+              letterSpacing: 1,
+              color: '#0077b6',
+              margin: '18px 0 4px',
+            }}
+          >
+            STEP 2
+          </p>
+          <h2 style={{ margin: '0 0 12px' }}>What do you need?</h2>
+          <div
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}
+            role="group"
+            aria-label="Kind of help"
+          >
+            {types.map((t) => (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={type === t}
+                onClick={() => {
+                  setType(t)
+                  setShowAll(false)
+                }}
+                style={chipStyle(type === t)}
+              >
+                {t}
+              </button>
+            ))}
+        </div>
+
+          <p aria-live="polite" style={{ marginTop: 24, color: '#334155' }}>
+            Showing {shown.length} {shown.length === 1 ? 'listing' : 'listings'} &mdash; {cityLabel}
+            {type !== 'All help' ? ` · ${type}` : ''}. A few NC programs, like 211, show under every
+            city.{' '}
+            {(city !== 'all' || type !== 'All help') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCity('all')
+                  setType('All help')
+                  setShowAll(false)
+                }}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: '#006da8',
+                  fontWeight: 700,
+                  fontSize: 16,
+                  cursor: 'pointer',
+                  textDecoration: 'underline',
+                  minHeight: 44,
+                }}
+              >
+                Clear filters
+              </button>
+            )}
+          </p>
+
+          {type === 'Bills' && (
+            <p
+              role="note"
+              style={{
+                background: '#FFFFFF',
+                borderLeft: '6px solid #0095D8',
+                borderRadius: 12,
+                padding: '13px 16px',
+                fontWeight: 600,
+              }}
+            >
+              &ldquo;Bills&rdquo; shows local organizations that may help &mdash; the church does not
+              pay bills, and aid is not guaranteed. Call to confirm before you travel.
+            </p>
+          )}
+
+          {showEmptyState && (
+            <section
+              aria-label="No verified local listings yet"
               style={{
                 background: '#FFFFFF',
                 color: '#334155',
-                border: '1px solid #dbe7f3',
                 borderRadius: 16,
                 padding: 20,
+                marginBottom: 16,
               }}
             >
-              <p
-                style={{
-                  margin: '0 0 4px',
-                  color: '#004a82',
-                  fontSize: 13,
-                  fontWeight: 700,
-                  letterSpacing: 1,
-                  textTransform: 'uppercase',
-                }}
-              >
-                {r.displayType ?? [r.type, ...(r.alsoTypes ?? [])].join(' · ')}
+              <h3 style={{ marginTop: 0, color: '#002f52' }}>No verified listings here yet.</h3>
+              <p>
+                We have not verified a{type !== 'All help' ? ` ${type}` : ''} listing in {cityLabel}{' '}
+                yet, and we won&rsquo;t post one until we have checked it. Please call{' '}
+                <a href="tel:211" style={{ fontWeight: 700 }}>
+                  NC 211 (dial 2-1-1)
+                </a>{' '}
+                for free, confidential local help today &mdash; or tell us what you need and we reply
+                within 2 business days.
+                {everywhere.length > 0 ? ' A few NC programs, like 211, are listed below.' : ''}
               </p>
-              <h3 style={{ margin: '0 0 6px', color: '#002f52' }}>{r.name}</h3>
-              <p style={{ margin: '0 0 8px', fontWeight: 700 }}>{r.place}</p>
-              <p style={{ margin: '0 0 8px' }}>{r.detail}</p>
               <p
                 style={{
-                  margin: 0,
                   display: 'flex',
                   flexWrap: 'wrap',
-                  alignItems: 'center',
-                  gap: '10px 20px',
+                  gap: '4px 20px',
+                  margin: 0,
                 }}
               >
-                {/* Call button with the number still listed (Justin,
-                    Dec 31, 2026); website stays an underlined link.
-                    No per-listing email unless an organization needs it. */}
                 <a
-                  href={r.phoneHref}
-                  className="anb-call-btn"
+                  href="tel:211"
                   style={{
+                    fontWeight: 700,
                     display: 'inline-flex',
                     alignItems: 'center',
-                    minHeight: 48,
-                    padding: '12px 20px',
-                    borderRadius: 999,
-                    background: '#0077b6',
-                    color: '#FFFFFF',
-                    fontWeight: 800,
-                    fontSize: 17,
-                    lineHeight: 1.25,
-                    textDecoration: 'none',
+                    minHeight: 44,
                   }}
                 >
-                  {/^[\d(]/.test(r.phoneLabel) ? `Call ${r.phoneLabel}` : r.phoneLabel}
+                  Call NC 211
                 </a>
-                {r.websiteHref && r.websiteLabel && (
+                <Link
+                  href="/need-help/"
+                  style={{
+                    fontWeight: 700,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    minHeight: 44,
+                  }}
+                >
+                  Tell us what you need
+                </Link>
+              </p>
+            </section>
+          )}
+
+          <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 16 }}>
+            {visible.map((r) => (
+              <li
+                key={`${r.area}-${r.name}-${r.place}`}
+                style={{
+                  background: '#FFFFFF',
+                  color: '#334155',
+                  border: '1px solid #dbe7f3',
+                  borderRadius: 16,
+                  padding: 20,
+                }}
+              >
+                <p
+                  style={{
+                    margin: '0 0 4px',
+                    color: '#004a82',
+                    fontSize: 13,
+                    fontWeight: 700,
+                    letterSpacing: 1,
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {r.displayType ?? [r.type, ...(r.alsoTypes ?? [])].join(' · ')}
+                </p>
+                <h3 style={{ margin: '0 0 6px', color: '#002f52' }}>{r.name}</h3>
+                <p style={{ margin: '0 0 8px', fontWeight: 700 }}>{r.place}</p>
+                <p style={{ margin: '0 0 8px' }}>{r.detail}</p>
+                <p
+                  style={{
+                    margin: 0,
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    gap: '10px 20px',
+                  }}
+                >
+                  {/* Call button with the number still listed (Justin,
+                      Dec 31, 2026); website stays an underlined link.
+                      No per-listing email unless an organization needs it. */}
                   <a
-                    href={r.websiteHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={r.phoneHref}
+                    className="anb-call-btn"
                     style={{
-                      fontWeight: 700,
-                      color: '#006da8',
                       display: 'inline-flex',
                       alignItems: 'center',
-                      minHeight: 44,
-                      textDecoration: 'underline',
-                      textDecorationThickness: 2,
-                      textUnderlineOffset: 3,
+                      minHeight: 48,
+                      padding: '12px 20px',
+                      borderRadius: 999,
+                      background: '#0077b6',
+                      color: '#FFFFFF',
+                      fontWeight: 800,
+                      fontSize: 17,
+                      lineHeight: 1.25,
+                      textDecoration: 'none',
                     }}
                   >
-                    {r.websiteLabel}
+                    {/^[\d(]/.test(r.phoneLabel) ? `Call ${r.phoneLabel}` : r.phoneLabel}
                   </a>
-                )}
-              </p>
-              <p style={{ margin: '8px 0 0', fontSize: 14 }}>Verified on: {r.verifiedOn}</p>
-            </li>
-          ))}
-        </ul>
+                  {r.websiteHref && r.websiteLabel && (
+                    <a
+                      href={r.websiteHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        fontWeight: 700,
+                        color: '#006da8',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        minHeight: 44,
+                        textDecoration: 'underline',
+                        textDecorationThickness: 2,
+                        textUnderlineOffset: 3,
+                      }}
+                    >
+                      {r.websiteLabel}
+                    </a>
+                  )}
+                </p>
+                <p style={{ margin: '8px 0 0', fontSize: 14 }}>Verified on: {r.verifiedOn}</p>
+              </li>
+            ))}
+          </ul>
 
-        {shown.length > 5 && (
-          <p style={{ textAlign: 'center', margin: '20px 0 4px' }}>
-            <button
-              type="button"
-              aria-expanded={showAll}
-              onClick={() => setShowAll((v) => !v)}
-              style={{
-                minHeight: 52,
-                padding: '13px 26px',
-                borderRadius: 999,
-                border: '2px solid #0095D8',
-                background: showAll ? '#FFFFFF' : '#0095D8',
-                color: showAll ? '#16233f' : '#FFFFFF',
-                fontWeight: 800,
-                fontSize: 17,
-                cursor: 'pointer',
-              }}
-            >
-              {showAll ? 'Show less' : `Show all ${shown.length}`}
-            </button>
+          {shown.length > 5 && (
+            <p style={{ textAlign: 'center', margin: '20px 0 4px' }}>
+              <button
+                type="button"
+                aria-expanded={showAll}
+                onClick={() => setShowAll((v) => !v)}
+                style={{
+                  minHeight: 52,
+                  padding: '13px 26px',
+                  borderRadius: 999,
+                  border: '2px solid #0095D8',
+                  background: showAll ? '#FFFFFF' : '#0095D8',
+                  color: showAll ? '#16233f' : '#FFFFFF',
+                  fontWeight: 800,
+                  fontSize: 17,
+                  cursor: 'pointer',
+                }}
+              >
+                {showAll ? 'Show less' : `Show all ${shown.length}`}
+              </button>
+            </p>
+          )}
+
+          <CrisisBar />
+          <p>
+            Still not sure?{' '}
+            <Link href="/need-help/" style={{ color: '#006da8', fontWeight: 700 }}>
+              Tell us what you need
+            </Link>{' '}
+            &mdash; we reply within 2 business days, and we cannot guarantee aid. Or visit us Sunday
+            10:45 a.m. in Stokesdale &mdash; come as you are.
           </p>
-        )}
-
-        <CrisisBar />
-        <p>
-          Still not sure?{' '}
-          <Link href="/need-help/" style={{ color: '#006da8', fontWeight: 700 }}>
-            Tell us what you need
-          </Link>{' '}
-          &mdash; we reply within 2 business days, and we cannot guarantee aid. Or visit us Sunday
-          10:45 a.m. in Stokesdale &mdash; come as you are.
-        </p>
-        <p style={{ marginTop: 36 }}>
-          <Link href="/" style={{ color: '#006da8', fontWeight: 700 }}>
-            Back to the home page
-          </Link>
-        </p>
+          <p style={{ marginTop: 36 }}>
+            <Link href="/" style={{ color: '#006da8', fontWeight: 700 }}>
+              Back to the home page
+            </Link>
+          </p>
         </div>
       </main>
     </div>
