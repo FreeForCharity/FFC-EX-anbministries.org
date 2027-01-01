@@ -17,6 +17,11 @@ type SitemapEntry = {
  */
 export const routes: readonly SitemapEntry[] = [
   { path: '/', changeFrequency: 'weekly', priority: 1.0 },
+  { path: '/visit', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/need-help', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/kids-faith', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/help-and-hope', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/community-resources', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/cookie-policy', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/terms-of-service', changeFrequency: 'yearly', priority: 0.2 },

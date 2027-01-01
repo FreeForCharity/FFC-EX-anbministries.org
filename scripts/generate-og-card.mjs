@@ -2,8 +2,12 @@
 /**
  * Renders public/og-card.png -- the 1200x630 social card.
  *
- * Run after changing name, tagline, shortDescription or themeColor in
- * site.config.ts:
+ * The card shows the exact website banner logo
+ * (public/church-assets/anb-logo-large.jpg, the wide blue banner on the
+ * homepage) uncropped and undistorted, rather than a recreated
+ * logo-and-text layout.
+ *
+ * Run after changing the banner, tagline or url:
  *
  *   pnpm run og:card
  *
@@ -31,7 +35,7 @@
  * The font is ImageResponse's bundled sans face -- deliberately no font file
  * and no network fetch, so this runs in CI and offline.
  */
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import React from 'react'
@@ -43,6 +47,8 @@ const OUTPUT = path.join(ROOT, 'public', 'og-card.png')
 
 export const CARD_WIDTH = 1200
 export const CARD_HEIGHT = 630
+export const LOGO_BLUE = '#00a2eb'
+export const CREAM = '#f3e5c3'
 
 /**
  * Relative luminance per WCAG 2.1, for a `#rrggbb` string.
@@ -70,15 +76,17 @@ export function relativeLuminance(hex) {
  * light-on-dark: themeColor is the browser-UI colour, and this template ships
  * `#ffffff`. White text on a white card is not a subtle degradation -- it is
  * an empty image, and nothing downstream would report it, because a 1200x630
- * PNG of the right size is exactly what every check looks for.
+ * PNG of the right size is exactly what every other check looks for. The one exception is the approved preview (#46): cream text and middle rule on the exact logo blue.
  */
 export function cardPalette(backgroundHex) {
+  if (String(backgroundHex).trim().toLowerCase() === LOGO_BLUE)
+    return { title: CREAM, accent: CREAM, body: CREAM, footnote: CREAM }
   const luminance = relativeLuminance(backgroundHex)
-  const isLight = luminance !== null && luminance > 0.4
+  const isLight = luminance !== null && luminance > 0.19 // dark text wins above this
 
   return isLight
-    ? { title: '#0b1020', accent: '#0f766e', body: '#374151', footnote: '#4b5563' }
-    : { title: '#ffffff', accent: '#5eead4', body: '#c7cbe0', footnote: '#9aa1c0' }
+    ? { title: '#0b1020', accent: '#0a2f6e', body: '#1f2937', footnote: '#0b1020' }
+    : { title: '#ffffff', accent: '#f3e5c3', body: '#e6edfb', footnote: '#f3e5c3' }
 }
 
 const el = React.createElement
@@ -93,8 +101,12 @@ export function cardFootnote(siteConfig) {
   return `Supported by ${siteConfig.supportedBy.name}${ein ? ` · EIN ${ein}` : ''}`
 }
 
-export function cardElement(siteConfig, description) {
-  const palette = cardPalette(siteConfig.themeColor)
+export function cardElement(siteConfig, description, bannerSrc) {
+  const background = LOGO_BLUE // exact logo blue (the banner's dominant blue), not darker
+  const palette = cardPalette(background)
+  // The description is intentionally not rendered: the exact website banner
+  // already carries the full church name, large and readable at preview size.
+  void description
 
   return el(
     'div',
@@ -102,47 +114,57 @@ export function cardElement(siteConfig, description) {
       style: {
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 40,
         width: '100%',
         height: '100%',
-        padding: '72px 80px',
-        backgroundColor: siteConfig.themeColor,
+        padding: '48px',
+        backgroundColor: background,
         color: palette.title,
       },
     },
-    // A rule rather than a logo: the template ships no wordmark, and blowing
-    // the 512px app icon up to card size is the artefact this card replaces.
-    // A fork with a wordmark can swap this one element for an <img>.
-    el('div', {
-      style: { display: 'flex', width: 120, height: 10, backgroundColor: palette.accent },
-    }),
+    // The exact website banner logo (2048x446), scaled to the card width
+    // with its aspect ratio preserved: uncropped and undistorted.
+    bannerSrc
+      ? el('img', {
+          src: bannerSrc,
+          width: 1104,
+          height: 240,
+          style: { display: 'flex', width: 1104, height: 240, objectFit: 'contain' },
+        })
+      : null,
     el(
       'div',
-      { style: { display: 'flex', flexDirection: 'column' } },
-      el('div', { style: { display: 'flex', fontSize: 84, lineHeight: 1.05 } }, siteConfig.name),
-      el(
-        'div',
-        { style: { display: 'flex', fontSize: 38, marginTop: 18, color: palette.accent } },
-        siteConfig.tagline
-      ),
+      { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 } },
+      el('div', {
+        style: {
+          display: 'flex',
+          width: 240,
+          height: 4,
+          borderRadius: 2,
+          backgroundColor: palette.accent,
+        },
+      }),
       el(
         'div',
         {
           style: {
             display: 'flex',
-            fontSize: 28,
-            marginTop: 26,
-            lineHeight: 1.4,
-            color: palette.body,
+            fontSize: 40,
+            fontWeight: 600,
+            lineHeight: 1.1,
+            textAlign: 'center',
+            color: palette.accent,
           },
         },
-        description
+        siteConfig.tagline
+      ),
+      el(
+        'div',
+        { style: { display: 'flex', fontSize: 28, color: palette.footnote } },
+        siteConfig.url.replace('https://', '')
       )
-    ),
-    el(
-      'div',
-      { style: { display: 'flex', fontSize: 24, color: palette.footnote } },
-      cardFootnote(siteConfig)
     )
   )
 }
@@ -176,7 +198,9 @@ if (isMainModule(import.meta.url, process.argv[1])) {
     pathToFileURL(path.join(ROOT, 'src', 'lib', 'site.config.ts')).href
   )
 
-  const response = new ImageResponse(cardElement(siteConfig, cardDescription()), {
+  const banner = await readFile(path.join(ROOT, 'public', 'church-assets', 'anb-logo-large.jpg'))
+  const bannerSrc = `data:image/jpeg;base64,${banner.toString('base64')}`
+  const response = new ImageResponse(cardElement(siteConfig, cardDescription(), bannerSrc), {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
   })

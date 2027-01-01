@@ -1,6 +1,7 @@
 import './globals.css'
 import Footer from './../components/footer'
 import CookieConsent from './../components/cookie-consent'
+import ConversionTracking from './../components/conversion-tracking'
 import GoogleTagManager from './../components/google-tag-manager'
 import { siteConfig } from '@/lib/site.config'
 import {
@@ -26,7 +27,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://stats.g.doubleclick.net https://connect.facebook.net https://www.facebook.com https://www.clarity.ms https://*.clarity.ms",
-  'frame-src https://www.googletagmanager.com',
+  'frame-src https://www.googletagmanager.com https://www.youtube-nocookie.com',
   "media-src 'self' blob: https:",
   "object-src 'none'",
   "base-uri 'self'",
@@ -106,6 +107,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <CookieConsent />
+        <ConversionTracking />
         {/* <PopupsRootClient /> */}
         {/* </PopupProvider> */}
       </body>

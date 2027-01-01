@@ -63,7 +63,7 @@ describe('social card', () => {
   })
 
   it('is the generated card, not the square app icon', () => {
-    expect(image.url).toMatch(/\/og-card\.png$/)
+    expect(image.url).toMatch(/\/og-card\.png\?v=\d+$/)
     expect(image.url).not.toContain('web-app-manifest')
   })
 
