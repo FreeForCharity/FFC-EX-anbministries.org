@@ -18,7 +18,7 @@ import { replaceLocation } from '../../src/lib/replaceLocation'
 describe('website ideas preview pages', () => {
   it('renders Help & Hope routes with giving below the welcome', () => {
     render(<HelpAndHopePage />)
-    expect(screen.getByRole('heading', { name: 'Help & Hope' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: "You don't have to carry it alone." })).toBeInTheDocument()
     expect(screen.getAllByText(/reply within 2 business days/i).length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: /I Need Help/ })).toHaveAttribute('href', '/need-help')
     expect(screen.getByRole('link', { name: /New to Faith/ })).toHaveAttribute(
