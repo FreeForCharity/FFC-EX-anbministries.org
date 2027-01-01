@@ -56,7 +56,7 @@ describe('website ideas preview pages', () => {
     const frame = screen.getByTitle('How to receive Jesus — Romans 10:9')
     expect(frame).toHaveAttribute(
       'src',
-      'https://www.youtube-nocookie.com/embed/vVSnNwK9XoQ?start=2590&end=2649&rel=0&autoplay=1'
+      'https://www.youtube-nocookie.com/embed/MwMpS_XvNiU?rel=0&autoplay=1'
     )
     expect(container.querySelector('video')).toBeNull()
     expect(screen.getAllByRole('link', { name: 'Message Us' })[0]).toHaveAttribute(
