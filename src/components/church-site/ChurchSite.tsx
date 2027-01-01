@@ -190,9 +190,11 @@ function withHomeUpdates(text: string) {
       /(<a[^>]*href="[^"]*#\/our-story"[^>]*>About<\/a>)/,
       `<a href="${basePath}/kids-faith/">Kids &amp; Families</a><a href="${basePath}/help-and-hope/">Help &amp; Hope</a>$1`
     )
+    // Visit standard page lives at /visit/ (Justin approved Dec 31, 2026);
+    // the menu link lands there, not on the old hash route.
     .replace(
-      /(<a[^>]*href="[^"]*#\/plan-your-visit"[^>]*>Visit<\/a>)/,
-      `$1<a href="${basePath}/watch/">Watch</a><a href="${basePath}/listen/">Listen</a>`
+      /(<a[^>]*href=")[^"]*#\/plan-your-visit("[^>]*>Visit<\/a>)/,
+      `$1${basePath}/visit/$2<a href="${basePath}/watch/">Watch</a><a href="${basePath}/listen/">Listen</a>`
     )
     // Justin (Dec 30, 2026): the Watch · Listen · Read heading links were not
     // obviously clickable and the homepage Latest Teaching card had no Listen
@@ -443,7 +445,7 @@ export default function ChurchSite() {
             <h3>Quick Links</h3>
             <ul className="anb-links">
               <li>
-                <a href="#/plan-your-visit">Plan Your Visit</a>
+                <a href={`${basePath}/visit/`}>Plan Your Visit</a>
               </li>
               <li>
                 <a href="https://youtu.be/NVlE5Q57kzg" target="_blank" rel="noopener noreferrer">
