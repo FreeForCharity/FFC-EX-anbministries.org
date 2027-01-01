@@ -158,9 +158,12 @@ function withHomeUpdates(text: string) {
     .replace(/The QR codes are generated in your browser[^<]*/g, '')
     // Devotionals page: current week only in the main area; past weeks
     // (Dec 21-26, then the older week tabs) sit below under the archive heading.
+    // Full-width top hero like Visit (Justin, Dec 31, 2026): only the
+    // breadcrumb/kicker/title/intro are inside .std-hero; the Sunday banner,
+    // devotional viewers, and archive controls stay outside it.
     .replace(
-      /<p class="kicker">Devotionals Archive • Past Weeks<\/p>\s*<h2>Past Devotionals, Week by Week<\/h2>\s*(<p class="lead">[\s\S]*?<\/p>)/,
-      `<p class="kicker">Daily Devotionals • This Week</p>${devotionalSection(
+      /(<div class="sunday-banner" id="sundayBanner"[\s\S]*?<\/div>)\s*(<p class="crumbs">[\s\S]*?<\/p>)\s*<p class="kicker">Devotionals Archive • Past Weeks<\/p>\s*<h2>Past Devotionals, Week by Week<\/h2>\s*(<p class="lead">[\s\S]*?<\/p>)/,
+      `<div class="std-hero">$2<p class="kicker">Daily Devotionals • Monday – Saturday</p><h2>Stay in the Word All Week</h2><p class="lead">A short devotional every morning, Monday through Saturday, drawn from Sunday's teaching — scripture, reflection, prayer, and one question to carry into your day.</p></div>$1<p class="kicker">Daily Devotionals • This Week</p>${devotionalSection(
         "This Week's Daily Devotionals — Dec 28, 2026 – Jan 2, 2027",
         'devotionals-current',
         currentDevotionalIntro,
@@ -168,7 +171,7 @@ function withHomeUpdates(text: string) {
         currentDevotionalDays,
         'mon',
         '#past-devotionals'
-      )}<p class="kicker">Devotionals Archive • Past Weeks</p><h2 id="past-devotionals">Past Devotionals, Week by Week</h2>$1${devotionalSection(
+      )}<p class="kicker">Devotionals Archive • Past Weeks</p><h2 id="past-devotionals">Past Devotionals, Week by Week</h2>$3${devotionalSection(
         'Week of Dec 21 – 26, 2026'
       )}`
     )
