@@ -49,12 +49,14 @@ describe('Community Resources page', () => {
       'Emotional crisis: Call or text 988',
       'Local help, including utilities: NC 211 (dial 2-1-1) or 1-888-892-1162',
     ])
-    expect(screen.getByRole('link', { name: 'Call 911' })).toHaveAttribute('href', 'tel:911')
-    expect(screen.getByRole('link', { name: 'Call or text 988' })).toHaveAttribute(
+    // CrisisBar renders at the top and bottom of the page, so each link appears twice.
+    expect(screen.getAllByRole('link', { name: 'Call 911' })).toHaveLength(2)
+    expect(screen.getAllByRole('link', { name: 'Call 911' })[0]).toHaveAttribute('href', 'tel:911')
+    expect(screen.getAllByRole('link', { name: 'Call or text 988' })[0]).toHaveAttribute(
       'href',
       'tel:988'
     )
-    expect(screen.getByRole('link', { name: '1-888-892-1162' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: '1-888-892-1162' })[0]).toHaveAttribute(
       'href',
       'tel:+18888921162'
     )
