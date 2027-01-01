@@ -26,6 +26,8 @@ describe('Beginning Steps and Community Resources standard frame', () => {
     expect(page).toContain("borderBottom: '6px solid #E8C594'")
     expect(page).toContain("padding: '20px 0 26px'")
     expect(page).toContain('<span aria-current="page">Community Resources</span>')
-    expect(page).not.toContain("borderRadius: 16, padding: '20px'")
+    expect(page).toContain(
+      "background: 'var(--anb-hero-gradient)',\n            borderBottom: '6px solid #E8C594',\n            padding: '20px 0 26px'"
+    )
   })
 })
