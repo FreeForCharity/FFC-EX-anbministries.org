@@ -28,9 +28,24 @@ test.describe('Church Leadership', () => {
       { name: 'Annette Scales', role: 'Secretary' },
       { name: 'Justin Frazier', role: 'Ministry Team' },
     ]
+    const jamesPhoto = leadership.locator('img[alt="Pastor James A. Frazier"]')
+    await expect(jamesPhoto).toBeVisible()
+    await expect(leadership.locator('img[alt="Co-Pastor Lorraine Frazier"]')).toBeVisible()
+    await expect(leadership.locator('img[alt="Justin Frazier"]')).toBeVisible()
+    await expect(leadership.locator('img[alt*="Annette"]')).toHaveCount(0)
+    await expect(leadership.locator('img[alt*="Kay"]')).toHaveCount(0)
+    await expect(leadership.getByRole('heading', { name: /Kay Simpson/i })).toHaveCount(0)
+    await expect(leadership.getByText('Kay Simpson', { exact: false })).toHaveCount(0)
     for (const member of roster) {
       await expect(leadership.getByRole('heading', { name: member.name })).toBeVisible()
       await expect(leadership.getByText(member.role, { exact: false }).first()).toBeVisible()
     }
+
+    await jamesPhoto.click()
+    const lightbox = page.locator('.anb-lightbox')
+    await expect(lightbox).toBeVisible()
+    await expect(lightbox.locator('img')).toHaveAttribute('src', /james-frazier-team-white\.svg/)
+    await lightbox.getByRole('button', { name: /Back/ }).click()
+    await expect(lightbox).toBeHidden()
   })
 })
