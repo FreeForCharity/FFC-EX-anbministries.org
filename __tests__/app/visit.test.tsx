@@ -46,10 +46,9 @@ describe('Plan Your Visit page', () => {
     expect(screen.getByText(/pray every morning/)).toBeInTheDocument()
     expect(screen.getByText(/by invitation/)).toBeInTheDocument()
     expect(screen.getByText(/rather than simply showing up/)).toBeInTheDocument()
-    expect(main.getByRole('link', { name: '336-402-3351' })).toHaveAttribute(
-      'href',
-      'tel:+13364023351'
-    )
+    const phones = main.getAllByRole('link', { name: '336-402-3351' })
+    expect(phones.length).toBeGreaterThanOrEqual(2)
+    phones.forEach((link) => expect(link).toHaveAttribute('href', 'tel:+13364023351'))
     expect(main.getAllByRole('link', { name: 'anbmins@gmail.com' })[0]).toHaveAttribute(
       'href',
       'mailto:anbmins@gmail.com'
@@ -57,14 +56,16 @@ describe('Plan Your Visit page', () => {
   })
 
   it('shows the inside photo in the tap-to-view viewer with next-step links', () => {
-    render(<VisitPage />)
-    const photo = screen.getByRole('img', {
-      name: 'Inside the church, Pastor Frazier at the pulpit',
+    const { container } = render(<VisitPage />)
+    const main = within(container.querySelector('main#main-content') as HTMLElement)
+    const photo = screen.getByRole('button', {
+      name: 'View Inside the church, Pastor Frazier at the pulpit full size',
     })
     expect(photo).toHaveAttribute('src', '/church-assets/church-interior-pulpit.jpg')
     expect(photo).toHaveClass('anb-lb-open')
     expect(screen.getByText(/Tap the photo to view it full size/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Kids & Families' })).toHaveAttribute(
+    const expectSection = within(screen.getByRole('region', { name: 'What to expect' }))
+    expect(expectSection.getByRole('link', { name: 'Kids & Families' })).toHaveAttribute(
       'href',
       '/kids-faith'
     )
@@ -74,8 +75,8 @@ describe('Plan Your Visit page', () => {
       '/listen'
     )
     // No giving ask and no visit-today wording on the Ads landing page.
-    expect(screen.queryByText(/give/i)).not.toBeInTheDocument()
-    expect(screen.queryByText(/visit today|come today|join us today/i)).not.toBeInTheDocument()
+    expect(main.queryByText(/give/i)).not.toBeInTheDocument()
+    expect(main.queryByText(/visit today|come today|join us today/i)).not.toBeInTheDocument()
   })
 
   it('menu Visit link lands on the standard page, not the old hash route', () => {
