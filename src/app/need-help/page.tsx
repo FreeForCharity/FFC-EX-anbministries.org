@@ -1,5 +1,6 @@
 // Need Help standard (Justin approved exact preview Dec 31, 2026):
-// light-blue landing hero, breadcrumb, guardrail chips, crisis card first,
+// standard fading-gradient hero (same as Watch/Listen), breadcrumb,
+// guardrail chips, crisis card first,
 // Food & Local Resources + Request Help cards. Community listings live once
 // on /community-resources/; this page links there instead of repeating the
 // long duplicate list. No guardrail weakened.
@@ -19,13 +20,14 @@ const FORM_URL =
 
 const needHelpCss = `
 .anb-nh{background:#eef6fb;color:#16233f;line-height:1.6}
-.anb-nh-hero{background:#0095d8;border-bottom:5px solid #004a82;padding:20px 0 26px}
+.anb-nh-hero{background:var(--anb-hero-gradient);color:#fff;position:relative;padding:20px 0 26px}
+.anb-nh-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--anb-hero-gold-rule)}
 .anb-nh-wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-.anb-nh-crumb{font-size:15px;font-weight:700;color:#16233f;margin:0}
-.anb-nh-crumb a{color:#16233f;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.anb-nh-crumb{font-size:15px;font-weight:700;color:#dceeff;margin:0}
+.anb-nh-crumb a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .anb-nh-pill{display:inline-block;background:#16233f;color:#efe3af;padding:7px 13px;border-radius:999px;font-size:12px;letter-spacing:.08em;font-weight:800;margin:16px 0 0;text-transform:uppercase}
 .anb-nh h1{color:#fff;font-size:46px;line-height:1.05;margin:12px 0 8px}
-.anb-nh-hero .intro{max-width:760px;line-height:1.45;font-size:18px;font-weight:650;color:#16233f;margin:0}
+.anb-nh-hero .intro{max-width:760px;line-height:1.45;font-size:18px;font-weight:650;color:#dceeff;margin:0}
 .anb-nh-rule{height:4px;background:#e8c594;width:92px;border-radius:99px;margin:18px 0}
 .anb-nh-chips{display:flex;flex-wrap:wrap;gap:9px}
 .anb-nh-chip{background:#fff;color:#16233f;border:2px solid #004a82;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:800}
