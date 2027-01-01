@@ -44,10 +44,7 @@ test.describe('Church Leadership', () => {
     await jamesPhoto.click()
     const lightbox = page.locator('.anb-lightbox')
     await expect(lightbox).toBeVisible()
-    await expect(lightbox.locator('img')).toHaveAttribute(
-      'src',
-      /james-frazier-team-white\.svg/
-    )
+    await expect(lightbox.locator('img')).toHaveAttribute('src', /james-frazier-team-white\.svg/)
     await lightbox.getByRole('button', { name: /Back/ }).click()
     await expect(lightbox).toBeHidden()
   })
