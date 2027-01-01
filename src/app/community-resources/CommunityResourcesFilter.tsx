@@ -651,7 +651,7 @@ export default function CommunityResourcesFilter() {
       ? resources.filter((r) => r.area !== 'statewide' && r.area !== 'triad' && matchesType(r))
       : resources.filter((r) => r.area === city && matchesType(r))
   const everywhere = resources.filter(
-    (r) => (r.area === 'statewide' || r.area === 'triad') && matchesType(r),
+    (r) => (r.area === 'statewide' || r.area === 'triad') && matchesType(r)
   )
   const shown = [...local, ...everywhere]
   const visible = showAll ? shown : shown.slice(0, 5)

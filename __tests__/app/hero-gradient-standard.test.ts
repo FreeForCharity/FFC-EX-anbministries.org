@@ -16,14 +16,14 @@ describe('hero gradient standard', () => {
   it('defines the exact Watch/Listen gradient once in globals.css', () => {
     expect(globalsCss).toContain(
       '--anb-hero-gradient: linear-gradient(135deg, #00a3e8 0%, #0077b6 30%, ' +
-        '#004a82 72%, #00365e 100%);',
+        '#004a82 72%, #00365e 100%);'
     )
     expect(globalsCss).toContain(
-      '--anb-hero-gold-rule: linear-gradient(90deg, #efe3af, #f5c045, #efe3af);',
+      '--anb-hero-gold-rule: linear-gradient(90deg, #efe3af, #f5c045, #efe3af);'
     )
     // The reference hero itself keeps the same stops.
     expect(brandedTeachingPage).toContain(
-      'linear-gradient(135deg,#00A3E8 0%,#0077B6 30%,#004A82 72%,#00365E 100%)',
+      'linear-gradient(135deg,#00A3E8 0%,#0077B6 30%,#004A82 72%,#00365E 100%)'
     )
   })
 
@@ -48,10 +48,10 @@ describe('hero gradient standard', () => {
   it('hash pages (About/Give/Transcripts) use the exact gradient hero', () => {
     const content = read('components/church-site/content.ts')
     expect(content).toContain(
-      '.std-hero{background:linear-gradient(135deg,#00A3E8 0%,#0077B6 30%,#004A82 72%,#00365E 100%)',
+      '.std-hero{background:linear-gradient(135deg,#00A3E8 0%,#0077B6 30%,#004A82 72%,#00365E 100%)'
     )
     expect(content).toContain(
-      '.give-hero{background:linear-gradient(135deg,#00A3E8 0%,#0077B6 30%,#004A82 72%,#00365E 100%)',
+      '.give-hero{background:linear-gradient(135deg,#00A3E8 0%,#0077B6 30%,#004A82 72%,#00365E 100%)'
     )
     expect(content).not.toContain('.give-hero{background:linear-gradient(135deg,var(--blue-deep)')
     expect(content).toContain('class="give-hero std-hero"')
@@ -63,10 +63,10 @@ describe('hero gradient standard', () => {
     expect(read('app/need-help/page.tsx')).toContain('color:#dceeff;margin:0;text-shadow:')
     expect(read('app/beginning-steps/page.tsx')).toContain(
       '.anb-steps-hero p{font-size:20px;max-width:700px;margin:0 auto 14px;' +
-        'color:#dceeff;text-shadow:',
+        'color:#dceeff;text-shadow:'
     )
     expect(read('app/community-resources/CommunityResourcesFilter.tsx')).toContain(
-      "color: '#DCEEFF'",
+      "color: '#DCEEFF'"
     )
   })
 })
