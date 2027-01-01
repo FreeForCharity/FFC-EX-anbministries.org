@@ -143,7 +143,7 @@ export function VisitNextStep() {
         a.m. in Stokesdale — come as you are, and bring the family.
       </p>
       <div className="anb-tp-actions">
-        <a className="anb-tp-btn anb-tp-btn-blue" href={assetPath('/#/plan-your-visit')}>
+        <a className="anb-tp-btn anb-tp-btn-blue" href={assetPath('/visit/')}>
           Plan Your Visit →
         </a>
         <a className="anb-tp-btn anb-tp-btn-outline" href="tel:+13364023351">

@@ -8,7 +8,6 @@ import HelpAndHopePage, { metadata as helpMeta } from '@/app/help-and-hope/page'
 import KidsPage, { metadata as kidsMeta } from '@/app/kids/page'
 import KidsFaithPage, { metadata as kidsFaithMeta } from '@/app/kids-faith/page'
 import TranscriptsPage, { metadata as transcriptsMeta } from '@/app/transcripts/page'
-import VisitPage, { metadata as visitMeta } from '@/app/visit/page'
 import WhyWeGivePage, { metadata as whyMeta } from '@/app/why-we-give/page'
 
 jest.mock('../../src/lib/replaceLocation', () => ({
@@ -99,7 +98,6 @@ describe('website ideas preview pages', () => {
 
   it.each([
     ['About', AboutPage, aboutMeta, '/#/our-story'],
-    ['Plan Your Visit', VisitPage, visitMeta, '/#/plan-your-visit'],
     ['Devotionals', DevotionalsPage, devotionalsMeta, '/#/devotionals'],
     ['Kids & Families', KidsPage, kidsMeta, '/#/kids'],
     ['Transcripts', TranscriptsPage, transcriptsMeta, '/#/transcripts'],
