@@ -2,6 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import CommunityResourcesPage, { metadata } from '@/app/community-resources/page'
 
 describe('Community Resources page', () => {
+  afterEach(() => {
+    window.history.replaceState(null, '', '/community-resources/')
+  })
+
   it('exports page metadata for /community-resources', () => {
     expect(metadata.title).toContain('Community Resources')
     expect(metadata.alternates?.canonical).toContain('/community-resources')
@@ -159,5 +163,24 @@ describe('Community Resources page', () => {
     expect(screen.getByText(/does not offer utility or bill-payment help/)).toBeInTheDocument()
     expect(screen.getByText(/cannot guarantee aid from any listing/)).toBeInTheDocument()
     expect(screen.getAllByText(/reply within 2 business days/).length).toBeGreaterThan(0)
+  })
+  it.each([
+    ['greensboro', /Greensboro Guilford County/],
+    ['winston-salem', /Winston-Salem Forsyth County/],
+    ['high-point', /High Point Guilford & nearby/],
+    ['stokesdale', /Stokesdale Guilford County/],
+  ])('pre-selects the city from ?city=%s (Help & Hope city links)', (slug, buttonName) => {
+    window.history.replaceState(null, '', `/community-resources/?city=${slug}`)
+    render(<CommunityResourcesPage />)
+    expect(screen.getByRole('button', { name: buttonName })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('falls back to All Triad for a missing or invalid ?city= value', () => {
+    window.history.replaceState(null, '', '/community-resources/?city=nowhere')
+    render(<CommunityResourcesPage />)
+    expect(screen.getByRole('button', { name: /All Triad/ })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
   })
 })
