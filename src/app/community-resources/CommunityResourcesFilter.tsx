@@ -754,9 +754,9 @@ export default function CommunityResourcesFilter() {
           <CrisisBar />
           <p>
             A New Beginning does not offer utility or bill-payment help &mdash; we cannot pay
-            electric, gas, water, rent or other bills. For bill help, call NC 211 or the organizations
-            below. We cannot guarantee aid from any listing; if you tell us what you need, we reply
-            within 2 business days and will help you find who can help.
+            electric, gas, water, rent or other bills. For bill help, call NC 211 or the
+            organizations below. We cannot guarantee aid from any listing; if you tell us what you
+            need, we reply within 2 business days and will help you find who can help.
           </p>
 
           <p
@@ -805,7 +805,7 @@ export default function CommunityResourcesFilter() {
                 </span>
               </button>
             ))}
-        </div>
+          </div>
 
           <p
             style={{
@@ -838,7 +838,7 @@ export default function CommunityResourcesFilter() {
                 {t}
               </button>
             ))}
-        </div>
+          </div>
 
           <p aria-live="polite" style={{ marginTop: 24, color: '#334155' }}>
             Showing {shown.length} {shown.length === 1 ? 'listing' : 'listings'} &mdash; {cityLabel}
@@ -879,8 +879,8 @@ export default function CommunityResourcesFilter() {
                 fontWeight: 600,
               }}
             >
-              &ldquo;Bills&rdquo; shows local organizations that may help &mdash; the church does not
-              pay bills, and aid is not guaranteed. Call to confirm before you travel.
+              &ldquo;Bills&rdquo; shows local organizations that may help &mdash; the church does
+              not pay bills, and aid is not guaranteed. Call to confirm before you travel.
             </p>
           )}
 
@@ -902,8 +902,8 @@ export default function CommunityResourcesFilter() {
                 <a href="tel:211" style={{ fontWeight: 700 }}>
                   NC 211 (dial 2-1-1)
                 </a>{' '}
-                for free, confidential local help today &mdash; or tell us what you need and we reply
-                within 2 business days.
+                for free, confidential local help today &mdash; or tell us what you need and we
+                reply within 2 business days.
                 {everywhere.length > 0 ? ' A few NC programs, like 211, are listed below.' : ''}
               </p>
               <p

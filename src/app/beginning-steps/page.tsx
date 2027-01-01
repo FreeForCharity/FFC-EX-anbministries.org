@@ -74,8 +74,8 @@ export default function BeginningStepsPage() {
             <div className="anb-steps-rule" aria-hidden="true" />
             <p>
               If you are just beginning to believe, or coming back to God after a long time, you are
-              in the right place. In other words, you don’t have to have it all together to start. You
-              just have to start.
+              in the right place. In other words, you don’t have to have it all together to start.
+              You just have to start.
             </p>
             <p>
               <strong>Start with Step 1. The rest is here when you are ready.</strong>
@@ -104,8 +104,8 @@ export default function BeginningStepsPage() {
               <div className="anb-steps-label">Step 1</div>
               <h2>Believe and Receive</h2>
               <div className="anb-steps-verse">
-                “That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine
-                heart that God hath raised him from the dead, thou shalt be saved.”
+                “That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in
+                thine heart that God hath raised him from the dead, thou shalt be saved.”
                 <br />
                 <strong>— Romans 10:9 (KJV)</strong>
               </div>
@@ -125,14 +125,18 @@ export default function BeginningStepsPage() {
               <p>If you are ready, you can pray a simple prayer like this, right where you are:</p>
               <div className="anb-steps-prayer">
                 “Lord Jesus, I believe You died for me and rose again. I ask You to forgive my sins
-                and come into my heart. I receive You as my Lord and Savior. Help me to walk by faith
-                and not by sight. Amen.”
+                and come into my heart. I receive You as my Lord and Savior. Help me to walk by
+                faith and not by sight. Amen.”
               </div>
               <div className="anb-steps-callout">
-                If you prayed that prayer, we would love to hear from you — not to pressure you, just
-                to rejoice with you and help you take the next step.
+                If you prayed that prayer, we would love to hear from you — not to pressure you,
+                just to rejoice with you and help you take the next step.
               </div>
-              <Link className="anb-steps-btn" href="/need-help/" data-analytics-event="message_click">
+              <Link
+                className="anb-steps-btn"
+                href="/need-help/"
+                data-analytics-event="message_click"
+              >
                 Message Us
               </Link>
               <a className="anb-steps-btn cream" href="tel:+13364023351">
@@ -149,8 +153,8 @@ export default function BeginningStepsPage() {
               </p>
               <p>
                 Pastor Frazier would tell you, don’t wait until you feel like praying — pray, and
-                watch what God does. We seek to rely on the Holy Spirit to help us pray, even when we
-                don’t have the words.
+                watch what God does. We seek to rely on the Holy Spirit to help us pray, even when
+                we don’t have the words.
               </p>
               <div className="anb-steps-callout">
                 <strong>Tuesdays 11 a.m.</strong> — prayer and teaching. We also pray Mon–Sat 8:30
@@ -236,7 +240,7 @@ export default function BeginningStepsPage() {
                 Request Prayer
               </Link>
             </section>
-        </div>
+          </div>
 
           <p className="anb-steps-signoff">
             Whatever step you are on today, keep going. We are praying for you.
