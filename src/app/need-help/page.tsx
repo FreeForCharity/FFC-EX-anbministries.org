@@ -19,7 +19,7 @@ const FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdtj_8LWteoE2c6DQ6sHrao8SVBnv7gT7iG1ZmW-myzwwKYlQ/viewform'
 
 const needHelpCss = `
-.anb-nh{background:#eef6fb;color:#16233f;line-height:1.6}
+.anb-nh{background:var(--anb-page-bg);color:#16233f;line-height:1.6}
 .anb-nh-hero{background:var(--anb-hero-gradient);color:#fff;position:relative;padding:20px 0 26px}
 .anb-nh-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--anb-hero-gold-rule)}
 .anb-nh-wrap{max-width:1080px;margin:0 auto;padding:0 16px}

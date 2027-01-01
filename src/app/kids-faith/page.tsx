@@ -22,7 +22,7 @@ const PAGE1 = '/church-assets/kids-book-psalm-150-6-page1.svg'
 const PAGE2 = '/church-assets/kids-book-psalm-150-6-page2.svg'
 
 const kidsCss = `
-.anb-kids{background:#eef6fb;color:#16233f;line-height:1.65}
+.anb-kids{background:var(--anb-page-bg);color:#16233f;line-height:1.65}
 /* Full-width top hero like Visit/Listen (Justin, Dec 31, 2026): gradient fills the full top edge-to-edge, flush under the header, no rounded inset card. */
 .anb-kids-hero{background:var(--anb-hero-gradient);color:#fff;position:relative;padding:20px 0 26px}
 .anb-kids-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--anb-hero-gold-rule)}

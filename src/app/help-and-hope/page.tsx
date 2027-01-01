@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 })
 
 const helpCss = `
-.anb-std{background:#eef6fb;color:#16233f;line-height:1.6}
+.anb-std{background:var(--anb-page-bg);color:#16233f;line-height:1.6}
 .anb-std-hero{background:var(--anb-hero-gradient);color:#fff;position:relative;padding:20px 0 26px}
 .anb-std-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--anb-hero-gold-rule)}
 .anb-std-wrap{max-width:1080px;margin:0 auto;padding:0 16px}
