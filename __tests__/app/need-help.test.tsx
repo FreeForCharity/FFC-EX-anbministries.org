@@ -7,19 +7,32 @@ describe('Need Help page', () => {
     expect(metadata.alternates?.canonical).toContain('/need-help')
   })
 
-  it('renders emergency, form, and resource links in the main landmark', () => {
+  it('renders the approved standard: breadcrumb, blue hero, chips, crisis first', () => {
     const { container } = render(<NeedHelpPage />)
     expect(container.querySelector('main#main-content')).not.toBeNull()
-    expect(screen.getByRole('heading', { name: /need help/i })).toBeInTheDocument()
+    const crumb = screen.getByRole('navigation', { name: 'Breadcrumb' })
+    expect(crumb).toHaveTextContent('Home > Need Help')
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'You are not alone.' })
+    ).toBeInTheDocument()
+    expect(screen.getByText('Reply within 2 business days')).toBeInTheDocument()
+    expect(screen.getByText('No bill-payment help')).toBeInTheDocument()
+    expect(screen.getByText('NC 211 for utilities')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Need help right now?' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Call 911' })).toHaveAttribute('href', 'tel:911')
     expect(screen.getByRole('link', { name: 'Call or text 988' })).toHaveAttribute(
       'href',
       'tel:988'
     )
-    expect(screen.getByRole('link', { name: /open the request help form/i })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'NC 211 (dial 2-1-1)' }).length).toBeGreaterThan(0)
+    expect(screen.getByRole('link', { name: '1-888-892-1162' })).toHaveAttribute(
       'href',
-      expect.stringContaining('docs.google.com/forms')
+      'tel:+18888921162'
     )
+  })
+
+  it('links to Community Resources instead of repeating the listings list', () => {
+    render(<NeedHelpPage />)
     expect(
       screen.getByRole('heading', { name: 'Looking for food or local help near you?' })
     ).toBeInTheDocument()
@@ -28,61 +41,44 @@ describe('Need Help page', () => {
       '/community-resources'
     )
     expect(screen.getByText(/We cannot promise aid from any listing/)).toBeInTheDocument()
-    expect(screen.getByText('NC 211')).toBeInTheDocument()
-    expect(screen.getByText('Weaver House')).toBeInTheDocument()
+    // Listings live once on Community Resources; no duplicate long list here.
+    expect(screen.queryByText('Weaver House')).not.toBeInTheDocument()
+    expect(screen.queryByText('SNAP food assistance')).not.toBeInTheDocument()
+  })
+
+  it('keeps the request form, contact links, and no-bill guardrail', () => {
+    render(<NeedHelpPage />)
+    expect(screen.getByRole('heading', { name: 'Tell us what you need' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /open the request help form/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('docs.google.com/forms')
+    )
+    expect(screen.getByRole('link', { name: '336-402-3351' })).toHaveAttribute(
+      'href',
+      'tel:+13364023351'
+    )
+    expect(screen.getByRole('link', { name: 'anbmins@gmail.com' })).toHaveAttribute(
+      'href',
+      'mailto:anbmins@gmail.com'
+    )
+    expect(screen.getByText(/does not offer utility or bill-payment help/)).toBeInTheDocument()
+    expect(screen.getByText(/cannot promise to pay bills/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Help & Hope' })).toHaveAttribute(
+      'href',
+      '/help-and-hope'
+    )
     expect(screen.getByRole('link', { name: 'A New Beginning home' })).toHaveAttribute('href', '/')
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Watch' })).toHaveAttribute('href', '/watch/')
   })
 
-  it('lists verified phone and website resources for each help category', () => {
-    render(<NeedHelpPage />)
-    const categories = [
-      'SNAP food assistance',
-      'WIC',
-      'Medicaid',
-      'Housing',
-      'Rent and eviction',
-      'Utilities',
-      'Jobs',
-      'Childcare',
-      'Transport',
-      'Legal',
-      'Domestic violence',
-      'Mental health',
-      'Seniors',
-      'Veterans',
-    ]
-    for (const category of categories) {
-      expect(screen.getAllByText(category).length).toBeGreaterThan(0)
-    }
-    expect(screen.getByRole('link', { name: /1-866-719-0141/ })).toHaveAttribute(
-      'href',
-      'tel:+18667190141'
-    )
-    expect(screen.getByRole('link', { name: 'medicaid.ncdhhs.gov' })).toHaveAttribute(
-      'href',
-      'https://medicaid.ncdhhs.gov/'
-    )
-    expect(screen.getByRole('link', { name: /336-273-7273/ })).toHaveAttribute(
-      'href',
-      'tel:+13362737273'
-    )
-    expect(screen.getByRole('link', { name: 'legalaidnc.org' })).toHaveAttribute(
-      'href',
-      'https://legalaidnc.org/apply/'
-    )
-  })
-
-  it('matches the Plan Your Visit header height and navy background', () => {
+  it('uses the light-blue standard hero', () => {
     const { container } = render(<NeedHelpPage />)
     const styleText = Array.from(container.querySelectorAll('style'))
       .map((style) => style.textContent ?? '')
       .join(' ')
+    expect(styleText).toContain('.anb-nh-hero{background:#0095d8')
     expect(styleText).toContain('.anb-site-menu-btn')
-    expect(styleText).toContain('min-height:48px')
-    const main = container.querySelector('main#main-content')
-    expect(main?.parentElement?.style.backgroundColor).toBe('rgb(7, 22, 37)')
   })
 })
 
