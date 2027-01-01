@@ -59,106 +59,108 @@ export default function NeedHelpPage() {
       <SiteHeader />
       <style>{needHelpCss}</style>
       <div className="anb-nh">
-        <div className="anb-nh-hero">
-          <div className="anb-nh-wrap">
-            <nav aria-label="Breadcrumb" className="anb-nh-crumb">
-              <Link href="/">Home</Link> &gt; <span aria-current="page">Need Help</span>
-            </nav>
-            <p className="anb-nh-pill">Need Help • You are not alone</p>
-            <h1>You are not alone.</h1>
-            <p className="intro">
-              Reach out to the church, or contact a trusted local resource below.
-            </p>
-            <div className="anb-nh-rule" aria-hidden="true" />
-            <div className="anb-nh-chips">
-              <span className="anb-nh-chip">Reply within 2 business days</span>
-              <span className="anb-nh-chip">No bill-payment help</span>
-              <span className="anb-nh-chip">NC 211 for utilities</span>
+        <main id="main-content">
+          <div className="anb-nh-hero">
+            <div className="anb-nh-wrap">
+              <nav aria-label="Breadcrumb" className="anb-nh-crumb">
+                <Link href="/">Home</Link> &gt; <span aria-current="page">Need Help</span>
+              </nav>
+              <p className="anb-nh-pill">Need Help • You are not alone</p>
+              <h1>You are not alone.</h1>
+              <p className="intro">
+                Reach out to the church, or contact a trusted local resource below.
+              </p>
+              <div className="anb-nh-rule" aria-hidden="true" />
+              <div className="anb-nh-chips">
+                <span className="anb-nh-chip">Reply within 2 business days</span>
+                <span className="anb-nh-chip">No bill-payment help</span>
+                <span className="anb-nh-chip">NC 211 for utilities</span>
+              </div>
             </div>
           </div>
-        </div>
-        <main id="main-content" className="anb-nh-wrap anb-nh-main">
-          <section aria-label="Emergency help" className="anb-nh-crisis">
-            <h2>Need help right now?</h2>
-            <p>
-              <strong>Emergency:</strong>{' '}
-              <a className="under" href="tel:911">
-                Call 911
-              </a>
-            </p>
-            <p>
-              <strong>Emotional crisis:</strong>{' '}
-              <a className="under" href="tel:988">
-                Call or text 988
-              </a>
-            </p>
-            <p>
-              <strong>Local help, including utilities:</strong>{' '}
-              <a className="under" href="tel:211">
-                NC 211 (dial 2-1-1)
-              </a>{' '}
-              or{' '}
-              <a className="under" href="tel:+18888921162">
-                1-888-892-1162
-              </a>
-            </p>
-          </section>
-          <div className="anb-nh-grid">
-            <section aria-label="Food and local resources by city" className="anb-nh-card">
-              <div className="anb-nh-label">Food &amp; Local Resources</div>
-              <h2>Looking for food or local help near you?</h2>
+          <div className="anb-nh-wrap anb-nh-main">
+            <section aria-label="Emergency help" className="anb-nh-crisis">
+              <h2>Need help right now?</h2>
               <p>
-                Pick your city — Greensboro, Winston-Salem, High Point or Stokesdale — and the kind
-                of help you need. These are local organizations you can call directly.
+                <strong>Emergency:</strong>{' '}
+                <a className="under" href="tel:911">
+                  Call 911
+                </a>
               </p>
-              <Link className="anb-nh-btn" href="/community-resources/">
-                Food &amp; Local Resources →
-              </Link>
-              <p className="small">
-                We cannot promise aid from any listing. For utility or bill help, call NC 211 (dial
-                2-1-1). If you tell us what you need, we reply within 2 business days.
+              <p>
+                <strong>Emotional crisis:</strong>{' '}
+                <a className="under" href="tel:988">
+                  Call or text 988
+                </a>
+              </p>
+              <p>
+                <strong>Local help, including utilities:</strong>{' '}
+                <a className="under" href="tel:211">
+                  NC 211 (dial 2-1-1)
+                </a>{' '}
+                or{' '}
+                <a className="under" href="tel:+18888921162">
+                  1-888-892-1162
+                </a>
               </p>
             </section>
-            <section aria-label="Request help from the church" className="anb-nh-card">
-              <div className="anb-nh-label">Request Help From the Church</div>
-              <h2>Tell us what you need</h2>
-              <p>Use our request form, or contact the church directly.</p>
-              <a
-                className="anb-nh-btn navy"
-                href={FORM_URL}
-                data-analytics-event="need_help_form"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open the Request Help Form →
-              </a>
-              <p className="anb-nh-contact">
-                Call <a href="tel:+13364023351">336-402-3351</a>
-                <br />
-                Email <a href="mailto:anbmins@gmail.com">anbmins@gmail.com</a>
-              </p>
-              <div className="anb-nh-note">
+            <div className="anb-nh-grid">
+              <section aria-label="Food and local resources by city" className="anb-nh-card">
+                <div className="anb-nh-label">Food &amp; Local Resources</div>
+                <h2>Looking for food or local help near you?</h2>
                 <p>
-                  Canned food may be available at any time, but please contact us first so we can
-                  arrange a pickup time. Other help depends on availability and donations, and we
-                  cannot promise to pay bills. If we cannot meet a need directly, we will try to
-                  connect you with a local resource that can.
+                  Pick your city — Greensboro, Winston-Salem, High Point or Stokesdale — and the
+                  kind of help you need. These are local organizations you can call directly.
                 </p>
-              </div>
-            </section>
-          </div>
-          <div className="anb-nh-footer">
-            <p>
-              <strong>Please note:</strong> A New Beginning does not offer utility or bill-payment
-              help. We cannot pay electric, gas, water, rent, or other bills. For help with
-              utilities or bills, call <a href="tel:211">NC 211 (dial 2-1-1)</a>.
-            </p>
-            <p>
-              Quick Links: <Link href="/">Home</Link> ·{' '}
-              <Link href="/help-and-hope/">Help &amp; Hope</Link> ·{' '}
-              <Link href="/community-resources/">Community Resources</Link> ·{' '}
-              <Link href="/need-help/">Need Help</Link>
-            </p>
+                <Link className="anb-nh-btn" href="/community-resources/">
+                  Food &amp; Local Resources →
+                </Link>
+                <p className="small">
+                  We cannot promise aid from any listing. For utility or bill help, call NC 211
+                  (dial 2-1-1). If you tell us what you need, we reply within 2 business days.
+                </p>
+              </section>
+              <section aria-label="Request help from the church" className="anb-nh-card">
+                <div className="anb-nh-label">Request Help From the Church</div>
+                <h2>Tell us what you need</h2>
+                <p>Use our request form, or contact the church directly.</p>
+                <a
+                  className="anb-nh-btn navy"
+                  href={FORM_URL}
+                  data-analytics-event="need_help_form"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open the Request Help Form →
+                </a>
+                <p className="anb-nh-contact">
+                  Call <a href="tel:+13364023351">336-402-3351</a>
+                  <br />
+                  Email <a href="mailto:anbmins@gmail.com">anbmins@gmail.com</a>
+                </p>
+                <div className="anb-nh-note">
+                  <p>
+                    Canned food may be available at any time, but please contact us first so we can
+                    arrange a pickup time. Other help depends on availability and donations, and we
+                    cannot promise to pay bills. If we cannot meet a need directly, we will try to
+                    connect you with a local resource that can.
+                  </p>
+                </div>
+              </section>
+            </div>
+            <div className="anb-nh-footer">
+              <p>
+                <strong>Please note:</strong> A New Beginning does not offer utility or bill-payment
+                help. We cannot pay electric, gas, water, rent, or other bills. For help with
+                utilities or bills, call <a href="tel:211">NC 211 (dial 2-1-1)</a>.
+              </p>
+              <p>
+                Quick Links: <Link href="/">Home</Link> ·{' '}
+                <Link href="/help-and-hope/">Help &amp; Hope</Link> ·{' '}
+                <Link href="/community-resources/">Community Resources</Link> ·{' '}
+                <Link href="/need-help/">Need Help</Link>
+              </p>
+            </div>
           </div>
         </main>
       </div>
