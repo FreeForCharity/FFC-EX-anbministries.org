@@ -151,8 +151,7 @@ export default function NeedHelpPage() {
             <p>
               <strong>Please note:</strong> A New Beginning does not offer utility or bill-payment
               help. We cannot pay electric, gas, water, rent, or other bills. For help with
-              utilities or bills, call{' '}
-              <a href="tel:211">NC 211 (dial 2-1-1)</a>.
+              utilities or bills, call <a href="tel:211">NC 211 (dial 2-1-1)</a>.
             </p>
             <p>
               Quick Links: <Link href="/">Home</Link> ·{' '}

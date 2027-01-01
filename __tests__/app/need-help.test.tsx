@@ -50,15 +50,15 @@ describe('Need Help page', () => {
     const { container } = render(<NeedHelpPage />)
     const main = within(container.querySelector('main#main-content') as HTMLElement)
     expect(screen.getByRole('heading', { name: 'Tell us what you need' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /open the request help form/i })).toHaveAttribute(
+    expect(main.getByRole('link', { name: /open the request help form/i })).toHaveAttribute(
       'href',
       expect.stringContaining('docs.google.com/forms')
     )
-    expect(screen.getByRole('link', { name: '336-402-3351' })).toHaveAttribute(
+    expect(main.getByRole('link', { name: '336-402-3351' })).toHaveAttribute(
       'href',
       'tel:+13364023351'
     )
-    expect(screen.getByRole('link', { name: 'anbmins@gmail.com' })).toHaveAttribute(
+    expect(main.getByRole('link', { name: 'anbmins@gmail.com' })).toHaveAttribute(
       'href',
       'mailto:anbmins@gmail.com'
     )
