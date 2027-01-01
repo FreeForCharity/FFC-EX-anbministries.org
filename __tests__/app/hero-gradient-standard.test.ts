@@ -96,7 +96,7 @@ describe('hero gradient standard', () => {
   it('small hero text is light on the gradient, never dark navy', () => {
     expect(read('app/need-help/page.tsx')).toContain('color:#dceeff;margin:0;text-shadow:')
     expect(read('app/beginning-steps/page.tsx')).toContain(
-      '.anb-steps-hero p{font-size:20px;max-width:700px;margin:0 auto 14px;' +
+      '.anb-steps-hero p{font-size:20px;max-width:700px;margin:0 0 14px;' +
         'color:#dceeff;text-shadow:'
     )
     expect(read('app/community-resources/CommunityResourcesFilter.tsx')).toContain(
