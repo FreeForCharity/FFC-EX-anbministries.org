@@ -270,19 +270,19 @@ function withHomeUpdates(text: string) {
   updated = updated
     .replace(
       '📞 336-402-3351</p>',
-      '📞 <a href="tel:+13364023351" style="color:inherit;font-weight:700">336-402-3351</a></p>'
+      '📞 <a href="tel:+13364023351" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px">336-402-3351</a></p>'
     )
     .replace(
       'Stokesdale, NC 27357<br/>📞 336-402-3351</p>',
-      'Stokesdale, NC 27357<br/>📞 <a href="tel:+13364023351" style="font-weight:700">336-402-3351</a></p>'
+      'Stokesdale, NC 27357<br/>📞 <a href="tel:+13364023351" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">336-402-3351</a></p>'
     )
     .replace(
       'Give &nbsp;•&nbsp; anbministries.org/give',
-      'Give &nbsp;•&nbsp; <a href="#/give" style="color:inherit">anbministries.org/give</a>'
+      'Give &nbsp;•&nbsp; <a href="#/give" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px">anbministries.org/give</a>'
     )
     .replace(
       '<span style="color:#F7FCFF;font-size:13.5px">anbmins@gmail.com',
-      '<span style="color:#F7FCFF;font-size:13.5px"><a href="mailto:anbmins@gmail.com" style="color:inherit;font-weight:700">anbmins@gmail.com</a>'
+      '<span style="color:#F7FCFF;font-size:13.5px"><a href="mailto:anbmins@gmail.com" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px">anbmins@gmail.com</a>'
     )
   updated = updated.replace(
     /class="btn btn-ghost btn-sm" href="(assets\/coloring-[^"]+)" target="_blank" rel="noopener">Open Full Size/g,

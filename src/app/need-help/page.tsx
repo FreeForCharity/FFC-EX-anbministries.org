@@ -52,7 +52,7 @@ const resources = [
     name: 'Guilford County WIC',
     detail:
       'Nutrition support and healthy foods for pregnant and postpartum women, infants, and children under age 5.',
-    phoneLabel: 'Greensboro: 336-641-3214',
+    phoneLabel: '336-641-3214',
     phoneHref: 'tel:+13366413214',
     websiteLabel: 'guilfordcountync.gov',
     websiteHref:
@@ -310,10 +310,13 @@ export default function NeedHelpPage() {
             }}
           >
             <h2 style={{ marginTop: 0, color: '#002f52' }}>Emergency help</h2>
-            <p>
-              If you or someone else is in immediate danger, call <a href="tel:911">911</a>. If you
-              are in emotional crisis, call or text <a href="tel:988">988</a> for the Suicide and
-              Crisis Lifeline, available 24 hours a day.
+            <p style={{ margin: '4px 0' }}>
+              Emergency — if you or someone else is in immediate danger:{' '}
+              <a href="tel:911">Call 911</a>
+            </p>
+            <p style={{ margin: '4px 0' }}>
+              Emotional crisis: <a href="tel:988">Call or text 988</a> for the Suicide and Crisis
+              Lifeline, available 24 hours a day.
             </p>
           </section>
           <section

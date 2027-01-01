@@ -43,6 +43,29 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
 }
+
+/*
+ * Obvious-clickable standard (Justin + Auditor, Dec 31, 2026): a link inside
+ * ordinary text must look tappable on a phone, not like plain words. The
+ * church-site stylesheet sets `a { color: inherit }` with no underline, and
+ * Tailwind preflight does the same, so inline phone / email / website /
+ * prose links read as plain text (Auditor FAIL: Visit phone number).
+ * Underline + bold is the signal; color is inherited on purpose so links on
+ * dark sections (footer, connect band) stay readable in both color schemes.
+ * Buttons, cards, nav, and the sticky quick-contact bar already look
+ * tappable by shape and keep their own `text-decoration: none` rules, which
+ * is why button classes are excluded here.
+ */
+:where(p, td, dd, figcaption, blockquote, address)
+  a:not([class*='btn']):not(.explore-card):not(.anb-devo-img-link),
+a[href^='tel:']:not([class*='btn']):not(.anb-sticky a):not(.anb-site-quick-bar a),
+a[href^='sms:']:not([class*='btn']):not(.anb-sticky a):not(.anb-site-quick-bar a),
+a[href^='mailto:']:not([class*='btn']):not(.anb-sticky a):not(.anb-site-quick-bar a) {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
 #header {
   font-family: var(--font-open-sans), sans-serif !important;
 }

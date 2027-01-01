@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import AboutPage, { metadata as aboutMeta } from '@/app/about/page'
 import BeginningStepsPage, { metadata as beginningMeta } from '@/app/beginning-steps/page'
 import CommunityResourcesPage, { metadata as resourcesMeta } from '@/app/community-resources/page'
@@ -11,7 +11,9 @@ import TranscriptsPage, { metadata as transcriptsMeta } from '@/app/transcripts/
 import VisitPage, { metadata as visitMeta } from '@/app/visit/page'
 import WhyWeGivePage, { metadata as whyMeta } from '@/app/why-we-give/page'
 
-jest.mock('../../src/lib/replaceLocation', () => ({ replaceLocation: jest.fn() }))
+jest.mock('../../src/lib/replaceLocation', () => ({
+  replaceLocation: jest.fn(),
+}))
 import { replaceLocation } from '../../src/lib/replaceLocation'
 
 describe('website ideas preview pages', () => {
@@ -31,19 +33,36 @@ describe('website ideas preview pages', () => {
     expect(helpMeta.title).toBe('Help & Hope')
   })
 
-  it('renders Beginning Steps with the embedded salvation segment and contact step', () => {
+  it('renders Beginning Steps readability landing with tap-to-play salvation segment', () => {
     const { container } = render(<BeginningStepsPage />)
-    expect(screen.getByRole('heading', { name: 'Beginning Steps of Faith' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /Step 1: Believe and Receive/ })).toBeInTheDocument()
-    expect(screen.getByText(/Romans 10:9/)).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', {
+        name: /New to faith\? You don’t have to carry it alone/,
+      })
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('Start with Step 1. The rest is here when you are ready.')
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Believe and Receive' })).toBeInTheDocument()
+    expect(screen.getAllByText(/Romans 10:9/).length).toBeGreaterThan(0)
+    // Facade first: nothing from YouTube until the visitor taps.
+    expect(screen.queryByTitle('How to receive Jesus — Romans 10:9')).toBeNull()
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Play video: How to receive Jesus — Romans 10:9',
+      })
+    )
     const frame = screen.getByTitle('How to receive Jesus — Romans 10:9')
     expect(frame).toHaveAttribute(
       'src',
-      'https://www.youtube-nocookie.com/embed/vVSnNwK9XoQ?start=2590&end=2649&rel=0'
+      'https://www.youtube-nocookie.com/embed/vVSnNwK9XoQ?start=2590&end=2649&rel=0&autoplay=1'
     )
     expect(container.querySelector('video')).toBeNull()
-    expect(screen.getByRole('link', { name: 'Message Us' })).toHaveAttribute('href', '/need-help')
-    expect(screen.getByRole('link', { name: '336-402-3351' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Message Us' })[0]).toHaveAttribute(
+      'href',
+      '/need-help'
+    )
+    expect(screen.getByRole('link', { name: 'Call 336-402-3351' })).toHaveAttribute(
       'href',
       'tel:+13364023351'
     )
@@ -67,10 +86,8 @@ describe('website ideas preview pages', () => {
 
   it('renders Community Resources with NC 211 and no invented listings', () => {
     render(<CommunityResourcesPage />)
-    expect(screen.getByRole('heading', { name: 'Community Resources' })).toBeInTheDocument()
-    expect(
-      screen.getByRole('button', { name: /Greensboro & surrounding area/ })
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Find Help Near You' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Greensboro Guilford County/ })).toBeInTheDocument()
     expect(screen.getAllByText(/Verified on: December 18, 2026/).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: '1-888-892-1162' }).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: '1-888-892-1162' })[0]).toHaveAttribute(

@@ -1,10 +1,10 @@
 'use client'
 
 // Triad city + help-type filter (Justin approved Dec 30, 2026: city and
-// surrounding area, county labels, Greensboro launch, honest NC 211 empty
-// states for Winston-Salem / High Point / Stokesdale until Administrator
-// verifies local listings there). No invented listings: every card below is
-// a listing already published on Need Help, checked December 18, 2026.
+// surrounding area, county labels; Triad listings approved Dec 31, 2026:
+// Winston-Salem 8, High Point 7, Stokesdale county-wide Guilford 3,
+// Administrator-verified December 31, 2026; Greensboro 13 checked
+// December 18, 2026). No invented listings and no guarantee of aid.
 // Statewide and Triad-wide cards appear under every city, after local cards.
 import Link from 'next/link'
 import { useState } from 'react'
@@ -13,12 +13,13 @@ type Area = 'greensboro' | 'winston-salem' | 'high-point' | 'stokesdale' | 'stat
 
 type Resource = {
   category: string
+  displayType?: string
   name: string
   detail: string
   phoneLabel: string
   phoneHref: string
-  websiteLabel: string
-  websiteHref: string
+  websiteLabel?: string
+  websiteHref?: string
   area: Area
   place: string
   type: string
@@ -75,7 +76,7 @@ const resources: Resource[] = [
     name: 'Guilford County WIC',
     detail:
       'Nutrition support and healthy foods for pregnant and postpartum women, infants, and children under age 5.',
-    phoneLabel: 'Greensboro: 336-641-3214',
+    phoneLabel: '336-641-3214',
     phoneHref: 'tel:+13366413214',
     websiteLabel: 'guilfordcountync.gov',
     websiteHref:
@@ -296,30 +297,260 @@ const resources: Resource[] = [
     type: 'Housing & shelter',
     verifiedOn: 'December 18, 2026',
   },
-]
-
-const cities: Array<{ id: Area | 'all'; label: string; county: string }> = [
-  { id: 'all', label: 'All Triad', county: 'Every verified listing' },
-  { id: 'greensboro', label: 'Greensboro & surrounding area', county: 'Guilford County' },
-  { id: 'winston-salem', label: 'Winston-Salem & surrounding area', county: 'Forsyth County' },
   {
-    id: 'high-point',
-    label: 'High Point & surrounding area',
-    county: 'Guilford, Randolph, Davidson & Forsyth counties',
+    category: 'BENEFITS / ECONOMIC HELP',
+    displayType: 'BENEFITS / ECONOMIC HELP',
+    name: 'Forsyth DSS',
+    detail: 'Medicaid and economic help. Call to confirm what you qualify for before you travel.',
+    phoneLabel: '336-703-3800',
+    phoneHref: 'tel:+13367033800',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Health & benefits',
+    verifiedOn: 'December 31, 2026',
   },
-  { id: 'stokesdale', label: 'Stokesdale & nearby', county: 'Guilford County' },
+  {
+    category: 'WIC / FAMILIES',
+    displayType: 'WIC / FAMILIES',
+    name: 'WIC',
+    detail:
+      'WIC help for families. Please call to confirm current details. Note: state directory entry dated February 14, 2025 — call to confirm.',
+    phoneLabel: '336-703-3336',
+    phoneHref: 'tel:+13367033336',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Food',
+    alsoTypes: ['Health & benefits'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'HOUSING / COORDINATED INTAKE',
+    displayType: 'HOUSING / COORDINATED INTAKE',
+    name: 'Coordinated Intake',
+    detail:
+      'Start here for coordinated housing intake in Winston-Salem. Please call to confirm. Publish note: city webpage number shown; call to confirm.',
+    phoneLabel: '336-721-9327',
+    phoneHref: 'tel:+13367219327',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Housing & shelter',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'RENT / UTILITIES / FOOD / MEDICINE',
+    displayType: 'RENT / UTILITIES / FOOD / MEDICINE',
+    name: 'Crisis Control',
+    detail:
+      'Rent, utilities, food, and prescription help may be available. Call to confirm eligibility — aid is not guaranteed.',
+    phoneLabel: '(336)724-7453',
+    phoneHref: 'tel:+13367247453',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth + Stokes counties',
+    type: 'Utilities & bills',
+    alsoTypes: ['Food', 'Housing & shelter', 'Health & benefits'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'FAMILY SHELTER',
+    displayType: 'FAMILY SHELTER',
+    name: 'Salvation Center Hope',
+    detail: 'Family shelter. This listing is not rent or utility funding.',
+    phoneLabel: '336-777-8611',
+    phoneHref: 'tel:+13367778611',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Housing & shelter',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'JOBS',
+    displayType: 'JOBS',
+    name: 'NCWorks Forsyth',
+    detail: 'Job search and career help in Forsyth County.',
+    phoneLabel: '336-464-0520',
+    phoneHref: 'tel:+13364640520',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Jobs, childcare & transport',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'SUPPORT',
+    displayType: 'SUPPORT',
+    name: 'Bridges Hope',
+    detail: 'Open Monday–Friday, 8:30 a.m.–4:30 p.m. If you are in danger, call 911.',
+    phoneLabel: '(336)776-3255',
+    phoneHref: 'tel:+13367763255',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Crisis & safety',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'SENIORS',
+    displayType: 'SENIORS',
+    name: 'Senior Services',
+    detail: 'Help and services for older adults in Forsyth County.',
+    phoneLabel: '336-724-2040',
+    phoneHref: 'tel:+13367242040',
+    area: 'winston-salem',
+    place: 'Winston-Salem · Forsyth County',
+    type: 'Seniors & veterans',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'FOOD / POSSIBLE RENT + UTILITIES',
+    displayType: 'FOOD / POSSIBLE RENT + UTILITIES',
+    name: 'Open Door',
+    detail:
+      'Monthly food box and meals. Rent or utility help may be possible — please call to confirm; aid is not guaranteed.',
+    phoneLabel: '(336)885-0191',
+    phoneHref: 'tel:+13368850191',
+    area: 'high-point',
+    place: 'High Point · Guilford County area — ask about your home county',
+    type: 'Food',
+    alsoTypes: ['Utilities & bills', 'Housing & shelter'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'HOUSING / COORDINATED ENTRY',
+    displayType: 'HOUSING / COORDINATED ENTRY',
+    name: 'Guilford Coordinated Entry',
+    detail:
+      'Start here for coordinated housing entry. Some Tuesdays at the High Point library — call to confirm.',
+    phoneLabel: '336-641-6672',
+    phoneHref: 'tel:+13366416672',
+    area: 'high-point',
+    place: 'High Point · Guilford County',
+    type: 'Housing & shelter',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'BENEFITS / ENERGY / FOOD',
+    displayType: 'BENEFITS / ENERGY / FOOD',
+    name: 'Guilford DSS — High Point',
+    detail: 'LIEAP/CIP energy help, food help, and Medicaid. Call to confirm eligibility.',
+    phoneLabel: '336-641-3000',
+    phoneHref: 'tel:+13366413000',
+    area: 'high-point',
+    place: 'High Point · Guilford County · 325 E Russell',
+    type: 'Health & benefits',
+    alsoTypes: ['Food', 'Utilities & bills'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'JOBS',
+    displayType: 'JOBS',
+    name: 'NCWorks High Point',
+    detail: 'Job search and career help in High Point.',
+    phoneLabel: '(336)804-6451',
+    phoneHref: 'tel:+13368046451',
+    area: 'high-point',
+    place: 'High Point · Guilford County area',
+    type: 'Jobs, childcare & transport',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'CRISIS / FAMILY SERVICE',
+    displayType: 'CRISIS / FAMILY SERVICE',
+    name: 'Family Service',
+    detail:
+      'Crisis line (336)273-7273. Slane location: (336)889-6161. If you are in danger, call 911.',
+    phoneLabel: '(336)273-7273',
+    phoneHref: 'tel:+13362737273',
+    area: 'high-point',
+    place: 'High Point · Guilford County area',
+    type: 'Crisis & safety',
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'WIC / FAMILIES',
+    displayType: 'WIC / FAMILIES',
+    name: 'WIC — High Point',
+    detail: 'WIC help for families in High Point. Please call to confirm current details.',
+    phoneLabel: '336-641-7571',
+    phoneHref: 'tel:+13366417571',
+    area: 'high-point',
+    place: 'High Point · Guilford County · 501 E Green',
+    type: 'Food',
+    alsoTypes: ['Health & benefits'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'SENIORS / MEALS',
+    displayType: 'SENIORS / MEALS',
+    name: 'Senior Resources — High Point',
+    detail: 'Meals and senior help for adults 60+. Call to confirm.',
+    phoneLabel: '336-884-6981',
+    phoneHref: 'tel:+13368846981',
+    area: 'high-point',
+    place: 'High Point · Guilford County area',
+    type: 'Seniors & veterans',
+    alsoTypes: ['Food'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'COUNTY BENEFITS',
+    displayType: 'COUNTY BENEFITS',
+    name: 'Guilford DSS',
+    detail:
+      'No verified Stokesdale-only listing yet. Stokesdale residents use Guilford County services — call to confirm.',
+    phoneLabel: '336-641-3000',
+    phoneHref: 'tel:+13366413000',
+    area: 'stokesdale',
+    place: 'Stokesdale · Guilford County (Stokesdale)',
+    type: 'Health & benefits',
+    alsoTypes: ['Food'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'WIC / FAMILIES',
+    displayType: 'WIC / FAMILIES',
+    name: 'WIC — Greensboro',
+    detail: 'WIC help for Stokesdale families through Guilford County. Please call to confirm.',
+    phoneLabel: '336-641-3214',
+    phoneHref: 'tel:+13366413214',
+    area: 'stokesdale',
+    place: 'Stokesdale · Guilford County (Stokesdale)',
+    type: 'Food',
+    alsoTypes: ['Health & benefits'],
+    verifiedOn: 'December 31, 2026',
+  },
+  {
+    category: 'HOUSING / COORDINATED ENTRY',
+    displayType: 'HOUSING / COORDINATED ENTRY',
+    name: 'Guilford Coordinated Entry',
+    detail: 'Start here for coordinated housing entry in Guilford County. Please call to confirm.',
+    phoneLabel: '336-641-6672',
+    phoneHref: 'tel:+13366416672',
+    area: 'stokesdale',
+    place: 'Stokesdale · Guilford County (Stokesdale)',
+    type: 'Housing & shelter',
+    verifiedOn: 'December 31, 2026',
+  },
 ]
 
-const types = [
-  'All help',
-  'Food',
-  'Housing & shelter',
-  'Utilities & bills',
-  'Health & benefits',
-  'Jobs, childcare & transport',
-  'Crisis & safety',
-  'Seniors & veterans',
+// Justin approved Dec 31, 2026 chips design: city name only with county
+// below, then short help chips. Internal listing types stay exact; chips
+// map to them so no listing wording or category is invented.
+const cities: Array<{ id: Area | 'all'; label: string; county: string }> = [
+  { id: 'all', label: 'All Triad', county: 'Every city' },
+  { id: 'greensboro', label: 'Greensboro', county: 'Guilford County' },
+  { id: 'winston-salem', label: 'Winston-Salem', county: 'Forsyth County' },
+  { id: 'high-point', label: 'High Point', county: 'Guilford & nearby' },
+  { id: 'stokesdale', label: 'Stokesdale', county: 'Guilford County' },
 ]
+
+const types = ['All help', 'Food', 'Shelter', 'Bills', 'Jobs', 'Seniors'] as const
+
+const chipType: Record<(typeof types)[number], string | null> = {
+  'All help': null,
+  Food: 'Food',
+  Shelter: 'Housing & shelter',
+  Bills: 'Utilities & bills',
+  Jobs: 'Jobs, childcare & transport',
+  Seniors: 'Seniors & veterans',
+}
 
 function localCount(id: Area | 'all') {
   if (id === 'all') return resources.length
@@ -339,32 +570,59 @@ function CrisisBar() {
         color: '#334155',
       }}
     >
-      <p style={{ margin: '8px 0' }}>
-        <strong>Need help right now?</strong> Emergency:{' '}
+      <p style={{ margin: '12px 0 4px' }}>
+        <strong>Need help right now?</strong>
+      </p>
+      <p style={{ margin: '4px 0' }}>
+        Emergency:{' '}
         <a
           href="tel:911"
-          style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+          style={{
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
+          }}
         >
           Call 911
-        </a>{' '}
-        · Emotional crisis:{' '}
+        </a>
+      </p>
+      <p style={{ margin: '4px 0' }}>
+        Emotional crisis:{' '}
         <a
           href="tel:988"
-          style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+          style={{
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
+          }}
         >
           Call or text 988
-        </a>{' '}
-        · Local help, including utilities:{' '}
+        </a>
+      </p>
+      <p style={{ margin: '4px 0 12px' }}>
+        Local help, including utilities:{' '}
         <a
           href="tel:211"
-          style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+          style={{
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
+          }}
         >
           NC 211 (dial 2-1-1)
         </a>{' '}
         or{' '}
         <a
           href="tel:+18888921162"
-          style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+          style={{
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
+          }}
         >
           1-888-892-1162
         </a>
@@ -375,10 +633,14 @@ function CrisisBar() {
 
 export default function CommunityResourcesFilter() {
   const [city, setCity] = useState<Area | 'all'>('all')
-  const [type, setType] = useState('All help')
+  const [type, setType] = useState<(typeof types)[number]>('All help')
+  const [showAll, setShowAll] = useState(false)
 
+  const internalType = chipType[type]
   const matchesType = (r: Resource) =>
-    type === 'All help' || r.type === type || (r.alsoTypes?.includes(type) ?? false)
+    internalType === null ||
+    r.type === internalType ||
+    (r.alsoTypes?.includes(internalType) ?? false)
   const local =
     city === 'all'
       ? resources.filter((r) => r.area !== 'statewide' && r.area !== 'triad' && matchesType(r))
@@ -387,24 +649,37 @@ export default function CommunityResourcesFilter() {
     (r) => (r.area === 'statewide' || r.area === 'triad') && matchesType(r)
   )
   const shown = [...local, ...everywhere]
+  const visible = showAll ? shown : shown.slice(0, 5)
   const cityLabel = cities.find((c) => c.id === city)?.label ?? 'All Triad'
   const showEmptyState = city !== 'all' && local.length === 0
 
-  const buttonStyle = (active: boolean): React.CSSProperties => ({
+  const cityButtonStyle = (active: boolean): React.CSSProperties => ({
+    minHeight: 72,
+    padding: '14px 12px',
+    borderRadius: 16,
+    border: active ? '2px solid #16233f' : '2px solid #bcd9ec',
+    background: active ? '#16233f' : '#FFFFFF',
+    color: active ? '#FFFFFF' : '#16233f',
+    fontWeight: 800,
+    fontSize: 19,
+    cursor: 'pointer',
+    textAlign: 'center',
+  })
+
+  const chipStyle = (active: boolean): React.CSSProperties => ({
     minHeight: 48,
-    padding: '10px 16px',
+    padding: '11px 18px',
     borderRadius: 999,
-    border: active ? '2px solid #EFE3AF' : '2px solid #3d5a73',
-    background: active ? '#EFE3AF' : 'transparent',
-    color: active ? '#071625' : '#EFF6FD',
-    fontWeight: 700,
+    border: '2px solid #0095D8',
+    background: active ? '#0095D8' : '#FFFFFF',
+    color: active ? '#FFFFFF' : '#16233f',
+    fontWeight: 800,
     fontSize: 16,
     cursor: 'pointer',
-    textAlign: 'left',
   })
 
   return (
-    <div style={{ background: '#071625' }}>
+    <div style={{ background: '#eef6fb' }}>
       <main
         id="main-content"
         style={{
@@ -412,28 +687,53 @@ export default function CommunityResourcesFilter() {
           margin: '0 auto',
           padding: '48px 20px 72px',
           lineHeight: 1.6,
-          color: '#EFF6FD',
+          color: '#16233f',
         }}
       >
-        <p
+        <p style={{ fontSize: 14, fontWeight: 700, margin: '0 0 14px' }}>
+          <Link href="/" style={{ color: '#006da8' }}>
+            Home
+          </Link>{' '}
+          &gt; Community Resources
+        </p>
+        <section
           style={{
-            letterSpacing: 2,
-            textTransform: 'uppercase',
-            fontSize: 13,
-            fontWeight: 700,
-            color: '#EFE3AF',
+            background: '#0095D8',
+            borderBottom: '4px solid #004A82',
+            borderRadius: 16,
+            padding: '20px',
+            marginBottom: 8,
           }}
         >
-          A New Beginning Triad Church of Faith
-        </p>
-        <h1 style={{ fontSize: 42, lineHeight: 1.15, margin: '8px 0 16px', color: '#FFFFFF' }}>
-          Community Resources
-        </h1>
-        <p style={{ fontSize: 19 }}>
-          You don&rsquo;t have to carry it alone. Pick your city and the kind of help you need
-          &mdash; these are local organizations you can call directly. Availability changes, so
-          please call to confirm before you travel.
-        </p>
+          <p
+            style={{
+              display: 'inline-block',
+              background: '#16233f',
+              color: '#efe3af',
+              padding: '6px 12px',
+              borderRadius: 999,
+              fontSize: 12,
+              letterSpacing: 1,
+              fontWeight: 700,
+              margin: 0,
+            }}
+          >
+            FOOD &amp; LOCAL RESOURCES
+          </p>
+          <h1
+            style={{
+              fontSize: 42,
+              lineHeight: 1.05,
+              margin: '10px 0 6px',
+              color: '#FFFFFF',
+            }}
+          >
+            Find Help Near You
+          </h1>
+          <p style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>
+            You don&rsquo;t have to carry it alone. Pick your city, then pick what you need.
+          </p>
+        </section>
         <CrisisBar />
         <p>
           A New Beginning does not offer utility or bill-payment help &mdash; we cannot pay
@@ -442,23 +742,66 @@ export default function CommunityResourcesFilter() {
           within 2 business days and will help you find who can help.
         </p>
 
-        <h2 style={{ color: '#FFFFFF', marginTop: 36 }}>Step 1 &mdash; Pick your city</h2>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }} role="group" aria-label="City">
+        <p
+          style={{
+            fontSize: 13,
+            fontWeight: 800,
+            letterSpacing: 1,
+            color: '#0077b6',
+            margin: '18px 0 4px',
+          }}
+        >
+          STEP 1
+        </p>
+        <h2 style={{ margin: '0 0 12px' }}>Pick your city</h2>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+            gap: 10,
+          }}
+          role="group"
+          aria-label="City"
+        >
           {cities.map((c) => (
             <button
               key={c.id}
               type="button"
               aria-pressed={city === c.id}
-              onClick={() => setCity(c.id)}
-              style={buttonStyle(city === c.id)}
+              onClick={() => {
+                setCity(c.id)
+                setShowAll(false)
+              }}
+              style={cityButtonStyle(city === c.id)}
             >
-              {c.label} ({localCount(c.id)})
-              <span style={{ display: 'block', fontWeight: 400, fontSize: 13 }}>{c.county}</span>
+              {c.label}
+              <span
+                style={{
+                  display: 'block',
+                  marginTop: 5,
+                  fontWeight: 700,
+                  fontSize: 13,
+                  color: city === c.id ? '#efe3af' : '#52657d',
+                }}
+              >
+                {c.id === 'all' ? c.county : `${c.county} · ${localCount(c.id)}`}
+              </span>
             </button>
           ))}
         </div>
 
-        <h2 style={{ color: '#FFFFFF', marginTop: 32 }}>Step 2 &mdash; What kind of help?</h2>
+        <p
+          style={{
+            fontSize: 13,
+            fontWeight: 800,
+            letterSpacing: 1,
+            color: '#0077b6',
+            margin: '18px 0 4px',
+          }}
+        >
+          STEP 2
+        </p>
+        <h2 style={{ margin: '0 0 12px' }}>What do you need?</h2>
         <div
           style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}
           role="group"
@@ -469,28 +812,33 @@ export default function CommunityResourcesFilter() {
               key={t}
               type="button"
               aria-pressed={type === t}
-              onClick={() => setType(t)}
-              style={{ ...buttonStyle(type === t), minHeight: 44 }}
+              onClick={() => {
+                setType(t)
+                setShowAll(false)
+              }}
+              style={chipStyle(type === t)}
             >
               {t}
             </button>
           ))}
         </div>
 
-        <p aria-live="polite" style={{ marginTop: 24, color: '#DCE8F2' }}>
+        <p aria-live="polite" style={{ marginTop: 24, color: '#334155' }}>
           Showing {shown.length} {shown.length === 1 ? 'listing' : 'listings'} &mdash; {cityLabel}
-          {type !== 'All help' ? ` · ${type}` : ''}. Statewide help is included under every city.{' '}
+          {type !== 'All help' ? ` · ${type}` : ''}. A few NC programs, like 211, show under every
+          city.{' '}
           {(city !== 'all' || type !== 'All help') && (
             <button
               type="button"
               onClick={() => {
                 setCity('all')
                 setType('All help')
+                setShowAll(false)
               }}
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#EFE3AF',
+                color: '#006da8',
                 fontWeight: 700,
                 fontSize: 16,
                 cursor: 'pointer',
@@ -502,6 +850,22 @@ export default function CommunityResourcesFilter() {
             </button>
           )}
         </p>
+
+        {type === 'Bills' && (
+          <p
+            role="note"
+            style={{
+              background: '#FFFFFF',
+              borderLeft: '6px solid #0095D8',
+              borderRadius: 12,
+              padding: '13px 16px',
+              fontWeight: 600,
+            }}
+          >
+            &ldquo;Bills&rdquo; shows local organizations that may help &mdash; the church does not
+            pay bills, and aid is not guaranteed. Call to confirm before you travel.
+          </p>
+        )}
 
         {showEmptyState && (
           <section
@@ -516,19 +880,23 @@ export default function CommunityResourcesFilter() {
           >
             <h3 style={{ marginTop: 0, color: '#002f52' }}>No verified listings here yet.</h3>
             <p>
-              We have not verified a{type !== 'All help' ? ` ${type}` : ''} listing in{' '}
-              {cityLabel.replace(' & surrounding area', '').replace(' & nearby', '')} yet, and we
-              won&rsquo;t post one until we have checked it. Please call{' '}
+              We have not verified a{type !== 'All help' ? ` ${type}` : ''} listing in {cityLabel}{' '}
+              yet, and we won&rsquo;t post one until we have checked it. Please call{' '}
               <a href="tel:211" style={{ fontWeight: 700 }}>
                 NC 211 (dial 2-1-1)
               </a>{' '}
               for free, confidential local help today &mdash; or tell us what you need and we reply
               within 2 business days.
-              {everywhere.length > 0
-                ? ' Statewide help that serves your city is listed below.'
-                : ''}
+              {everywhere.length > 0 ? ' A few NC programs, like 211, are listed below.' : ''}
             </p>
-            <p style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 20px', margin: 0 }}>
+            <p
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '4px 20px',
+                margin: 0,
+              }}
+            >
               <a
                 href="tel:211"
                 style={{
@@ -556,9 +924,9 @@ export default function CommunityResourcesFilter() {
         )}
 
         <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 16 }}>
-          {shown.map((r) => (
+          {visible.map((r) => (
             <li
-              key={r.name}
+              key={`${r.area}-${r.name}-${r.place}`}
               style={{
                 background: '#FFFFFF',
                 color: '#334155',
@@ -577,53 +945,101 @@ export default function CommunityResourcesFilter() {
                   textTransform: 'uppercase',
                 }}
               >
-                {[r.type, ...(r.alsoTypes ?? [])].join(' · ')}
+                {r.displayType ?? [r.type, ...(r.alsoTypes ?? [])].join(' · ')}
               </p>
               <h3 style={{ margin: '0 0 6px', color: '#002f52' }}>{r.name}</h3>
               <p style={{ margin: '0 0 8px', fontWeight: 700 }}>{r.place}</p>
               <p style={{ margin: '0 0 8px' }}>{r.detail}</p>
-              <p style={{ margin: 0, display: 'flex', flexWrap: 'wrap', gap: '4px 20px' }}>
+              <p
+                style={{
+                  margin: 0,
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: '10px 20px',
+                }}
+              >
+                {/* Call button with the number still listed (Justin,
+                    Dec 31, 2026); website stays an underlined link.
+                    No per-listing email unless an organization needs it. */}
                 <a
                   href={r.phoneHref}
+                  className="anb-call-btn"
                   style={{
-                    fontWeight: 700,
                     display: 'inline-flex',
                     alignItems: 'center',
-                    minHeight: 44,
+                    minHeight: 48,
+                    padding: '12px 20px',
+                    borderRadius: 999,
+                    background: '#0077b6',
+                    color: '#FFFFFF',
+                    fontWeight: 800,
+                    fontSize: 17,
+                    lineHeight: 1.25,
+                    textDecoration: 'none',
                   }}
                 >
-                  {r.phoneLabel}
+                  {/^[\d(]/.test(r.phoneLabel) ? `Call ${r.phoneLabel}` : r.phoneLabel}
                 </a>
-                <a
-                  href={r.websiteHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontWeight: 700,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    minHeight: 44,
-                  }}
-                >
-                  {r.websiteLabel}
-                </a>
+                {r.websiteHref && r.websiteLabel && (
+                  <a
+                    href={r.websiteHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      fontWeight: 700,
+                      color: '#006da8',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      minHeight: 44,
+                      textDecoration: 'underline',
+                      textDecorationThickness: 2,
+                      textUnderlineOffset: 3,
+                    }}
+                  >
+                    {r.websiteLabel}
+                  </a>
+                )}
               </p>
               <p style={{ margin: '8px 0 0', fontSize: 14 }}>Verified on: {r.verifiedOn}</p>
             </li>
           ))}
         </ul>
 
+        {shown.length > 5 && (
+          <p style={{ textAlign: 'center', margin: '20px 0 4px' }}>
+            <button
+              type="button"
+              aria-expanded={showAll}
+              onClick={() => setShowAll((v) => !v)}
+              style={{
+                minHeight: 52,
+                padding: '13px 26px',
+                borderRadius: 999,
+                border: '2px solid #0095D8',
+                background: showAll ? '#FFFFFF' : '#0095D8',
+                color: showAll ? '#16233f' : '#FFFFFF',
+                fontWeight: 800,
+                fontSize: 17,
+                cursor: 'pointer',
+              }}
+            >
+              {showAll ? 'Show less' : `Show all ${shown.length}`}
+            </button>
+          </p>
+        )}
+
         <CrisisBar />
         <p>
           Still not sure?{' '}
-          <Link href="/need-help/" style={{ color: '#EFE3AF', fontWeight: 700 }}>
+          <Link href="/need-help/" style={{ color: '#006da8', fontWeight: 700 }}>
             Tell us what you need
           </Link>{' '}
           &mdash; we reply within 2 business days, and we cannot guarantee aid. Or visit us Sunday
           10:45 a.m. in Stokesdale &mdash; come as you are.
         </p>
         <p style={{ marginTop: 36 }}>
-          <Link href="/" style={{ color: '#EFE3AF', fontWeight: 700 }}>
+          <Link href="/" style={{ color: '#006da8', fontWeight: 700 }}>
             Back to the home page
           </Link>
         </p>
