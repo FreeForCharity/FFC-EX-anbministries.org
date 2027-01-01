@@ -8,7 +8,7 @@ describe('Plan Your Visit page', () => {
     expect(metadata.robots).not.toEqual({ index: false, follow: true })
   })
 
-  it('renders the approved standard: breadcrumb, blue hero, chips, first-screen buttons', () => {
+  it('renders the approved standard: breadcrumb, gradient hero, chips, first-screen buttons', () => {
     const { container } = render(<VisitPage />)
     expect(container.querySelector('main#main-content')).not.toBeNull()
     const crumb = screen.getByRole('navigation', { name: 'Breadcrumb' })
@@ -34,7 +34,7 @@ describe('Plan Your Visit page', () => {
     const styleText = Array.from(container.querySelectorAll('style'))
       .map((style) => style.textContent ?? '')
       .join(' ')
-    expect(styleText).toContain('.anb-visit-hero{background:#0095d8')
+    expect(styleText).toContain('.anb-visit-hero{background:var(--anb-hero-gradient)')
   })
 
   it('keeps service times, morning-prayer invitation wording, and contact links', () => {
@@ -68,10 +68,7 @@ describe('Plan Your Visit page', () => {
       'href',
       '/kids-faith'
     )
-    expect(screen.getByRole('link', { name: 'Watch on YouTube' })).toHaveAttribute(
-      'href',
-      '/watch'
-    )
+    expect(screen.getByRole('link', { name: 'Watch on YouTube' })).toHaveAttribute('href', '/watch')
     expect(screen.getByRole('link', { name: 'Listen to the Podcast' })).toHaveAttribute(
       'href',
       '/listen'
