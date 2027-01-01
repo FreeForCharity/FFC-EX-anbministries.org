@@ -63,9 +63,9 @@ export default function HelpAndHopePage() {
               <p className="anb-std-pill">Help &amp; Hope • You&apos;re Welcome Here</p>
               <h1>You don&apos;t have to carry it alone.</h1>
               <p className="intro">
-                Tell us what you need — we will point you to the right next step. We reply within
-                2 business days. We cannot promise to meet every need — we will help you find who
-                can. For utility or bill help, call NC 211 (dial 2-1-1).
+                Tell us what you need — we will point you to the right next step. We reply within 2
+                business days. We cannot promise to meet every need — we will help you find who can.
+                For utility or bill help, call NC 211 (dial 2-1-1).
               </p>
               <div className="anb-std-rule" aria-hidden="true" />
               <div className="anb-std-chips">
@@ -91,19 +91,23 @@ export default function HelpAndHopePage() {
                 <p>Tell us what you are facing. We reply within 2 business days.</p>
                 <div className="anb-std-note">
                   <p>
-                    We cannot promise to meet every need, and we do not pay utility or other
-                    bills — for that help, call NC 211 (dial 2-1-1).
+                    We cannot promise to meet every need, and we do not pay utility or other bills —
+                    for that help, call NC 211 (dial 2-1-1).
                   </p>
                 </div>
-                <Link className="anb-std-btn" href="/need-help/" data-analytics-event="need_help_form">
+                <Link
+                  className="anb-std-btn"
+                  href="/need-help/"
+                  data-analytics-event="need_help_form"
+                >
                   Start the Need Help Form →
                 </Link>
                 <p>
-                  Call 
+                  Call
                   <a className="under" href="tel:+13364023351" data-analytics-event="call_click">
                     336-402-3351
-                  </a> 
-                  or email 
+                  </a>
+                  or email
                   <a className="under" href="mailto:anbmins@gmail.com">
                     anbmins@gmail.com
                   </a>
@@ -128,7 +132,11 @@ export default function HelpAndHopePage() {
                 <div className="anb-std-label">New to Faith?</div>
                 <h2>Beginning Steps</h2>
                 <p>Beginning Steps of Faith, in plain words.</p>
-                <Link className="anb-std-btn" href="/beginning-steps/">
+                <Link
+                  className="anb-std-btn"
+                  href="/beginning-steps/"
+                  aria-label="New to Faith? Start with Step 1"
+                >
                   Start with Step 1 →
                 </Link>
               </section>
@@ -136,20 +144,20 @@ export default function HelpAndHopePage() {
                 <div className="anb-std-label">Pick Your City</div>
                 <h2>Food &amp; Local Resources</h2>
                 <p>
-                  Verified help across the Triad — pick your city: 
-                  <Link className="under" href="/community-resources/">
+                  Verified help across the Triad — pick your city:
+                  <Link className="under" href="/community-resources/?city=greensboro">
                     Greensboro
-                  </Link> 
-                  · 
-                  <Link className="under" href="/community-resources/">
+                  </Link>
+                  ·
+                  <Link className="under" href="/community-resources/?city=winston-salem">
                     Winston-Salem
-                  </Link> 
-                  · 
-                  <Link className="under" href="/community-resources/">
+                  </Link>
+                  ·
+                  <Link className="under" href="/community-resources/?city=high-point">
                     High Point
-                  </Link> 
-                  · 
-                  <Link className="under" href="/community-resources/">
+                  </Link>
+                  ·
+                  <Link className="under" href="/community-resources/?city=stokesdale">
                     Stokesdale
                   </Link>
                 </p>
@@ -167,12 +175,12 @@ export default function HelpAndHopePage() {
                 <p>
                   <Link className="under" href="/watch/">
                     Watch on YouTube
-                  </Link> 
-                  · 
+                  </Link>
+                  ·
                   <Link className="under" href="/listen/">
                     Listen to the Podcast
-                  </Link> 
-                  · 
+                  </Link>
+                  ·
                   <Link className="under" href="/transcripts/">
                     Read a Teaching
                   </Link>
@@ -198,7 +206,11 @@ export default function HelpAndHopePage() {
                 </Link>
               </section>
             </div>
-            <section aria-label="Kids and families" className="anb-std-card" style={{ marginTop: 16 }}>
+            <section
+              aria-label="Kids and families"
+              className="anb-std-card"
+              style={{ marginTop: 16 }}
+            >
               <div className="anb-std-label">Kids &amp; Families</div>
               <h2>Kids &amp; Families</h2>
               <p>
@@ -208,8 +220,8 @@ export default function HelpAndHopePage() {
               <p>
                 <Link className="under" href="/kids-faith/">
                   This Week&apos;s Story &amp; Coloring Page
-                </Link> 
-                · 
+                </Link>
+                ·
                 <Link className="under" href="/kids/">
                   Past Coloring Pages
                 </Link>
@@ -218,11 +230,11 @@ export default function HelpAndHopePage() {
             {/* Give stays below the welcome, never first. */}
             <section aria-label="Want to help someone else" className="anb-std-card">
               <p>
-                Want to help someone else? 
+                Want to help someone else?
                 <Link className="under" href="/why-we-give/">
                   Why we give
-                </Link> 
-                · 
+                </Link>
+                ·
                 <Link className="under" href="/give/">
                   Give
                 </Link>
@@ -233,13 +245,16 @@ export default function HelpAndHopePage() {
                 <strong>Be blessed.</strong> — Pastors James &amp; Lorraine Frazier
               </p>
               <p>
-                Call <a href="tel:+13364023351" data-analytics-event="call_click">336-402-3351</a> 
+                Call{' '}
+                <a href="tel:+13364023351" data-analytics-event="call_click">
+                  336-402-3351
+                </a>
                 or email <a href="mailto:anbmins@gmail.com">anbmins@gmail.com</a>
               </p>
               <p>
-                Quick Links: <Link href="/">Home</Link> · <Link href="/need-help/">Need Help</Link> 
-                · <Link href="/beginning-steps/">Beginning Steps</Link> · 
-                <Link href="/kids-faith/">Kids &amp; Families</Link> · 
+                Quick Links: <Link href="/">Home</Link> · <Link href="/need-help/">Need Help</Link>·{' '}
+                <Link href="/beginning-steps/">Beginning Steps</Link> ·
+                <Link href="/kids-faith/">Kids &amp; Families</Link> ·
                 <Link href="/visit/">Plan Your Visit</Link>
               </p>
             </div>

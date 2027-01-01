@@ -63,9 +63,7 @@ export default function WhyWeGivePage() {
               </nav>
               <p className="anb-std-pill">Why We Give • No Pressure</p>
               <h1>Why We Give</h1>
-              <p className="intro">
-                Giving is worship, not a bill. Nobody here will pressure you.
-              </p>
+              <p className="intro">Giving is worship, not a bill. Nobody here will pressure you.</p>
               <div className="anb-std-rule" aria-hidden="true" />
               <div className="anb-std-chips">
                 <span className="anb-std-chip">Pastors James &amp; Lorraine Frazier</span>
@@ -88,11 +86,11 @@ export default function WhyWeGivePage() {
                 Ways to give
               </Link>
               <p>
-                Questions about giving? Email 
+                Questions about giving? Email
                 <a className="under" href="mailto:anbmins@gmail.com">
                   anbmins@gmail.com
-                </a> 
-                or call 
+                </a>
+                or call
                 <a className="under" href="tel:+13364023351" data-analytics-event="call_click">
                   336-402-3351
                 </a>
@@ -104,9 +102,9 @@ export default function WhyWeGivePage() {
                 <strong>Be blessed.</strong> — Pastors James &amp; Lorraine Frazier
               </p>
               <p>
-                Quick Links: <Link href="/">Home</Link> · <Link href="/visit/">Plan Your Visit</Link> 
-                · <Link href="/watch/">Watch</Link> · <Link href="/give/">Give</Link> · 
-                <Link href="/need-help/">Need Help</Link>
+                Quick Links: <Link href="/">Home</Link> ·{' '}
+                <Link href="/visit/">Plan Your Visit</Link>· <Link href="/watch/">Watch</Link> ·{' '}
+                <Link href="/give/">Give</Link> ·<Link href="/need-help/">Need Help</Link>
               </p>
             </div>
           </div>

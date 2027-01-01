@@ -18,16 +18,18 @@ import { replaceLocation } from '../../src/lib/replaceLocation'
 describe('website ideas preview pages', () => {
   it('renders Help & Hope routes with giving below the welcome', () => {
     render(<HelpAndHopePage />)
-    expect(screen.getByRole('heading', { name: "You don't have to carry it alone." })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: "You don't have to carry it alone." }),
+    ).toBeInTheDocument()
     expect(screen.getAllByText(/reply within 2 business days/i).length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: /I Need Help/ })).toHaveAttribute('href', '/need-help')
     expect(screen.getByRole('link', { name: /New to Faith/ })).toHaveAttribute(
       'href',
-      '/beginning-steps'
+      '/beginning-steps',
     )
     expect(screen.getByRole('link', { name: 'Why we give' })).toHaveAttribute(
       'href',
-      '/why-we-give'
+      '/why-we-give',
     )
     expect(helpMeta.title).toBe('Help & Hope')
   })
@@ -37,10 +39,10 @@ describe('website ideas preview pages', () => {
     expect(
       screen.getByRole('heading', {
         name: /New to faith\? You don’t have to carry it alone/,
-      })
+      }),
     ).toBeInTheDocument()
     expect(
-      screen.getByText('Start with Step 1. The rest is here when you are ready.')
+      screen.getByText('Start with Step 1. The rest is here when you are ready.'),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Believe and Receive' })).toBeInTheDocument()
     expect(screen.getAllByText(/Romans 10:9/).length).toBeGreaterThan(0)
@@ -49,21 +51,21 @@ describe('website ideas preview pages', () => {
     fireEvent.click(
       screen.getByRole('button', {
         name: 'Play video: How to receive Jesus — Romans 10:9',
-      })
+      }),
     )
     const frame = screen.getByTitle('How to receive Jesus — Romans 10:9')
     expect(frame).toHaveAttribute(
       'src',
-      'https://www.youtube-nocookie.com/embed/vVSnNwK9XoQ?start=2590&end=2649&rel=0&autoplay=1'
+      'https://www.youtube-nocookie.com/embed/vVSnNwK9XoQ?start=2590&end=2649&rel=0&autoplay=1',
     )
     expect(container.querySelector('video')).toBeNull()
     expect(screen.getAllByRole('link', { name: 'Message Us' })[0]).toHaveAttribute(
       'href',
-      '/need-help'
+      '/need-help',
     )
     expect(screen.getByRole('link', { name: 'Call 336-402-3351' })).toHaveAttribute(
       'href',
-      'tel:+13364023351'
+      'tel:+13364023351',
     )
     expect(beginningMeta.title).toBe('Beginning Steps of Faith')
   })
@@ -91,7 +93,7 @@ describe('website ideas preview pages', () => {
     expect(screen.getAllByRole('link', { name: '1-888-892-1162' }).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: '1-888-892-1162' })[0]).toHaveAttribute(
       'href',
-      'tel:+18888921162'
+      'tel:+18888921162',
     )
     expect(resourcesMeta.title).toContain('Community Resources')
   })
