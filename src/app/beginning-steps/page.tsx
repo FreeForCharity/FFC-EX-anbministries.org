@@ -1,12 +1,10 @@
-// Beginning Steps readability (Justin approved exact preview Dec 31, 2026,
-// plus "Start with Step 1" line). Standard fading-gradient hero (same as
-// Watch/Listen; Justin Dec 31, 2026), B-outline logo frame, Steps 1-5 cards.
-// Wording = parents-approved draft. Clip: Nov 29 salvation segment
-// (43:10-44:09) behind tap-to-play facade; no autoplay.
+// Beginning Steps standard frame (Justin Jan 1, 2027: inset card/logo
+// plaque was not the standard). Full-width Watch/Listen fading-gradient
+// hero, breadcrumb, chips/buttons, white below gold rule, Steps 1-5 cards.
+// Approved wording unchanged. Exact clip MwMpS_XvNiU tap-to-play; no autoplay.
 import Link from 'next/link'
 import SiteHeader from '@/components/church-site/SiteHeader'
 import BeginningStepsVideo from './BeginningStepsVideo'
-import { assetPath } from '@/lib/assetPath'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata = pageMetadata({
@@ -17,14 +15,19 @@ export const metadata = pageMetadata({
 })
 
 const stepsCss = `
-.anb-steps{max-width:980px;margin:0 auto;padding:24px 18px 90px;color:#16233f;line-height:1.65}
-.anb-steps-hero{background:var(--anb-hero-gradient);color:#fff;border:4px solid #004a82;border-radius:26px;padding:30px 28px 34px;text-align:center;box-shadow:0 10px 30px rgba(0,74,130,.2)}
-.anb-steps-logo{display:inline-block;max-width:100%;border:5px solid #fff;outline:2px solid #e8c594;border-radius:20px;padding:10px 18px;box-shadow:0 4px 14px rgba(0,40,80,.35)}
-.anb-steps-logo img{width:min(430px,66vw);height:auto;display:block}
-.anb-steps-eyebrow{letter-spacing:.18em;font-weight:800;font-size:13px;color:#efe3af;margin-top:20px;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,47,82,.65)}
+.anb-steps{background:var(--anb-page-bg);color:#16233f;line-height:1.65}
+.anb-steps-wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.anb-steps-main{padding-top:22px;padding-bottom:90px}
+.anb-steps-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--anb-hero-gold-rule)}
+.anb-steps-crumb{font-size:15px;font-weight:700;color:#dceeff;margin:0;text-shadow:0 1px 10px rgba(0,47,82,.65)}
+.anb-steps-crumb a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.anb-steps-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.anb-steps-chip{background:#fff;color:#16233f;border:2px solid #004a82;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:800}
+.anb-steps-hero{background:var(--anb-hero-gradient);color:#fff;position:relative;padding:20px 0 26px}
+.anb-steps-hero .anb-steps-eyebrow{display:inline-block;background:#16233f;color:#efe3af;padding:7px 13px;border-radius:999px;letter-spacing:.08em;font-weight:800;font-size:12px;margin:16px 0 0;text-transform:uppercase}
 .anb-steps h1{font-size:46px;line-height:1.05;margin:8px 0 10px}
-.anb-steps-rule{width:120px;height:5px;background:#e8c594;border-radius:3px;margin:14px auto}
-.anb-steps-hero p{font-size:20px;max-width:700px;margin:0 auto 14px;color:#dceeff;text-shadow:0 1px 10px rgba(0,47,82,.65)}
+.anb-steps-rule{width:92px;height:4px;background:#e8c594;border-radius:99px;margin:18px 0}
+.anb-steps-hero p{font-size:20px;max-width:700px;margin:0 0 14px;color:#dceeff;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-steps-hero .pastors{font-weight:700;font-size:16px;letter-spacing:.04em}
 .anb-steps-btn{display:inline-block;background:#004a82;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 24px;border-radius:999px;margin:8px 6px 0;min-height:52px}
 .anb-steps-btn.cream{background:#fff7e6;color:#004a82;border:2px solid #e8c594}
@@ -48,7 +51,7 @@ const stepsCss = `
 .anb-steps-time b{color:#004a82;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
 .anb-steps-time span{display:block;font-size:26px;font-weight:700;color:#16233f}
 .anb-steps-signoff{text-align:center;font-size:21px;margin-top:26px;color:#004a82}
-@media(max-width:700px){.anb-steps-grid{grid-template-columns:1fr}.anb-steps h1{font-size:36px}.anb-steps-hero{padding:24px 18px 28px}.anb-steps-card{padding:22px}.anb-steps p,.anb-steps ul{font-size:18px}.anb-steps-btn{display:block;text-align:center}}
+@media(max-width:700px){.anb-steps-grid{grid-template-columns:1fr}.anb-steps h1{font-size:36px}.anb-steps-hero{padding:18px 0 24px}.anb-steps-hero p{font-size:18px}.anb-steps-rule{margin:14px 0}.anb-steps-card{padding:22px}.anb-steps p,.anb-steps ul{font-size:18px}.anb-steps-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:13px 16px;font-size:16px}}
 `
 
 export default function BeginningStepsPage() {
@@ -58,16 +61,11 @@ export default function BeginningStepsPage() {
       <style>{stepsCss}</style>
       <main id="main-content" className="anb-steps">
         <section className="anb-steps-hero">
-          <div className="anb-steps-logo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={assetPath('/church-assets/anb-logo-transparent.svg')}
-              alt="A New Beginning Triad Church of Faith"
-              width={2006}
-              height={355}
-            />
-          </div>
-          <div className="anb-steps-eyebrow">Beginning Steps of Faith</div>
+          <div className="anb-steps-wrap">
+            <nav aria-label="Breadcrumb" className="anb-steps-crumb">
+              <Link href="/">Home</Link> &gt; <span aria-current="page">Beginning Steps</span>
+            </nav>
+            <p className="anb-steps-eyebrow">Beginning Steps of Faith</p>
           <h1>
             New to faith?
             <br />
@@ -82,7 +80,11 @@ export default function BeginningStepsPage() {
           <p>
             <strong>Start with Step 1. The rest is here when you are ready.</strong>
           </p>
-          <p className="pastors">Pastors James &amp; Lorraine Frazier · Stokesdale, NC</p>
+          <div className="anb-steps-chips">
+            <span className="anb-steps-chip">Start with Step 1</span>
+            <span className="anb-steps-chip">Pastors James &amp; Lorraine Frazier</span>
+            <span className="anb-steps-chip">Stokesdale, NC</span>
+          </div>
           <a className="anb-steps-btn cream" href="#step1">
             How to Receive Jesus ↓
           </a>
@@ -93,8 +95,10 @@ export default function BeginningStepsPage() {
           >
             Message Us
           </Link>
+          </div>
         </section>
 
+        <div className="anb-steps-wrap anb-steps-main">
         <div className="anb-steps-grid">
           <section className="anb-steps-card wide" id="step1">
             <div className="anb-steps-label">Step 1</div>
@@ -239,6 +243,7 @@ export default function BeginningStepsPage() {
           <br />
           <strong>Be blessed, Pastors James &amp; Lorraine Frazier</strong>
         </p>
+        </div>
       </main>
     </>
   )

@@ -685,31 +685,33 @@ export default function CommunityResourcesFilter() {
 
   return (
     <div style={{ background: 'var(--anb-page-bg)' }}>
-      <main
-        id="main-content"
-        style={{
-          maxWidth: 880,
-          margin: '0 auto',
-          padding: '48px 20px 72px',
-          lineHeight: 1.6,
-          color: '#16233f',
-        }}
-      >
-        <p style={{ fontSize: 14, fontWeight: 700, margin: '0 0 14px' }}>
-          <Link href="/" style={{ color: '#006da8' }}>
-            Home
-          </Link>{' '}
-          &gt; Community Resources
-        </p>
+      <main id="main-content" style={{ lineHeight: 1.6, color: '#16233f' }}>
         <section
           style={{
             background: 'var(--anb-hero-gradient)',
-            borderBottom: '6px solid #E8C594',
-            borderRadius: 16,
-            padding: '20px',
-            marginBottom: 8,
+            borderBottom: '6px solid var(--anb-hero-gold-rule)',
+            padding: '20px 0 26px',
           }}
         >
+          <div style={{ maxWidth: 880, margin: '0 auto', padding: '0 20px' }}>
+            <nav
+              aria-label="Breadcrumb"
+              style={{
+                fontSize: 15,
+                fontWeight: 700,
+                color: '#DCEEFF',
+                margin: 0,
+                textShadow: '0 1px 10px rgba(0,47,82,.65)',
+              }}
+            >
+              <Link
+                href="/"
+                style={{ color: '#FFFFFF', fontWeight: 800, textDecoration: 'underline' }}
+              >
+                Home
+              </Link>{' '}
+              &gt; <span aria-current="page">Community Resources</span>
+            </nav>
           <p
             style={{
               display: 'inline-block',
@@ -746,7 +748,9 @@ export default function CommunityResourcesFilter() {
           >
             You don&rsquo;t have to carry it alone. Pick your city, then pick what you need.
           </p>
+          </div>
         </section>
+        <div style={{ maxWidth: 880, margin: '0 auto', padding: '22px 20px 72px' }}>
         <CrisisBar />
         <p>
           A New Beginning does not offer utility or bill-payment help &mdash; we cannot pay
@@ -1056,6 +1060,7 @@ export default function CommunityResourcesFilter() {
             Back to the home page
           </Link>
         </p>
+        </div>
       </main>
     </div>
   )
