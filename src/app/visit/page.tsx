@@ -27,12 +27,12 @@ const visitCss = `
 .anb-visit-wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 .anb-visit-crumb{font-size:15px;font-weight:700;color:#dceeff;margin:0;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-visit-crumb a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.anb-visit-pill{display:block;color:#efe3af;font-size:12px;letter-spacing:.08em;font-weight:800;margin:16px 0 0;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,47,82,.65)}
+.anb-visit-pill{display:block;color:#efe3af;font-size:12px;letter-spacing:.08em;font-weight:800;margin:16px 0 0;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,47,82,.95),0 0 14px rgba(0,47,82,.85)}
 .anb-visit h1{color:#fff;font-size:46px;line-height:1.05;margin:12px 0 8px}
 .anb-visit-hero .intro{max-width:760px;line-height:1.45;font-size:18px;font-weight:650;color:#dceeff;margin:0;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-visit-rule{height:4px;background:#e8c594;width:92px;border-radius:99px;margin:18px 0}
 .anb-visit-chips{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
-.anb-visit-chip{color:#fff;font-size:15px;font-weight:800;text-shadow:0 1px 10px rgba(0,47,82,.65)}
+.anb-visit-chip{color:#fff;font-size:15px;font-weight:800;text-shadow:0 1px 2px rgba(0,47,82,.95),0 0 14px rgba(0,47,82,.85)}
 .anb-visit-hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .anb-visit-hero-btns a{display:inline-flex;align-items:center;justify-content:center;background:#16233f;color:#fff;text-decoration:none;font-weight:800;font-size:16px;border-radius:999px;padding:13px 22px;min-height:52px}
 .anb-visit-hero-btns a.alt{background:#fff;color:#16233f;border:2px solid #004a82}

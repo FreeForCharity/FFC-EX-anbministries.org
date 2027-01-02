@@ -20,7 +20,7 @@ const teachingPageCss = `
 .anb-tp-hero h1{font-size:clamp(38px,6vw,58px);line-height:1.05;margin:0 0 12px;color:#FFFFFF}
 .anb-tp-lead{color:#DCEEFF;font-size:17px;max-width:720px;margin:0 0 20px}
 .anb-tp-chips{display:flex;flex-wrap:wrap;gap:6px 18px}
-.anb-tp-chip{font-weight:700;font-size:15px;color:#FFFFFF;text-shadow:0 1px 10px rgba(0,47,82,.65)}
+.anb-tp-chip{font-weight:700;font-size:15px;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,47,82,.95),0 0 14px rgba(0,47,82,.85)}
 .anb-tp-wrap.anb-tp-main{padding-top:2rem;padding-bottom:4rem}
 .anb-tp-card{background:#FFFFFF;border:1px solid #DCE8F2;border-top:6px solid #EFE3AF;border-radius:20px;box-shadow:0 10px 30px rgba(0,74,130,.12);padding:1.5rem;margin:0 0 1.5rem}
 .anb-tp-card .anb-tp-kicker{color:#0077B6}
