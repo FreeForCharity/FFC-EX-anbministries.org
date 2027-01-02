@@ -19,8 +19,8 @@ const teachingPageCss = `
 .anb-tp-kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#EFE3AF;margin:0 0 8px}
 .anb-tp-hero h1{font-size:clamp(38px,6vw,58px);line-height:1.05;margin:0 0 12px;color:#FFFFFF}
 .anb-tp-lead{color:#DCEEFF;font-size:17px;max-width:720px;margin:0 0 20px}
-.anb-tp-chips{display:flex;flex-wrap:wrap;gap:8px}
-.anb-tp-chip{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-weight:700;font-size:14px;color:#FFFFFF}
+.anb-tp-chips{display:flex;flex-wrap:wrap;gap:6px 18px;background:rgba(0,47,82,.55);border-left:4px solid #e8c594;border-radius:12px;padding:12px 16px}
+.anb-tp-chip{font-weight:700;font-size:15px;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,47,82,.95),0 0 14px rgba(0,47,82,.85)}
 .anb-tp-wrap.anb-tp-main{padding-top:2rem;padding-bottom:4rem}
 .anb-tp-card{background:#FFFFFF;border:1px solid #DCE8F2;border-top:6px solid #EFE3AF;border-radius:20px;box-shadow:0 10px 30px rgba(0,74,130,.12);padding:1.5rem;margin:0 0 1.5rem}
 .anb-tp-card .anb-tp-kicker{color:#0077B6}
@@ -34,7 +34,7 @@ const teachingPageCss = `
 .anb-tp-btn-outline{background:#FFFFFF;color:#004A82;border-color:#004A82}
 .anb-tp-btn:hover{text-decoration:underline;text-underline-offset:3px}
 .anb-tp a:focus-visible,.anb-tp button:focus-visible{outline:3px solid #F5C045;outline-offset:3px}
-.anb-tp-hero .anb-tp-kicker{display:inline-block;background:#002F52;padding:4px 12px;border-radius:999px}
+.anb-tp-hero .anb-tp-kicker{display:inline-block;background:#002F52;padding:4px 10px;border-radius:6px}
 .anb-tp .anb-tp-play:focus-visible{outline-offset:-3px}
 .anb-tp-video{position:relative;aspect-ratio:16/9;width:100%;max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;background:#002F52}
 .anb-tp-video img,.anb-tp-video iframe{width:100%;height:100%;display:block;border:0;object-fit:cover;object-position:center 25%}
