@@ -23,7 +23,7 @@ const stepsCss = `
 .anb-steps-crumb{font-size:15px;font-weight:700;color:#dceeff;margin:0;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-steps-crumb a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .anb-steps-hero{background:var(--anb-hero-gradient);color:#fff;position:relative;padding:14px 0 18px}
-.anb-steps-hero .anb-steps-eyebrow{display:inline-block;background:#16233f;color:#efe3af;padding:7px 13px;border-radius:999px;letter-spacing:.08em;font-weight:800;font-size:12px;margin:10px 0 0;text-transform:uppercase}
+.anb-steps-hero .anb-steps-eyebrow{display:block;color:#efe3af;letter-spacing:.08em;font-weight:800;font-size:12px;margin:10px 0 0;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-steps h1{font-size:42px;line-height:1.05;margin:6px 0 8px}
 .anb-steps-rule{width:92px;height:4px;background:#e8c594;border-radius:99px;margin:12px 0}
 .anb-steps-hero p{font-size:19px;max-width:700px;margin:0 0 10px;color:#dceeff;text-shadow:0 1px 10px rgba(0,47,82,.65)}
