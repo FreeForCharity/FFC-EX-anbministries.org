@@ -34,7 +34,7 @@ const teachingPageCss = `
 .anb-tp-btn-outline{background:#FFFFFF;color:#004A82;border-color:#004A82}
 .anb-tp-btn:hover{text-decoration:underline;text-underline-offset:3px}
 .anb-tp a:focus-visible,.anb-tp button:focus-visible{outline:3px solid #F5C045;outline-offset:3px}
-.anb-tp-hero .anb-tp-kicker{display:inline-block;background:#002F52;padding:4px 12px;border-radius:999px}
+.anb-tp-hero .anb-tp-kicker{display:inline-block;background:#002F52;padding:4px 10px;border-radius:6px}
 .anb-tp .anb-tp-play:focus-visible{outline-offset:-3px}
 .anb-tp-video{position:relative;aspect-ratio:16/9;width:100%;max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;background:#002F52}
 .anb-tp-video img,.anb-tp-video iframe{width:100%;height:100%;display:block;border:0;object-fit:cover;object-position:center 25%}

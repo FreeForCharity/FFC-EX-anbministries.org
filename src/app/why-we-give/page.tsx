@@ -21,7 +21,7 @@ const whyCss = `
 .anb-std-wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 .anb-std-crumb{font-size:15px;font-weight:700;color:#dceeff;margin:0;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-std-crumb a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.anb-std-pill{display:inline-block;background:#16233f;color:#efe3af;padding:7px 13px;border-radius:999px;font-size:12px;letter-spacing:.08em;font-weight:800;margin:16px 0 0;text-transform:uppercase}
+.anb-std-pill{display:inline-block;background:#16233f;color:#efe3af;padding:5px 10px;border-radius:6px;font-size:12px;letter-spacing:.08em;font-weight:800;margin:16px 0 0;text-transform:uppercase}
 .anb-std h1{color:#fff;font-size:46px;line-height:1.05;margin:12px 0 8px}
 .anb-std-hero .intro{max-width:760px;line-height:1.45;font-size:18px;font-weight:650;color:#dceeff;margin:0;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-std-rule{height:4px;background:#e8c594;width:92px;border-radius:99px;margin:18px 0}

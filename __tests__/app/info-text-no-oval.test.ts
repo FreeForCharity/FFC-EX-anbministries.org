@@ -33,6 +33,7 @@ describe('info text without ovals', () => {
       const src = read(page)
       expect(src).not.toMatch(/-chip\{background:#fff/)
       expect(src).toContain('background:rgba(0,47,82,.55)')
+      expect(src).toMatch(/-pill\{[^}]*border-radius:6px/)
     }
     const branded = read('components/church-site/BrandedTeachingPage.tsx')
     expect(branded).not.toContain('.anb-tp-chip{display:inline-flex')
