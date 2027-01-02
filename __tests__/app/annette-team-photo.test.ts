@@ -14,13 +14,9 @@ describe('Annette Scales team photo', () => {
       path.join(ROOT, 'src/components/church-site/content.ts'),
       'utf8'
     )
-    expect(content).toContain(
-      '__BASE__/church-assets/annette-scales-team-white.svg'
-    )
+    expect(content).toContain('__BASE__/church-assets/annette-scales-team-white.svg')
     expect(content).toContain('alt="Annette Scales"')
-    expect(content).not.toContain(
-      '>AS</div><h3 style="margin:0 0 6px">Annette Scales</h3>'
-    )
+    expect(content).not.toContain('>AS</div><h3 style="margin:0 0 6px">Annette Scales</h3>')
   })
 
   it('photo asset exists as an SVG wrapper embedding a JPEG', () => {
