@@ -38,6 +38,9 @@ describe('info text without ovals', () => {
     const branded = read('components/church-site/BrandedTeachingPage.tsx')
     expect(branded).not.toContain('.anb-tp-chip{display:inline-flex')
     expect(branded).toContain('.anb-tp-chip{font-weight:700')
+    expect(branded).toContain('.anb-tp-kicker{display:inline-block;background:#002F52;padding:4px 10px;border-radius:6px}')
+    expect(read('app/beginning-steps/page.tsx')).toMatch(/anb-steps-eyebrow\{[^}]*border-radius:6px/)
+    expect(read('app/kids-faith/page.tsx')).toContain('.anb-kids-eyebrow{letter-spacing:.16em')
   })
 
   it('community filters stay clickable ovals', () => {
