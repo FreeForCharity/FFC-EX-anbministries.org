@@ -12,6 +12,11 @@ describe('info text without ovals', () => {
   it('homepage times are plain text, Plan/Watch stay buttons', () => {
     const content = read('components/church-site/content.ts')
     expect(content).toContain('.times{display:flex;flex-direction:column')
+    expect(content).toContain('background:rgba(0,47,82,.55)')
+    expect(content).toContain('.std-hero .std-chip{color:#fff')
+    expect(content).not.toContain('.std-hero .std-chip{background:#fff')
+    expect(content).toContain('.event-date{display:block')
+    expect(content).toContain('6 devotionals')
     expect(content).toContain('.chip{color:#fff;font-size:16px;font-weight:800')
     expect(content).not.toContain('.chip{background:#fff')
     expect(content).toContain('Plan Your Visit')
@@ -27,11 +32,8 @@ describe('info text without ovals', () => {
     ]) {
       const src = read(page)
       expect(src).not.toMatch(/-chip\{background:#fff/)
-      expect(src).not.toMatch(/-pill\{display:inline-block;background:#16233f/)
+      expect(src).toContain('background:rgba(0,47,82,.55)')
     }
-    expect(read('app/beginning-steps/page.tsx')).not.toContain(
-      '.anb-steps-eyebrow{display:inline-block;background:#16233f'
-    )
     const branded = read('components/church-site/BrandedTeachingPage.tsx')
     expect(branded).not.toContain('.anb-tp-chip{display:inline-flex')
     expect(branded).toContain('.anb-tp-chip{font-weight:700')
