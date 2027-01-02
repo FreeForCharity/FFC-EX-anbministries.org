@@ -30,7 +30,7 @@ const kidsCss = `
 .anb-kids-main{padding-bottom:90px}
 .anb-kids-crumb{font-size:15px;font-weight:700;color:#dceeff;margin:0;text-shadow:0 1px 10px rgba(0,47,82,.65)}
 .anb-kids-crumb a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.anb-kids-eyebrow{letter-spacing:.16em;color:#ffffff;font-weight:700;font-size:13px;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,47,82,.65)}
+.anb-kids-eyebrow{letter-spacing:.16em;color:#ffffff;font-weight:700;font-size:13px;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,47,82,.95),0 0 14px rgba(0,47,82,.85)}
 .anb-kids h1{font-size:44px;line-height:1.05;margin:8px 0}
 .anb-kids h2{font-size:32px;line-height:1.15;margin:0 0 10px;color:#0d1b3e}
 .anb-kids h3{font-size:24px;margin:0 0 8px;color:#0d1b3e}
