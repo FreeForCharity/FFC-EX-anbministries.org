@@ -39,7 +39,7 @@ describe('info text without ovals', () => {
     expect(branded).not.toContain('.anb-tp-chip{display:inline-flex')
     expect(branded).toContain('.anb-tp-chip{font-weight:700')
     expect(branded).toContain(
-      '.anb-tp-kicker{display:inline-block;background:#002F52;padding:4px 10px;border-radius:6px}'
+      '.anb-tp-hero .anb-tp-kicker{display:inline-block;background:#002F52;padding:4px 10px;border-radius:6px}'
     )
     expect(read('app/beginning-steps/page.tsx')).toMatch(
       /anb-steps-eyebrow\{[^}]*border-radius:6px/
